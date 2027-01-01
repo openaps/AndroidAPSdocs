@@ -60,7 +60,7 @@ Verzije s naslovom su najnovije izdanje za svaku verziju Androida (pogledajte ta
 
 ## Verzija 4.0.2
 
-Datum izdanja: XX-12-2026
+Datum izdanja: 29-12-2026
 
 4.0.2 mijenja način na koji glavni telefon koristi Nightscout. Prije ažuriranja pročitajte [Glavni telefon samo šalje podatke u Nightscout](#v4changes-nightscout-upload-only).
 
@@ -74,11 +74,11 @@ Glavni telefon više ne prihvaća tretmane, privremene ciljeve, promjene profila
 **Novo**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Watchface Pregled](#wearos-overview-watchface): jednostavan Watchface koji izgleda kao Pregled na telefonu
+  - Watchfaceovi su kartice s pretpregledom na zaslonu **Wear** na telefonu ([Watchface koji AAPS instalira](#wearos-aaps-v4-watchface))
+  - Nova komplikacija **Spremnik** ([Komplikacije](#Watchfaces-complications))
+  - Komplikacija **Cilj** može biti [bočna traka](#wearos-overview-watchface-side-bars) Watchfacea Pregled, s preostalim vremenom privremenog cilja
+- Wear OS: [izbornik Privremeni cilj](#WearOsSmartwatch-temp-target-picker) sa svim predlošcima s telefona, i onima koje ste sami izradili. Pločica Privremeni cilj može prikazivati vaše vlastite predloške @olorinmaia
 
 **Promijenjeno**
 
@@ -105,13 +105,21 @@ Glavni telefon više ne prihvaća tretmane, privremene ciljeve, promjene profila
   - [Widgeti](../DailyLifeWithAaps/Widgets.md) **AAPS widget** i **AAPS krug glukoze** izgledaju kao blok statusa glavnog zaslona
 - [Konfiguracija](#configuration-v4): jedna kartica po kategoriji. Dodir na dodatak otvara ga, gumb za zamjenu mijenja ga @MilosKozak
 - Postavke: natpis javlja kada jednostavni način rada skriva postavke ([Jednostavni način rada](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS pri uparivanju provjerava serijski broj i firmware pumpe @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - AAPS pri uparivanju provjerava serijski broj i firmware pumpe
+  - Nude se samo brzine bolusa 1,5 J/min i 3 J/min: pri većoj brzini pumpa daje samo dio bolusa. Veća brzina koja je prije bila odabrana postavlja se na 3 J/min (#5869)
+  - Promjena spremnika ili baterije sa starim infuzijskim setom ima korak za ispuštanje zraka prije nego što se pumpa vrati na baznu pločicu (#5854)
+  - Automatizacije za nisku razinu spremnika više se ne pokreću pri pokretanju aplikacije dok razina još nije poznata (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - Najveća količina inzulina po satu i po danu navedena je u jedinicama inzulina, i kod koncentriranog inzulina. S U200 pumpa se prije zaustavljala tek na dvostruko većoj vrijednosti od postavljene
+  - Čarobnjak za zamjenu pumpe prebacuje na odabrani inzulin u koraku odabira inzulina, prije punjenja igle
+  - Pumpa koja tijekom aktivacije sama zaustavi isporuku inzulina ipak se aktivira, a posljednji zaslon prikazuje zašto ju je zaustavila
 - Izvoz postavki putem [Automatizacije](../DailyLifeWithAaps/Automations.md): radnja čeka prijenos u oblak i ne uspijeva kada odabrano mjesto ne uspije @MilosKozak
 - Pomoćnik profila: dob iznad 18 godina dobiva profil za dob od 18 godina (#5689) @MilosKozak
 
 **Suradnici**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 Potpuni popis promjena: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

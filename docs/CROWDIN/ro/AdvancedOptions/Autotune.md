@@ -1,4 +1,6 @@
-# Cum să utilizați modulul Autotune
+(how-to-use-autotune-plugin)=
+
+# Autotune
 
 Modulul Autotune este o implementare a algoritmului autotune OpenAPS în AAPS. Analizează istoricul recent din AAPS pentru a propune ajustări ale ratelor bazale, ale FSI și ale RIC.
 

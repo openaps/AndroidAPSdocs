@@ -53,7 +53,9 @@ Avaa Equil-asetukset **Equil**-kortin **Asetukset**-painikkeella tai pumppunäky
 * **Paristo vähissä -hälytys**: varoittaa, kun pumpun akun varaus on vähissä.
 * **Säiliö vähissä -hälytys**: varoittaa, kun säiliössä on vähän insuliinia.
 * **Hälytysääni**: miten pumppu hälyttää: **Äänetön**, **Vain värinä**, **Vain ääni** tai **Värinä ja ääni**.
-* **Bolusnopeus**: kuinka nopeasti bolus annetaan: **1,5 U/min (vakio)**, **3 U/min**, **6 U/min** tai **12 U/min**. Nopeampi bolus voi aiheuttaa enemmän tukoshälytyksiä.
+* **Bolusnopeus**: kuinka nopeasti bolus annetaan: **1,5 U/min (vakio)** tai **3 U/min**. Nopeampi bolus voi aiheuttaa enemmän tukoshälytyksiä.
+
+  **AAPS**-versiosta 4.0.2 alkaen nopeuksia 6 U/min ja 12 U/min ei enää tarjota. Testit oikealla pumpulla osoittivat, että pumppu antaa näillä nopeuksilla vain osan boluksesta. Jos olit valinnut toisen niistä, **AAPS** muuttaa nopeudeksi itse **3 U/min**.
 
 ![Bolusnopeus-vaihtoehdot Equil-asetuksissa](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ Kun pumppu on yhdistetty pariksi, pumppunäkymässä näkyvät nämä painikkeet
 * **Keskeytä** / **Jatka annostelua**: keskeyttää tai käynnistää uudelleen insuliinin annostelun.
 * **Vaihda säiliö**: opastaa sinut irrottamaan pumpun, asentamaan uuden säiliön (ja tarvittaessa uuden akun), täyttämään ja kiinnittämään sen uudelleen. Ensimmäisessä vaiheessa kysytään *Asetatko myös uuden infuusiosetin (pohjalevy ja kanyyli)?*
   * **Kyllä, uusi infuusiosetti**: valitset pistokohdan, kanyyli täytetään ja **AAPS** kirjaa insuliinin vaihdon ja kanyylin vaihdon.
-  * **Ei, vain säiliö tai paristo**: kanyylia ei täytetä, ja **AAPS** kirjaa vain insuliinin vaihdon.
+  * **Ei, vain säiliö tai paristo**: kanyylia ei täytetä, ja **AAPS** kirjaa vain insuliinin vaihdon. **AAPS**-versiosta 4.0.2 alkaen ohjatussa toiminnossa on vaihe **Poista ilma** ennen kuin laitat pumpun takaisin pohjalevylle: pumpun neula on tyhjä vaihdon jälkeen. Pumppu **ei** saa olla pohjalevyllään. Paina **Poista ilma**, kunnes neulan kärjessä on insuliinipisara, ja paina sitten **Seuraava**. Jos pisara näkyy jo täytön jälkeen, paina suoraan **Seuraava**.
 
   Säiliön vaihdon jälkeen akun varaustasona näkyy **-**, kunnes **AAPS** lukee sen uudelleen pumpusta.
 

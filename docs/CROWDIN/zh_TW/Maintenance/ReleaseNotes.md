@@ -60,7 +60,7 @@ WearOS 5, API 等級 34 (Android 14) 有[限制](#BuildingAapsWearOs-WearOS5)。
 
 ## 4.0.2 版
 
-發布日期：XX-12-2026
+發布日期：29-12-2026
 
 4.0.2 版變更了主要手機使用 Nightscout 的方式。更新前，請先閱讀[主要手機只會上傳至 Nightscout](#v4changes-nightscout-upload-only)。
 
@@ -73,12 +73,12 @@ WearOS 5, API 等級 34 (Android 14) 有[限制](#BuildingAapsWearOs-WearOS5)。
 
 **新增**
 
-- Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+- Wear OS 6 @olorinmaia @t1dude：
+  - [總覽錶盤](#wearos-overview-watchface)：簡單的錶盤，外觀與手機上的總覽畫面相似
+  - 錶盤會在手機的 **Wear** 畫面上以附有預覽圖的卡片顯示（[AAPS 安裝的錶盤](#wearos-aaps-v4-watchface)）
+  - 新增複雜功能**儲液槽**（[複雜功能](#Watchfaces-complications)）
+  - **目標**複雜功能可以作為總覽錶盤的[側邊欄](#wearos-overview-watchface-side-bars)，並顯示臨時目標的剩餘時間
+- Wear OS：新增[臨時目標選擇器](#WearOsSmartwatch-temp-target-picker)，包含手機上的所有預設值，也包括您自行建立的預設值。臨時目標資訊方塊可以顯示您自己的預設值 @olorinmaia
 
 **變更內容**
 
@@ -105,13 +105,21 @@ WearOS 5, API 等級 34 (Android 14) 有[限制](#BuildingAapsWearOs-WearOS5)。
   - [小工具](../DailyLifeWithAaps/Widgets.md) **AAPS 小工具**和**AAPS 血糖圓圈**的外觀與主畫面的狀態區塊相同
 - [組態設定](#configuration-v4)：每個類別各有一張卡片。點選外掛會開啟外掛；切換按鈕則會變更外掛 @MilosKozak
 - 設定：當簡易模式隱藏設定時，會顯示橫幅通知（[簡易模式](#preferences-simple-mode)） @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md)：AAPS 會在配對時檢查幫浦的序號和韌體 @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak：
+  - AAPS 會在配對時檢查幫浦的序號和韌體
+  - 只提供 1.5 U/min 和 3 U/min 兩種注射速率：速率更快時，幫浦只會輸注注射劑量的一部分。先前選擇的更快速率會設為 3 U/min (#5869)
+  - 保留舊輸注組更換儲液槽或電池時，在將幫浦裝回底板之前，會有排除空氣的步驟 (#5854)
+  - App 啟動時，在儲液槽藥量尚未得知期間，儲液槽藥量不足的自動化不會再執行 (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul：
+  - 每小時和每日胰島素上限以胰島素單位計算，使用濃縮胰島素時也一樣。在此版本之前，使用 U200 時，貼片要到設定值的兩倍才會停止
+  - 更換貼片嚮導會在胰島素步驟中、預充之前，切換到所選的胰島素
+  - 如果貼片在啟動過程中自行停止胰島素輸注，它仍會完成啟動，最後一個畫面會說明停止的原因
 - 透過[自動化](../DailyLifeWithAaps/Automations.md)匯出設定：此動作會等候雲端上傳；若所選位置上傳失敗，動作也會失敗 @MilosKozak
 - 設定檔輔助工具：年齡超過 18 歲時，會使用 18 歲的設定檔（#5689） @MilosKozak
 
 **貢獻者**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 完整變更記錄：<https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

@@ -84,21 +84,21 @@ De kleuren van de loopmodi:
 
 (aaps-screens-smb-triangle)=
 
-{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). Het is hetzelfde driehoekje als bij de SMB's in de grafiek:
+{bdg-info}`AAPS 4.0.2+` In de gesloten loopmodus toont een klein driehoekje aan het onderste uiteinde van de pijl rond de BG-cirkel de toestand van [SMB](#Open-APS-features-super-micro-bolus-smb). Het is hetzelfde driehoekje als bij de SMB's in de grafiek:
 
-* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
-* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
-* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+* **gevuld** driehoekje: SMB staat aan, en de laatste loopronde stond het toe. Het driehoekje is ook gevuld als de loop geen SMB gaf omdat er geen insuline nodig was.
+* driehoekje met **alleen een omtrek**: SMB staat aan in je instellingen, maar de laatste loopronde stond het niet toe
+* **geen** driehoekje: SMB staat uit, of het algoritme heeft geen SMB (AMA)
 
-The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+Het driehoekje toont wat de laatste loopronde heeft besloten, dus het kan bij elke ronde veranderen. Dit zijn voorbeelden van waarom een loopronde geen SMB toestaat:
 
-* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
-* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
-* your glucose is low, or the prediction goes too low
-* your glucose rises very fast, by more than 20% of its value in 5 minutes
-* an objective is not reached yet, or the pump cannot give SMBs
+* een hoog tijdelijk streefdoel, terwijl [Sta SMB toe bij een hoog tijdelijk streefdoel](#Open-APS-features-enable-smb-with-high-temp-targets) uit staat
+* geen van de instellingen **Sta SMB toe** is nu van toepassing, bijvoorbeeld omdat er geen actieve koolhydraten (COB) zijn terwijl [Sta SMB altijd toe](#Open-APS-features-enable-smb-always) uit staat
+* je glucose is laag, of de voorspelling wordt te laag
+* je glucose stijgt heel snel, met meer dan 20% van de waarde in 5 minuten
+* een leerdoel is nog niet bereikt, of de pomp kan geen SMB's geven
 
-The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
+Het driehoekje heeft ook alleen een omtrek als de loop de laatste 10 minuten niet heeft gelopen. Een gekoppelde **AAPSClient** en de [Wijzerplaat Overzicht](#wearos-overview-watchface) tonen hetzelfde driehoekje als de mastertelefoon.
 
 Tik op de **BG-cirkel**, of op de loopmodus aan het begin van de pil, om het Loop-dialoogvenster te openen. De inhoud van het dialoogvenster hangt af van de huidige toestand:
 

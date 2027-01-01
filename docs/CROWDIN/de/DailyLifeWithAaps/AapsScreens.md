@@ -84,21 +84,21 @@ Die Farben der AAPS-Modi:
 
 (aaps-screens-smb-triangle)=
 
-{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). Es ist dasselbe Dreieck wie bei den SMBs im Diagramm:
+{bdg-info}`AAPS 4.0.2+` Im Closed Loop zeigt ein kleines Dreieck am unteren Ende des Pfeils um den BZ-Kreis den Zustand von [SMB](#Open-APS-features-super-micro-bolus-smb). Es ist dasselbe Dreieck wie bei den SMBs im Diagramm:
 
-* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
-* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
-* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+* **gefülltes** Dreieck: SMB ist eingeschaltet, und der letzte Loop-Durchlauf hat ihn erlaubt. Das Dreieck ist auch dann gefüllt, wenn der Loop keinen SMB abgegeben hat, weil kein Insulin nötig war.
+* **nur umrandetes** Dreieck: SMB ist in Deinen Einstellungen eingeschaltet, aber der letzte Loop-Durchlauf hat ihn nicht erlaubt
+* **kein** Dreieck: SMB ist ausgeschaltet, oder der Algorithmus hat keinen SMB (AMA)
 
-The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+Das Dreieck zeigt, was der letzte Loop-Durchlauf entschieden hat. Es kann sich also mit jedem Durchlauf ändern. Das sind Beispiele dafür, warum ein Loop-Durchlauf keinen SMB erlaubt:
 
-* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
-* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
-* your glucose is low, or the prediction goes too low
-* your glucose rises very fast, by more than 20% of its value in 5 minutes
-* an objective is not reached yet, or the pump cannot give SMBs
+* ein hohes temporäres Ziel, während [SMB bei hohen temporärem Zielen aktivieren](#Open-APS-features-enable-smb-with-high-temp-targets) ausgeschaltet ist
+* keine der Einstellungen **SMB aktivieren** trifft gerade zu, zum Beispiel gibt es keine aktiven Kohlenhydrate (COB), während [SMB immer aktivieren](#Open-APS-features-enable-smb-always) ausgeschaltet ist
+* Dein Glukosewert ist niedrig, oder die Vorhersage geht zu tief
+* Dein Glukosewert steigt sehr schnell, um mehr als 20% seines Wertes in 5 Minuten
+* ein Ziel (Objective) ist noch nicht erreicht, oder die Pumpe kann keine SMBs abgeben
 
-The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
+Das Dreieck ist auch dann nur umrandet, wenn der Loop in den letzten 10 Minuten nicht gelaufen ist. Ein gekoppelter **AAPSClient** und das [Zifferblatt Übersicht](#wearos-overview-watchface) zeigen dasselbe Dreieck wie das Haupt-Smartphone.
 
 Tippe auf den **BZ-Kreis** oder auf den AAPS-Modus am Anfang der Pille, um den Loop-Dialog zu öffnen. Was der Dialog anbietet, hängt vom aktuellen Zustand ab:
 
@@ -273,7 +273,7 @@ Erkennt **AAPS** eine Resistenz oder Empfindlichkeit, weicht das Ziel von dem im
     * Kohlenhydrate, die Du für einen späteren Zeitpunkt eingegeben hast, zählen noch nicht zum COB. Sie stehen an der Stelle der Bezeichnung COB, zum Beispiel **50 g später**.
     * **langsame Kohlenhydrat-Aufnahme** unter dem COB-Wert bedeutet: Deine Kohlenhydrate wurden während mehr als einem Viertel der letzten Stunde langsamer aufgenommen, als **AAPS** erwartet. COB kann daher zu hoch sein. Es ist dieselbe Regel wie bei der [Warnung des Bolus-Rechners](#AapsScreens-wrong-cob-detection).
 3. Der Chip **Insulin jetzt** zeigt, was der Loop gerade mit dem Insulin macht: ein kleines Symbol, die temporäre Basalrate in Prozent Deiner Profil-Basalrate (**100%**, wenn die Profil-Basalrate läuft) und den SMB, den der letzte Loop-Durchlauf abgegeben hat, zum Beispiel **0% +0,4 IE**. Das Symbol ist eine kleine IOB-Fläche mit einem Pfeil daneben. Wenn der Loop Insulin hinzufügt (mehr Basal oder ein SMB), steigt die Fläche an und der Pfeil zeigt nach **oben**. Wenn der Loop Insulin wegnimmt (weniger Basal), fällt die Fläche ab und der Pfeil zeigt nach **unten**. Ohne Änderung ist die Fläche flach und blass, und ein Gleichheitszeichen ersetzt den Pfeil.
-4. Der Chip **Empfindlichkeit** zeigt das Ergebnis von [Autosens](#Open-APS-features-autosens) in Worten: **Resistent +5%**, wenn das Insulin schwächer wirkt, als Dein Profil erwartet (der Loop verwendet mehr), **Empfindlich −10%**, wenn es stärker wirkt (der Loop verwendet weniger), **Normal**, wenn es weniger als 5% von Deinem Profil abweicht, und **Aus**, wenn Autosens ausgeschaltet ist oder noch kein Ergebnis hat. Tippe darauf, um die Details zu sehen (zweiter Dialog im Bild): Der Dialog beginnt mit einem einfachen Satz, zum Beispiel *Das Insulin wirkt ca. 5% schwächer, als dein Profil es erwartet. Der Loop verwendet ca. 5% mehr.*, und zeigt dann den Autosens-Wert sowie den ISF des Profils und den wirksamen ISF. Mit [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) erinnert er Dich daran, dass sich der verwendete ISF auch mit Deinem BZ ändert. Arbeitet der Loop mit einem anderen Wert als dem letzten Autosens-Ergebnis (zum Beispiel, weil ein temporäres Ziel Deine Empfindlichkeit verändert), zeigt der Dialog diesen Wert zusätzlich als **Autosens im Algorithmus** an.
+4. Der Chip **Empfindlichkeit** zeigt das Ergebnis von [Autosens](#Open-APS-features-autosens) in Worten: **Resistent +5%**, wenn das Insulin schwächer wirkt, als Dein Profil erwartet (der Loop verwendet mehr), **Empfindlich −10%**, wenn es stärker wirkt (der Loop verwendet weniger), **Normal**, wenn es weniger als 5% von Deinem Profil abweicht, und **Aus**, wenn Autosens ausgeschaltet ist oder noch kein Ergebnis hat. Tippe darauf, um die Details zu sehen (zweiter Dialog im Bild): Der Dialog beginnt mit einem einfachen Satz, zum Beispiel *Das Insulin wirkt ca. 5% schwächer, als Dein Profil es erwartet. Der Loop verwendet ca. 5% mehr.*, und zeigt dann den Autosens-Wert sowie den ISF des Profils und den wirksamen ISF. Mit [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) erinnert er Dich daran, dass sich der verwendete ISF auch mit Deinem BZ ändert. Arbeitet der Loop mit einem anderen Wert als dem letzten Autosens-Ergebnis (zum Beispiel, weil ein temporäres Ziel Deine Empfindlichkeit verändert), zeigt der Dialog diesen Wert zusätzlich als **Autosens im Algorithmus** an.
 
 Der IOB-Dialog, der sich durch Tippen auf IOB öffnet:
 
@@ -358,7 +358,7 @@ Diese Informationen werden auch in diesem Graph angezeigt:
 
 Ein schmaler Streifen über dem BZ-Diagramm zeigt:
 
-* Loop-Status: eine helle Farbe, wenn der [Betriebsmodus](#AapsScreens-loop-status) etwas anderes als Closed Loop ist: blau = Open Loop, lila = LGS, rot = Loop deaktiviert, gelb = Loop pausiert, grau = Pumpe getrennt, orange = Superbolus. Die Historie dieser Wechsel steht unter [AAPS-Modus](#AapsScreens-running-mode)
+* Loop-Status: eine helle Farbe, wenn der [AAPS-Modus](#AapsScreens-loop-status) etwas anderes als Closed Loop ist: blau = Open Loop, lila = LGS, rot = Loop deaktiviert, gelb = Loop pausiert, grau = Pumpe getrennt, orange = Superbolus. Die Historie dieser Wechsel steht unter [AAPS-Modus](#AapsScreens-running-mode)
 * Ereignisse wie Ankündigungen, Bewegung oder Notizen als graue Symbole. Symbole, die sich überlappen würden, werden zu einem Symbol mit der Anzahl der Ereignisse. Tippe auf ein Symbol oder eine Farbe, um zu sehen, was es ist.
 
 Die Punkte, die zeigen, wo **AAPS** die Kohlenhydrat-Aufnahme schätzen musste (COB-Failover, siehe [Berechnung der aktiven Kohlenhydrate (COB)](../DailyLifeWithAaps/CobCalculation.md)), liegen auf der COB-Linie des COB-Diagramms.

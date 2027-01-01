@@ -1,4 +1,6 @@
-# 명령줄 빌드 안내
+(build-instructions-for-the-command-line)=
+
+# 명령줄 빌드
 
 ```{admonition} For users familiar with the command-line and git
 :class: note

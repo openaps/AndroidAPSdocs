@@ -77,9 +77,9 @@ Your repository: <code class="aapsb-repoUrl"></code>
 
 האפליקציה חייבת להיחתם עם מפתח משלכם. יש להשתמש תמיד באותו מפתח. אחרת, כדי לעדכן, יהיה צורך להסיר את AAPS (ולאבד את ההגדרות שלו). יש לבחור אחת משתי הלשוניות.
 
-`````{tab-set}
+```{tab-set}
 
-````{tab-item} I already have a keystore
+:::{tab-item} I already have a keystore
 לדוגמה מ-Android Studio (.jks).
 
 <label class="aapsb-label" for="aapsb-ksFile">Keystore file</label>
@@ -102,9 +102,9 @@ Your repository: <code class="aapsb-repoUrl"></code>
 </div>
 
 <button class="aapsb-btn" type="button" id="aapsb-haveGo">Check and continue</button> <span class="aapsb-msg" id="aapsb-haveMsg"></span>
-````
+:::  
 
-````{tab-item} Create a new key
+:::{tab-item} Create a new key
 בונים את AAPS בפעם הראשונה? מפתח חדש נוצר כאן, בדפדפן שלכם. שום דבר לא נשלח לשום מקום.
 
 <label class="aapsb-label" for="aapsb-newPass">Choose a password (at least 8 characters, no accented letters)</label>
@@ -130,29 +130,45 @@ Your repository: <code class="aapsb-repoUrl"></code>
 <button class="aapsb-btn" type="button" id="aapsb-downloadKs">Download backup (aaps-keystore.jks)</button>
 
 </div>
-````
+:::  
 
-`````
+```
+
 (aaps-builder-setup-step3)=
+
 ## שלב 3 – מתן המפתח למאגר שלכם
+
 <span id="aapsb-s3wait">קודם יש להשלים את שלב 2.</span>
 
-<div id="aapsb-s3ready" hidden>
-  1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a> נפתח: <code class="aapsb-repoUrl"></code> מופיע "Page not found" (404)? קודם יש לוודא שאתם מחוברים ל-github.com בדפדפן הזה: GitHub מציג 404 עבור מאגרים פרטיים כשלא מחוברים. אחרת, שם המשתמש או שם המאגר בשלב 1 לא תואמים למאגר שלכם: יש לבדוק אותם ב-github.com ולהקליד אותם בשלב 1. 2. הקישו על "Copy name", ואז הדביקו אותו בשדה הקטן "Name": `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button> 3. הקישו על "Copy secret", ואז הדביקו את הקוד הארוך בתיבה הגדולה "Secret": <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> ה-secret הוא קוד ארוך מאוד (אלפי תווים), ולא המילה KEYSTORE_SET. יש להעתיק ולהדביק קודם את השם, ואחר כך את הקוד הארוך. 4. הקישו על "Add secret". זהו, לא תצטרכו לעשות זאת שוב.
-</div>
+1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a>
+
+   נפתח: <code class="aapsb-repoUrl"></code>
+
+   מופיע "Page not found" (404)? קודם יש לוודא שאתם מחוברים ל-github.com בדפדפן הזה: GitHub מציג 404 עבור מאגרים פרטיים כשלא מחוברים. אחרת, שם המשתמש או שם המאגר בשלב 1 לא תואמים למאגר שלכם: יש לבדוק אותם ב-github.com ולהקליד אותם בשלב 1.
+2. הקישו על "Copy name", ואז הדביקו אותו בשדה הקטן "Name": `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button>
+3. הקישו על "Copy secret", ואז הדביקו את הקוד הארוך בתיבה הגדולה "Secret": <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span>
+
+   ה-secret הוא קוד ארוך מאוד (אלפי תווים), ולא המילה KEYSTORE_SET. יש להעתיק ולהדביק קודם את השם, ואחר כך את הקוד הארוך.
+4. הקישו על "Add secret". זהו, לא תצטרכו לעשות זאת שוב.
+
 (aaps-builder-setup-step4)=
+
 ## שלב 4 – בניית האפליקציה
 
 1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">Open the build page</a>
 
    נפתח: <code class="aapsb-repoUrl"></code>
 
-   מופיע "Page not found" (404)? קודם יש לוודא שאתם מחוברים ל-github.com בדפדפן הזה: GitHub מציג 404 עבור מאגרים פרטיים כשלא מחוברים. אחרת, שם המשתמש או שם המאגר בשלב 1 לא תואמים למאגר שלכם: יש לבדוק אותם ב-github.com ולהקליד אותם בשלב 1. במקום זה נפתחה אפליקציית GitHub? הקישו על "RUN WORKFLOW", בדקו את הגרסה ואת הווריאנט, והקישו שוב על "RUN WORKFLOW". אם האפליקציה עדיין מציגה "Nothing to see here", משכו את הרשימה למטה כדי לראות את הבנייה שלכם.
+   מופיע "Page not found" (404)? קודם יש לוודא שאתם מחוברים ל-github.com בדפדפן הזה: GitHub מציג 404 עבור מאגרים פרטיים כשלא מחוברים. אחרת, שם המשתמש או שם המאגר בשלב 1 לא תואמים למאגר שלכם: יש לבדוק אותם ב-github.com ולהקליד אותם בשלב 1.
+
+   במקום זה נפתחה אפליקציית GitHub? הקישו על "RUN WORKFLOW", בדקו את הגרסה ואת הווריאנט, והקישו שוב על "RUN WORKFLOW". אם האפליקציה עדיין מציגה "Nothing to see here", משכו את הרשימה למטה כדי לראות את הבנייה שלכם.
 2. אם מתבקשים, לחצו על הכפתור הירוק כדי להפעיל את ה-workflows.
-ברשימת תהליכי העבודה (workflows) יש שתי רשומות: יש להשתמש ב-"Build AAPS". התעלמו מ-"AAPS Builder": הוא מכיל את שלבי הבנייה ואין בו לחצן "Run workflow".
+
+   ברשימת תהליכי העבודה (workflows) יש שתי רשומות: יש להשתמש ב-"Build AAPS". התעלמו מ-"AAPS Builder": הוא מכיל את שלבי הבנייה ואין בו לחצן "Run workflow".
 3. לחצו על "Run workflow", ואז על הכפתור הירוק "Run workflow". "latest" בונה את הגרסה החדשה ביותר של AAPS. ***טיפ:*** *אפשר לבנות גרסה אחרת: במקום "latest" יש להקליד את השם של ה-[tag](https://github.com/nightscout/AndroidAPS/tags) שלה*
 4. יש להמתין כ-15–30 דקות. סימן וי ירוק אומר שהבנייה הסתיימה.
-רוצים לקבל דוא"ל כשהבנייה מסתיימת? GitHub שולח דוא"ל רק כשבנייה נכשלת. כדי לקבל דוא"ל גם כשהיא מצליחה: ב-github.com, פתחו את תמונת הפרופיל ← Settings ← Notifications ← System ← Actions, והסירו את הסימון מ-"Only notify for failed workflows".
+
+   רוצים לקבל דוא"ל כשהבנייה מסתיימת? GitHub שולח דוא"ל רק כשבנייה נכשלת. כדי לקבל דוא"ל גם כשהיא מצליחה: ב-github.com, פתחו את תמונת הפרופיל ← Settings ← Notifications ← System ← Actions, והסירו את הסימון מ-"Only notify for failed workflows".
 
 ```{admonition} No "Build AAPS" / "Run workflow" button?
 :class: warning
@@ -398,6 +414,10 @@ Your repository: <code class="aapsb-repoUrl"></code>
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
+  // Step 3 stays hidden until the key is ready. It is a plain list in the text above.
+  const step3List = $('openSecrets').closest('ol');
+  if (step3List) step3List.hidden = true;
+
   let secretValue = null;
   function setSecret(ksBytes, storePass, alias, keyPass) {
     const raw = [bytesToB64(ksBytes), storePass, alias, keyPass].join('|');
@@ -405,7 +425,7 @@ Your repository: <code class="aapsb-repoUrl"></code>
     $('secretPreview').textContent = secretValue.slice(0, 16) + '…';
     done(2);
     $('s3wait').hidden = true;
-    $('s3ready').hidden = false;
+    if (step3List) step3List.hidden = false;
   }
 
   // ---------- step 2a: existing keystore ----------

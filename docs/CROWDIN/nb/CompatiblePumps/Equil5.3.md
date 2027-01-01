@@ -53,7 +53,9 @@ Når den er valgt, viser **Equil**-kortet to knapper, **Innstillinger** og **Åp
 * **Alarm for lavt batteri**: varsler deg når pumpebatteriet er lavt.
 * **Alarm for lavt reservoar**: varsler deg når det er lite insulin i reservoaret.
 * **Varseltone**: hvordan pumpen varsler deg: **Demp lyd**, **Kun vibrering**, **Kun lyd** eller **Vibrering og lyd**.
-* **Bolushastighet**: hvor raskt en bolus gis: **1,5 E/min (standard)**, **3 E/min**, **6 E/min** eller **12 E/min**. En raskere bolus kan gi flere okklusjonsalarmer.
+* **Bolushastighet**: hvor raskt en bolus gis: **1,5 E/min (standard)** eller **3 E/min**. En raskere bolus kan gi flere okklusjonsalarmer.
+
+  Fra **AAPS** 4.0.2 tilbys ikke lenger hastighetene 6 E/min og 12 E/min. Tester på en ekte pumpe viste at pumpen bare gir en del av bolusen ved disse hastighetene. Hvis du hadde valgt en av dem, setter **AAPS** selv hastigheten til **3 E/min**.
 
 ![Valgene for bolushastighet i Equil-innstillingene](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ Når pumpen er sammenkoblet, viser pumpeskjermen disse knappene:
 * **Pause** / **Gjenoppta tilførselen**: stopp eller start insulintilførselen igjen.
 * **Bytt reservoar**: leder deg gjennom å ta av pumpen, sette inn et nytt reservoar (og, om nødvendig, et nytt batteri), prime og feste den igjen. Det første steget spør *Vil du også sette på et nytt infusjonssett (baseplate og kanyle)?*
   * **Ja, nytt infusjonssett**: du velger stedet, kanylen primes, og **AAPS** registrerer et insulinbytte og et kanylebytte.
-  * **Nei, bare reservoar eller batteri**: kanylen primes ikke, og **AAPS** registrerer bare et insulinbytte.
+  * **Nei, bare reservoar eller batteri**: kanylen primes ikke, og **AAPS** registrerer bare et insulinbytte. Fra **AAPS** 4.0.2 har veiviseren et steg **Tøm luft** før du setter pumpen tilbake på baseplaten: nålen i pumpen er tom etter byttet. Pumpen må **ikke** sitte på baseplaten. Trykk på **Tøm luft** til det kommer en dråpe insulin på nålespissen, og trykk så på **Neste**. Hvis det allerede er en dråpe etter fyllingen, trykker du rett på **Neste**.
 
   Etter et reservoarbytte viser batterinivået **-** til **AAPS** leser det igjen fra pumpen.
 

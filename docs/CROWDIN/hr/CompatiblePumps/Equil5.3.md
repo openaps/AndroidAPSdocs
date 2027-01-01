@@ -53,7 +53,9 @@ Postavke pumpe Equil otvorite gumbom **Postavke** na kartici **Equil** ili ikono
 * **Alarm za nisku razinu baterije**: upozorava vas kada je baterija pumpe pri kraju.
 * **Alarm za nisku razinu inzulina u spremniku**: upozorava vas kada je razina inzulina u spremniku niska.
 * **Zvuk upozorenja**: kako vas pumpa upozorava: **Bez zvuka**, **Samo vibracija**, **Samo zvuk** ili **Vibracija i zvuk**.
-* **Brzina bolusa**: koliko brzo se daje bolus: **1,5 J/min (standardno)**, **3 J/min**, **6 J/min** ili **12 J/min**. Brži bolus može izazvati više alarma okluzije.
+* **Brzina bolusa**: koliko brzo se daje bolus: **1,5 J/min (standardno)** ili **3 J/min**. Brži bolus može izazvati više alarma okluzije.
+
+  Od **AAPS-a** 4.0.2 brzine 6 J/min i 12 J/min više se ne nude. Testovi na stvarnoj pumpi pokazali su da pri tim brzinama pumpa daje samo dio bolusa. Ako ste odabrali jednu od njih, **AAPS** sam postavlja brzinu na **3 J/min**.
 
 ![Izbor brzine bolusa u postavkama pumpe Equil](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ Kada je pumpa uparena, zaslon pumpe prikazuje ove gumbe:
 * **Obustavi** / **Nastavi isporuku**: zaustavlja ili ponovno pokreće isporuku inzulina.
 * **Promijeni spremnik**: vodi vas kroz odvajanje pumpe, umetanje novog spremnika (i po potrebi nove baterije), punjenje i ponovno pričvršćivanje. Prvi korak pita *Hoćete li postaviti i novi infuzijski set (postolje i kanilu)?*
   * **Da, novi infuzijski set**: odabirete mjesto, kanila se puni, a **AAPS** bilježi promjenu inzulina i promjenu kanile.
-  * **Ne, samo spremnik ili bateriju**: kanila se ne puni, a **AAPS** bilježi samo promjenu inzulina.
+  * **Ne, samo spremnik ili bateriju**: kanila se ne puni, a **AAPS** bilježi samo promjenu inzulina. Od **AAPS-a** 4.0.2 čarobnjak ima korak **Ispuštanje zraka** prije nego što pumpu vratite na baznu pločicu: igla pumpe nakon promjene je prazna. Pumpa **ne smije** biti na svojoj baznoj pločici. Pritišćite **Ispuštanje zraka** dok se na vrhu igle ne pojavi kap inzulina, a zatim pritisnite **Sljedeći**. Ako kap već postoji nakon punjenja, odmah pritisnite **Sljedeći**.
 
   Nakon promjene spremnika razina baterije prikazuje **-** dok je **AAPS** ponovno ne pročita iz pumpe.
 

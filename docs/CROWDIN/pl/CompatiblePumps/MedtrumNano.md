@@ -135,6 +135,10 @@ To ustawienie zmienia maksymalną ilość insuliny, którą można podać w cią
 
 Ustaw rozsądną wartość, dopasowaną do Twojego zapotrzebowania na insulinę.
 
+Oba maksima są w jednostkach insuliny (U), także gdy używasz insuliny o większym stężeniu, na przykład U200. **AAPS** przelicza je dla patcha. Najwyższa wartość, jaką możesz ustawić, zależy od patcha i od stężenia: z insuliną U100 patch Nano 200U przyjmuje do 40 U na godzinę i 180 U na dzień.
+
+Jeśli używasz insuliny U200, a te wartości były ustawione w **AAPS** 4.0.1 lub starszym: patch zatrzymywał się dopiero przy dwukrotności ustawionej wartości. Teraz zatrzymuje się przy wartości, którą widzisz. Sprawdź, czy obie wartości nadal odpowiadają Twoim potrzebom.
+
 #### W razie błędów połączenia wykonaj skanowanie
 
 ***Domyślnie: wyłączone.***
@@ -220,7 +224,7 @@ Gdy patch zostanie wykryty i wypełniony, pojawi się przycisk **Dalej**. Dotkni
 
 #### Wybierz insulinę
 
-Ten krok pojawia się tylko wtedy, gdy masz w **AAPS** ustawioną więcej niż jedną insulinę. Wybierz insulinę, którą wypełniasz patch. Po aktywacji **AAPS** wykonuje zmianę profilu z tą insuliną.
+Ten krok pojawia się tylko wtedy, gdy masz w **AAPS** ustawioną więcej niż jedną insulinę. Wybierz insulinę, którą wypełniasz patch, a potem dotknij **Dalej**. Jeśli wybrana insulina jest inna niż ta używana, **AAPS** przełącza się na nią teraz, przed napełnianiem. Jeśli **AAPS** nie może wykonać przełączenia, kreator zostaje na tym kroku, a komunikat wyjaśnia dlaczego.
 
 #### Napełnij patch
 
@@ -262,6 +266,8 @@ Poza krokiem **Znajdź pompę** powyższe zrzuty ekranu z aktywacji pochodzą z 
 ```
 
 Pokazuje, ile jednostek zostało w patchu. Dotknij **OK**, aby wrócić do ekranu pompy.
+
+Jeśli patch sam zatrzymał podawanie insuliny podczas aktywacji, ten ekran informuje o tym na czerwono i podaje przyczynę, na przykład *zawieszenie z powodu przekroczenia maksymalnej dawki dziennej*. Patch jest aktywny. Znajdź przyczynę, na przykład zbyt niskie ustawienie maksymalnej ilości insuliny, a potem dotknij **Zresetuj alarmy** na ekranie pompy, patrz [Zresetuj alarmy](#nano-reset-alarms).
 
 ```{tip}
 Po nowej aktywacji [wyeksportuj ustawienia](../Maintenance/ExportImportSettings.md). Dzięki temu możesz później odzyskać tę sesję patcha, na przykład na nowym telefonie.

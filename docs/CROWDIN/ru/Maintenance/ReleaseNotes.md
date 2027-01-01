@@ -60,7 +60,7 @@ WearOS 5, API level 34 (Android 14) имеет [ограничения](#Buildin
 
 ## Версия 4.0.2
 
-Дата выпуска: XX-12-2026
+Дата выпуска: 29-12-2026
 
 4.0.2 меняет то, как основной телефон использует Nightscout. Перед обновлением прочитайте раздел [Основной телефон только загружает данные в Nightscout](#v4changes-nightscout-upload-only).
 
@@ -74,11 +74,11 @@ WearOS 5, API level 34 (Android 14) имеет [ограничения](#Buildin
 **Новое**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Циферблат «Главный экран»](#wearos-overview-watchface): простой циферблат, который выглядит как главный экран на телефоне
+  - Циферблаты показаны как карточки с предпросмотром на экране **Wear** телефона ([циферблат, который устанавливает AAPS](#wearos-aaps-v4-watchface))
+  - Новое дополнение **Резервуар** ([Дополнения](#Watchfaces-complications))
+  - Дополнение **Цель** может быть [боковой полосой](#wearos-overview-watchface-side-bars) циферблата «Главный экран», с оставшимся временем временной цели
+- Wear OS: [выбор временной цели](#WearOsSmartwatch-temp-target-picker) со всеми предустановками телефона, включая те, которые вы создали сами. Карточка «Временная цель» может показывать ваши собственные предустановки @olorinmaia
 
 **Изменено**
 
@@ -105,13 +105,21 @@ WearOS 5, API level 34 (Android 14) имеет [ограничения](#Buildin
   - [Виджеты](../DailyLifeWithAaps/Widgets.md) **Виджет AAPS** и **Круг глюкозы AAPS** выглядят как блок состояния главного экрана
 - [Конфигурация](#configuration-v4): одна карточка на каждую категорию. Нажатие на модуль открывает его, кнопка замены меняет его @MilosKozak
 - Настройки: баннер сообщает, когда Простой режим скрывает настройки ([Простой режим](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS проверяет серийный номер и прошивку помпы при сопряжении @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - AAPS проверяет серийный номер и прошивку помпы при сопряжении
+  - Доступны только скорости ввода болюса 1,5 ед/мин и 3 ед/мин: при более высокой скорости помпа вводит только часть болюса. Более высокая скорость, выбранная раньше, меняется на 3 ед/мин (#5869)
+  - При замене резервуара или батареи со старым инфузионным набором есть шаг удаления воздуха, прежде чем помпа вернется на базовую пластину (#5854)
+  - Автоматизации по низкому уровню резервуара больше не срабатывают при запуске приложения, пока уровень еще неизвестен (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - Максимальное количество инсулина в час и в сутки указано в единицах инсулина, в том числе для концентрированного инсулина. С U200 патч раньше останавливался только при вдвое большем значении, чем задано
+  - Мастер смены патча переключает на выбранный инсулин на шаге выбора инсулина, до заправки
+  - Патч, который сам остановил подачу инсулина во время активации, активируется, а последний экран показывает, почему он ее остановил
 - Экспорт настроек через [Автоматизацию](../DailyLifeWithAaps/Automations.md): действие ждет загрузки в облако и завершается с ошибкой, когда выбранное место дает сбой @MilosKozak
 - Помощник профиля: для возраста старше 18 лет используется профиль для 18 лет (#5689) @MilosKozak
 
 **Участники**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 Полный список изменений: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

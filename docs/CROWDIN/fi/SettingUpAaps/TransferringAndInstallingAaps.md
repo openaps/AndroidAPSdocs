@@ -1,4 +1,6 @@
-# AAPS:n siirtäminen ja asentaminen älypuhelimeen
+(transferring-and-installing-aaps-on-your-smartphone)=
+
+# AAPS:n siirtäminen ja asentaminen
 
 Edellisessä osiossa, [**AAPS**:n rakentaminen](../SettingUpAaps/BuildingAaps.md), teit tietokoneella **AAPS**-sovelluksen (joka on .apk-tiedosto).
 

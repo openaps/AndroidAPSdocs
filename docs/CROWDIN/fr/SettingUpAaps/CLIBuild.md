@@ -1,4 +1,6 @@
-# Instructions de compilation en ligne de commande
+(build-instructions-for-the-command-line)=
+
+# Compilation en ligne de commande
 
 ```{admonition} For users familiar with the command-line and git
 :class: note

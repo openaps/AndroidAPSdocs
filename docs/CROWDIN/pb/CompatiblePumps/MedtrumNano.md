@@ -135,6 +135,10 @@ Esta configuração muda a quantidade máxima de insulina que pode ser aplicada 
 
 Defina um valor razoável para a sua necessidade de insulina.
 
+Os dois máximos estão em unidades de insulina (U), também quando você usa uma insulina concentrada como a U200. O **AAPS** converte esses valores para o patch. O valor mais alto que você pode definir depende do patch e da concentração: com insulina U100, um patch Nano 200U aceita até 40 U por hora e 180 U por dia.
+
+Se você usa insulina U200 e definiu estes valores no **AAPS** 4.0.1 ou mais antigo: o patch parava no dobro do valor que você tinha definido. Agora ele para no valor que você vê. Confira se os dois valores ainda atendem às suas necessidades.
+
 #### Buscar em caso de erro de conexão
 
 ***Padrão: Desligado.***
@@ -220,7 +224,7 @@ Quando o patch for detectado e preenchido, o botão **Próximo** aparece. Toque 
 
 #### Selecionar insulina
 
-Este passo só aparece se você tiver mais de uma insulina configurada no **AAPS**. Selecione a insulina com a qual você está preenchendo o patch. O **AAPS** aplica uma troca de perfil com essa insulina após a ativação.
+Este passo só aparece se você tiver mais de uma insulina configurada no **AAPS**. Selecione a insulina com a qual você está preenchendo o patch e toque em **Seguinte**. Se você escolheu uma insulina diferente da que está em uso, o **AAPS** muda para ela agora, antes da purga. Se o **AAPS** não conseguir fazer a mudança, o assistente fica neste passo e uma mensagem diz o motivo.
 
 #### Purgar o patch
 
@@ -262,6 +266,8 @@ Exceto por **Encontrar bomba**, as capturas de tela da ativação acima são de 
 ```
 
 Ela mostra quantas unidades restam no patch. Toque em **OK** para voltar à tela da bomba.
+
+Se o patch parou sozinho a administração de insulina durante a ativação, esta tela informa isso em vermelho, com o motivo, por exemplo *Suspensão por limite máximo diário*. O patch está ativo. Procure a causa, por exemplo uma configuração de insulina máxima baixa demais, e toque em **Redefinir alarmes** na tela da bomba, veja [Redefinir alarmes](#nano-reset-alarms).
 
 ```{tip}
 Depois de uma nova ativação, [exporte as suas configurações](../Maintenance/ExportImportSettings.md). Isso permite recuperar esta sessão do patch depois, por exemplo, em um telefone novo.

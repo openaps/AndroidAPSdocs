@@ -53,7 +53,9 @@ Ustawienia Equil otworzysz przyciskiem **Ustawienia** na karcie **Equil** albo i
 * **Alarm słabej baterii**: ostrzega, gdy bateria pompy jest słaba.
 * **Alarm niskiego poziomu zbiornika**: ostrzega, gdy w zbiorniku jest mało insuliny.
 * **Sygnał dźwiękowy**: jak pompa Cię ostrzega: **Wycisz**, **Tylko wibracje**, **Tylko dźwięk** lub **Wibracje i dźwięk**.
-* **Prędkość podawania bolusa**: jak szybko podawany jest bolus: **1.5 U/min (standardowa)**, **3 U/min**, **6 U/min** lub **12 U/min**. Szybszy bolus może powodować więcej alarmów zatkania.
+* **Szybkość podawania bolusa**: jak szybko podawany jest bolus: **1.5 U/min (standardowa)** lub **3 U/min**. Szybszy bolus może powodować więcej alarmów zatkania.
+
+  Od **AAPS** 4.0.2 szybkości 6 U/min i 12 U/min nie są już dostępne. Testy na prawdziwej pompie pokazały, że przy tych szybkościach pompa podaje tylko część bolusa. Jeśli jedna z nich była wybrana, **AAPS** sam ustawia szybkość na **3 U/min**.
 
 ![Wybór prędkości bolusa w ustawieniach Equil](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ Gdy pompa jest sparowana, ekran pompy pokazuje te przyciski:
 * **Wstrzymaj** / **Wznów podawanie**: zatrzymuje lub ponownie uruchamia podawanie insuliny.
 * **Zmień zbiornik**: prowadzi Cię przez odłączenie pompy, założenie nowego zbiornika (i w razie potrzeby nowej baterii), wypełnienie i ponowne przymocowanie. Pierwszy krok pyta: *Czy założysz też nowy zestaw infuzyjny (podstawkę i kaniulę)?*
   * **Tak, nowy zestaw infuzyjny**: wybierasz miejsce, kaniula jest wypełniana, a **AAPS** zapisuje zmianę insuliny i zmianę kaniuli.
-  * **Nie, tylko zbiornik lub baterię**: kaniula nie jest wypełniana, a **AAPS** zapisuje tylko zmianę insuliny.
+  * **Nie, tylko zbiornik lub baterię**: kaniula nie jest wypełniana, a **AAPS** zapisuje tylko zmianę insuliny. Od **AAPS** 4.0.2 kreator ma krok **Usuń powietrze**, zanim założysz pompę z powrotem na podstawkę: po zmianie igła pompy jest pusta. Pompa **nie** może być na podstawce. Naciskaj **Usuń powietrze**, aż na końcu igły pojawi się kropla insuliny, a potem naciśnij **Dalej**. Jeśli kropla jest już po wypełnieniu, naciśnij od razu **Dalej**.
 
   Po zmianie zbiornika poziom baterii pokazuje **-**, dopóki **AAPS** nie odczyta go ponownie z pompy.
 

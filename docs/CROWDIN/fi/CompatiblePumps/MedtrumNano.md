@@ -135,6 +135,10 @@ Tämä asetus muuttaa insuliinin enimmäismäärää, joka voidaan annostella yh
 
 Aseta tähän järkevä arvo insuliinintarpeesi mukaan.
 
+Molemmat enimmäisarvot ovat insuliiniyksikköinä (U), myös silloin, kun käytät väkevöityä insuliinia, kuten U200. **AAPS** muuntaa ne patchia varten. Suurin arvo, jonka voit asettaa, riippuu patchista ja pitoisuudesta: U100-insuliinilla Nano 200U -patch hyväksyy enintään 40 U tunnissa ja 180 U päivässä.
+
+Jos käytät U200-insuliinia ja asetit nämä arvot **AAPS**-versiossa 4.0.1 tai vanhemmassa: patch pysähtyi vasta, kun määrä oli kaksinkertainen asettamaasi arvoon verrattuna. Nyt se pysähtyy näkemäsi arvon kohdalla. Tarkista, että molemmat arvot sopivat edelleen tarpeisiisi.
+
 #### Etsi pumppua yhteysvirheen jälkeen
 
 ***Oletus: pois päältä.***
@@ -220,7 +224,7 @@ Kun patch on tunnistettu ja täytetty, **Seuraava**-painike tulee näkyviin. Nap
 
 #### Insuliinin valinta
 
-Tämä vaihe näkyy vain, jos olet määrittänyt **AAPS**:ään useamman kuin yhden insuliinin. Valitse insuliini, jolla täytät patchin. **AAPS** tekee aktivoinnin jälkeen profiilin vaihdon tällä insuliinilla.
+Tämä vaihe näkyy vain, jos olet määrittänyt **AAPS**:ään useamman kuin yhden insuliinin. Valitse insuliini, jolla täytät patchin, ja napauta sitten **Seuraava**. Jos valitsit muun kuin käytössä olevan insuliinin, **AAPS** vaihtaa siihen nyt, ennen esitäyttöä. Jos **AAPS** ei voi tehdä vaihtoa, ohjattu toiminto pysyy tässä vaiheessa ja viesti kertoo syyn.
 
 #### Patchin esitäyttö
 
@@ -262,6 +266,8 @@ Lukuun ottamatta **Etsi pumppu** -vaihetta yllä olevat aktivoinnin kuvakaappauk
 ```
 
 Siinä näkyy, montako yksikköä patchissa on jäljellä. Palaa pumppunäkymään napauttamalla **OK**.
+
+Jos patch pysäytti insuliinin annostelun itse aktivoinnin aikana, tämä näyttö kertoo sen punaisella ja näyttää syyn, esimerkiksi *keskeytetty: päivän enimmäismäärä ylittyi*. Patch on aktiivinen. Etsi syy, esimerkiksi liian matala insuliinin enimmäismäärän asetus, ja napauta sitten pumppunäkymässä **Nollaa hälytykset**, katso [Nollaa hälytykset](#nano-reset-alarms).
 
 ```{tip}
 Uuden aktivoinnin jälkeen [vie asetuksesi](../Maintenance/ExportImportSettings.md). Näin voit palauttaa tämän patchin käyttöjakson myöhemmin, esimerkiksi uudessa puhelimessa.

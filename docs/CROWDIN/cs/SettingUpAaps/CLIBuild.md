@@ -1,4 +1,6 @@
-# Návod na sestavení z příkazové řádky
+(build-instructions-for-the-command-line)=
+
+# Sestavení z příkazové řádky
 
 ```{admonition} For users familiar with the command-line and git
 :class: note

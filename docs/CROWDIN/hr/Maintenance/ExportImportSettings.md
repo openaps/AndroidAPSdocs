@@ -107,9 +107,9 @@ Da biste izvezli ili uvezli postavke, otvorite **izbornik** (☰) i odaberite **
 (ExportImportSettings-Automating-Settings-Export)=
 ### Automatizacija izvoza postavki
 
-Da biste automatizirali izvoz postavki [(**pogledajte Automatizaciju**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export), otvorite [**Postavke** > **Održavanje**](#preferences-maintenance-settings), proširite **Izvoz postavki bez nadzora** i uključite **Omogući automatski izvoz postavki**.
+Da biste automatizirali izvoz postavki [(**pogledajte Automatizaciju**)](#automating-preference-settings-export), otvorite [**Postavke** > **Održavanje**](#preferences-maintenance-settings), proširite **Izvoz postavki bez nadzora** i uključite **Omogući automatski izvoz postavki**.
 
-Sada možete postaviti [Automatizaciju](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) da izvozi postavke, redovito (_npr._ svaki tjedan) ili nakon promjene Pod-a.
+Sada možete postaviti [Automatizaciju](#automating-preference-settings-export) da izvozi postavke, redovito (_npr._ svaki tjedan) ili nakon promjene Pod-a.
 
 _**Napomena:** Pri uvozu postavki korisnik uvijek mora upisati glavnu lozinku AAPS-a!_
 
@@ -189,6 +189,20 @@ Ako je datoteka odabrala pumpu koju ova verzija **AAPS-a** nema, **AAPS** prelaz
 14. Samo za korisnike pumpi bez katetera (Omnipod i Medtrum) – ako ste označili **Zamijeni i postavke pumpe**, a vaše **Postavke** nisu spremljene tijekom Pod-a koji trenutno koristite, morat ćete pokrenuti novi Pod da biste započeli isporuku inzulina.
 
 **Rješavanje problema:** ako na glavnom zaslonu **AAPS-a** ne možete postaviti aktivni profil, otvorite **izbornik** (☰) gore lijevo > **Konfiguracija** > **Pumpa** > prebacite na **Virtualna pumpa** > zatim se vratite na svoju vrstu pumpe
+
+(ExportImportSettings-import-from-aaps-3)=
+
+### Uvoz datoteke postavki iz AAPS-a 3.x
+
+Istim koracima možete uvesti i datoteku postavki izvezenu iz **AAPS-a** 3.3 ili 3.4. Datoteka mora biti šifrirani izvoz (zaštićen vašom glavnom lozinkom).
+
+- Na popisu datoteka **AAPS** upozorava da je datoteka iz druge glavne verzije. To je očekivano: nakon uvoza provjerite svoje postavke.
+- Postavke koje su preimenovane u **AAPS-u** v4 pretvaraju se kada dodirnete **U redu**. Prije toga ništa se ne mijenja.
+- Broj postavki prikazan u dijalogu **Primijeniti uvezene postavke?** može biti manji od broja postavki koje se stvarno promijene.
+- Uvoze se vaši profili, dodaci odabrani pod **Konfiguracija**, vaši ciljevi i način rada petlje. Ako ste koristili dodatak **Dinamički ISF**, **AAPS** odabire **SMB** i uključuje **Dinamički ISF**.
+- Vaš inzulin se ne uvozi. Nakon uvoza provjerite inzulin s oznakom **AKTIVAN** pod **Upravljanje → Postavke inzulina**, pogledajte [Inzulin koji se koristi ne može se uređivati](#v4changes-active-insulin).
+- Datoteka iz **AAPS-a** 3.3 još sadrži stare podatke za prijavu na Tidepool. Oni se uklanjaju i morate se ponovno [prijaviti na Tidepool](../SettingUpAaps/Tidepool.md).
+- Postavke koje pripadaju samo ovom telefonu, na primjer dokle je stigla sinkronizacija s Nightscoutom, xDrip+ ili Tidepoolom, nikada se ne uvoze. Postavke koje ova verzija **AAPS-a** ne poznaje preskaču se.
 
 ### Napomena za korisnike Dana RS
 

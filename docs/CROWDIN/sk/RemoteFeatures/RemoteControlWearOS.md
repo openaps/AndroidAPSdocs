@@ -205,8 +205,8 @@ AAPS poskytuje tieto komplikácie. „Otvorí“ znamená, čo urobí ťuknutie,
 
 * **Bazálna dávka** (`SHORT TEXT`, otvorí *Ponuka*): aktuálna bazálna dávka.
 * **Bazál & IOB** (`SHORT TEXT`, otvorí *Ponuka*): v prvom riadku aktívny inzulín, v druhom bazálna dávka.
-* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **Bazál & Cieľ** (`SHORT TEXT`, otvorí *výber dočasného cieľa*): v prvom riadku cieľ, a keď beží dočasný cieľ, aj zostávajúci čas, v druhom bazálna dávka.
+* **Cieľ** (`RANGED VALUE` / `SHORT TEXT`, otvorí *výber dočasného cieľa*): v prvom riadku cieľ, a keď beží dočasný cieľ, v druhom jeho zostávajúci čas. {bdg-info}`AAPS 4.0.2+` Ako ukazovateľ zobrazuje aj to, koľko času dočasného cieľa zostáva. Ukazovateľ je na začiatku plný a na konci prázdny. Bez dočasného cieľa je prázdny. Pozrite [Bočné pruhy](#wearos-overview-watchface-side-bars) ciferníka Prehľad.
 * **Bazál, COB & IOB** (`SHORT TEXT`, otvorí *Ponuka*): v prvom riadku bazálna dávka, v druhom aktívne sacharidy a aktívny inzulín.
 
 **Okruh a telefón**
@@ -221,24 +221,24 @@ Výber **Režim prevádzky**, otvorený z komplikácie, z hlavnej ponuky alebo z
 
 (WearOsSmartwatch-temp-target-picker)=
 
-### Temp Target picker
+### Výber dočasného cieľa
 
-{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+{bdg-info}`AAPS 4.0.2+` Výber **dočasného cieľa** je zoznam dočasných cieľov, ktoré môžete spustiť. Otvorí ho ťuknutie na komplikáciu **Bazál & Cieľ** alebo **Cieľ**. Otvorí ho aj **Dočasný cieľ** v hlavnej ponuke, **TempT** na dlaždici Akcie a **Predvoľby** na dlaždici Dočasný cieľ. Pred verziou 4.0.2 otvárali dialóg pre vlastný dočasný cieľ.
 
-| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+| Beží dočasný cieľ                                                                                                                 | Predvoľby, ktoré ste vytvorili v telefóne                                                                                                     |
+| --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Výber dočasného cieľa s bežiacim dočasným cieľom, tlačidlom Zrušiť a prvou predvoľbou](../images/wearos/temp_target_picker.png) | ![Výber dočasného cieľa s dvoma predvoľbami používateľa a položkou Vlastný dočasný cieľ](../images/wearos/temp_target_picker_own_presets.png) |
 
-* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
-* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
-* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
-* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+* **Hore** je cieľ, ktorý sa práve používa, aj s jednotkou. Pri dočasnom cieli s koncom je tam aj zostávajúci čas. Ikona scény vedľa času znamená, že cieľ nastavila aktívna [scéna](#scenes-from-watch).
+* **Zrušiť** zastaví bežiaci dočasný cieľ. Zobrazuje sa, iba keď beží dočasný cieľ.
+* **Predvoľby z telefónu**, v rovnakom poradí ako v telefóne. Prvé sú **Pred jedlom**, **Aktivita** a **Hypoglykémia**, potom predvoľby, ktoré ste vytvorili sami, s fialovou ceruzkou. Každá predvoľba zobrazuje svoj cieľ a trvanie. Ako predvoľbu pridať alebo zmeniť, nájdete v časti [Nastavenie a správa dočasných cieľov](#TempTargets-manage-v4).
+* **Vlastný dočasný cieľ** otvorí dialóg, kde trvanie a cieľ nastavíte sami.
 
-A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+Ťuknutie na riadok pošle požiadavku do telefónu. Potvrďte ju v hodinkách, rovnako ako každú inú akciu.
 
-While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+Kým beží [scéna](../DailyLifeWithAaps/Scenes.md), telefón nový dočasný cieľ odmietne, okrem predvoľby **Hypoglykémia**, a hodinky zobrazia správu z telefónu. Pozrite [Čo nemôžete zmeniť, kým scéna beží](#scenes-locks).
 
-The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
+Zoznam predvolieb dostávajú hodinky z telefónu. Telefón s **AAPS** starším ako 4.0.2 žiadny zoznam neposiela. Výber potom zobrazuje tri pevné predvoľby **Jedlo**, **Aktivita** a **Hypo**, bez cieľa a trvania, a žiadnu z predvolieb, ktoré ste vytvorili.
 
 (WearOsSmartwatch-complication-settings)=
 
@@ -304,14 +304,14 @@ Skratky k dialógom aplikácie **AAPS** v hodinkách. V nastaveniach dlaždice v
 * **Inzulín**: bolus zadaný v jednotkách
 * **Sacharidy**: sacharidy, aj predĺžené sacharidy. Prijme sa aj **záporné** množstvo, až do výšky vašich aktuálnych COB, na opravu sacharidov, ktoré ste zadali skôr. Odstránenie sacharidov sa zobrazuje v grafe glykémie v hodinkách.
 * **eSacharidy**: predĺžené sacharidy
-* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
+* **TempT**: [výber dočasného cieľa](#WearOsSmartwatch-temp-target-picker) s predvoľbami z telefónu a vlastným dočasným cieľom. Pred verziou **AAPS** 4.0.2 otváral dialóg pre vlastný cieľ a trvanie.
 * **Prepnutie profilu**: prepnutie profilu s percentom, časovým posunom a trvaním
 
 ![Nastavenia dlaždice Akcie: jedna položka na pozíciu](../images/wearos/tiles/tile_settings_actions.png)
 
 Dialógy, ktoré tlačidlá otvárajú. Na ďalšiu stránku dialógu prejdete potiahnutím sprava doľava; na poslednej stránke ťuknite na fajku a požiadavka sa pošle do telefónu:
 
-| Ošetr                                                                                | Inzulín                                                        | Sacharidy                                                      | eSacharidy                                                        | Custom temp target                                                                          | Prepnutie profilu                                                               |
+| Ošetr                                                                                | Inzulín                                                        | Sacharidy                                                      | eSacharidy                                                        | Vlastný dočasný cieľ                                                                        | Prepnutie profilu                                                               |
 | ------------------------------------------------------------------------------------ | -------------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | ![Dialóg ošetrenia, stránka inzulínu](../images/wearos/dialogs/dialog_treatment.png) | ![Dialóg Inzulín](../images/wearos/dialogs/dialog_insulin.png) | ![Dialóg Sacharidy](../images/wearos/dialogs/dialog_carbs.png) | ![Dialóg eSacharidov](../images/wearos/dialogs/dialog_ecarbs.png) | ![Dialóg dočasného cieľa, stránka trvania](../images/wearos/dialogs/dialog_temp_target.png) | ![Dialóg prepnutia profilu](../images/wearos/dialogs/dialog_profile_switch.png) |
 
@@ -329,9 +329,9 @@ Dočasné ciele z predvolieb v telefóne. Trvanie a cieľ každej predvoľby nas
 * **Jedlo**: pred jedlom, nižší cieľ, aby bolo pri jedle viac aktívneho inzulínu
 * **Hypo**: vyšší cieľ počas liečby hypoglykémie
 * **Ručne**: vlastný cieľ a trvanie
-* **Cancel**: stops the running temporary target
-* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
-* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
+* **Zrušiť**: zastaví bežiaci dočasný cieľ
+* **Predvoľby** {bdg-info}`AAPS 4.0.2+`: otvorí [výber dočasného cieľa](#WearOsSmartwatch-temp-target-picker) so všetkými predvoľbami z telefónu.
+* **Predvoľby, ktoré ste vytvorili v telefóne** {bdg-info}`AAPS 4.0.2+`: každá môže mať na dlaždici svoju pozíciu. Pozícia zobrazuje názov predvoľby a fialovú ceruzku. Keď predvoľbu v telefóne vymažete, jej pozícia na dlaždici zostane prázdna a nastavenia dlaždice pri nej zobrazujú **Nedostupná**.
 
 ### Dlaždica Rýchly sprievodca
 

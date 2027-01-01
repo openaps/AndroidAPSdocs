@@ -1,4 +1,6 @@
-# Uygulamanın ve dokümantasyonun çeviri durumu
+(state-of-translation-for-the-app-and-the-documentation)=
+
+# Çeviri durumu
 
 Durum saatte bir güncellenir ve yalnızca Crowdin'deki durumu yansıtır.
 

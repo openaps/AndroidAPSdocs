@@ -11,7 +11,7 @@ Tıbbi cihazlarla ilgili düzenlemeler nedeniyle **AAPS** indirilmeye hazır ola
 - Yeni sürüm, yayınlandığı anda Facebook'ta da duyurulur.
 - Sürüm yayınlandıktan sonra, güncellemeye başlamadan önce lütfen [Sürüm notlarını](ReleaseNotes.md) ayrıntılı okuyun ve sorularınızı Facebook veya Discord'da toplulukla netleştirin.
 - **AAPS** 3.x'ten mi güncelliyorsunuz? Önce [AAPS v4'te neler değişti](V4Changes.md) sayfasını okuyun: taşınan, adı değişen veya kaldırılan özellikleri listeler.
-- [Ayarlarınızı dışa aktarmayı](ExportImportSettings.md) unutmayın. Güncellemeden sonra bunları yeniden içe aktardığınızda, pompa ayarlarının da değiştirilip değiştirilmeyeceğini siz seçersiniz.
+- [Ayarlarınızı dışa aktarmayı](ExportImportSettings.md) unutmayın. Güncellemeden sonra bunları yeniden içe aktarmanız gerekirse (örneğin yeni bir anahtar deposuyla yeniden yüklemeden sonra), pompa ayarlarının da değiştirilip değiştirilmeyeceğini siz seçersiniz.
 
 ## AAPS'i tarayıcı ile oluşturarak güncelleme
 
@@ -37,7 +37,7 @@ Bu adımlar her oluşturma yöntemi için aynıdır. Güncellemeden sonra özel 
 Yeni apk'yı yükledikten sonra:
 
 - sol üstteki **menüyü** (☰) ve ardından **Hakkında**'yı açarak telefonunuzdaki **AAPS** sürümünü kontrol edebilirsiniz (aşağıdaki ekran görüntüsünde olduğu gibi). Güncel **AAPS** sürümünü görebilirsiniz;
-- ayarlarınızı içe aktardığınızdan emin olun; ve
+- önce **AAPS**'i kaldırmanız gerektiyse, ayarlarınızı içe aktardığınızdan emin olun; ve
 - lütfen **Ayarlar** altındaki **AAPS** ayarlarınızı kontrol edin ve hâlâ doğru olduklarından emin olun.
 
 ![Yüklü AAPS sürümünü gösteren Hakkında iletişim kutusu](../images/update/about_dialog_version.png)

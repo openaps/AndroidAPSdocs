@@ -1,5 +1,7 @@
 (bluetoothtroubleshooting-bluetooth-related-issues)=
 
+(bluetooth-related-issues)=
+
 # Bluetooth ile ilgili sorunlar
 
 Bazı kullanıcılar Bluetooth ile ilgili sorunlar yaşıyor: Omnipod DASH etkinleştirme hataları, Medtrum Nano bağlantı sorunları ve diğer Pod hataları. Bu sorunların çoğunun nedeni aşağıdaki sorunlardan biridir.

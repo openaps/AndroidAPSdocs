@@ -1,5 +1,7 @@
 (bluetoothtroubleshooting-bluetooth-related-issues)=
 
+(bluetooth-related-issues)=
+
 # 블루투스 관련 문제
 
 일부 사용자는 블루투스와 관련된 Omnipod DASH 활성화 실패, Medtrum Nano 연결 문제와 그 밖의 Pod 오류를 겪고 있습니다. 이 문제의 대부분은 아래 원인 중 하나로 설명할 수 있습니다.

@@ -1,6 +1,8 @@
 (bluetoothtroubleshooting-bluetooth-related-issues)=
 
-# Probleme legate de Bluetooth
+(bluetooth-related-issues)=
+
+# Depanarea Bluetooth
 
 Unii utilizatori au întâmpinat eșecuri de activare a Omnipod DASH, probleme de conectivitate la Medtrum Nano și alte erori ale pompei legate de Bluetooth. Multe dintre aceste probleme pot fi atribuite uneia dintre următoarele cauze.
 

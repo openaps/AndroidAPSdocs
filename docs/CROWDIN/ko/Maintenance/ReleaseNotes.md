@@ -60,7 +60,7 @@ WearOS 5, API 레벨 34(Android 14)에는 [제한 사항](#BuildingAapsWearOs-We
 
 ## 버전 4.0.2
 
-출시일: XX-12-2026
+출시일: 29-12-2026
 
 4.0.2에서는 메인 휴대폰이 Nightscout를 사용하는 방식이 바뀝니다. 업데이트하기 전에 [메인 휴대폰은 Nightscout에 업로드만 합니다](#v4changes-nightscout-upload-only)를 읽으십시오.
 
@@ -74,11 +74,11 @@ WearOS 5, API 레벨 34(Android 14)에는 [제한 사항](#BuildingAapsWearOs-We
 **새 기능**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [개요 워치 페이스](#wearos-overview-watchface): 휴대폰의 개요 화면과 비슷한 간단한 워치 페이스
+  - 휴대폰의 **워치** 화면에서 워치 페이스가 미리보기가 있는 카드로 표시됩니다([AAPS가 설치하는 워치 페이스](#wearos-aaps-v4-watchface))
+  - 새 컴플리케이션 **레저버**([컴플리케이션](#Watchfaces-complications))
+  - **목표** 컴플리케이션을 개요 워치 페이스의 [옆 막대](#wearos-overview-watchface-side-bars)로 쓸 수 있으며, 임시 목표의 남은 시간도 표시됩니다
+- Wear OS: 직접 만든 프리셋을 포함해 휴대폰의 모든 프리셋이 있는 [임시 목표 선택 화면](#WearOsSmartwatch-temp-target-picker). 임시 목표 타일에 직접 만든 프리셋을 표시할 수 있습니다 @olorinmaia
 
 **변경됨**
 
@@ -105,13 +105,21 @@ WearOS 5, API 레벨 34(Android 14)에는 [제한 사항](#BuildingAapsWearOs-We
   - [위젯](../DailyLifeWithAaps/Widgets.md) **AAPS 위젯**과 **AAPS 혈당 원**은 메인 화면의 상태 블록과 같은 모양입니다
 - [구성](#configuration-v4): 분류마다 카드 하나. 플러그인을 탭하면 플러그인이 열리고, 교체 버튼으로 플러그인을 바꿉니다 @MilosKozak
 - 설정: 간단 모드가 설정을 숨기면 배너가 알려 줍니다([간단 모드](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS가 페어링할 때 펌프의 일련번호와 펌웨어를 확인합니다 @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - AAPS가 페어링할 때 펌프의 일련번호와 펌웨어를 확인합니다
+  - 볼러스 속도는 1.5 U/min과 3 U/min만 제공됩니다: 더 빠른 속도에서는 펌프가 볼러스의 일부만 주입합니다. 이전에 선택한 더 빠른 속도는 3 U/min으로 설정됩니다 (#5869)
+  - 기존 주입 세트를 그대로 두고 레저버나 배터리를 교체할 때, 펌프를 베이스 플레이트에 다시 부착하기 전에 공기를 제거하는 단계가 있습니다 (#5854)
+  - 레저버 잔량 부족에 대한 자동화가 앱을 시작할 때, 잔량을 아직 알 수 없는 동안에는 더 이상 실행되지 않습니다 (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - 시간당 및 일일 최대 인슐린은 농축 인슐린을 사용할 때에도 인슐린 단위(U)입니다. 이 버전 이전에는 U200을 사용하면 패치가 설정값의 두 배에서 중지되었습니다
+  - 패치 교체 마법사가 프라임 전, 인슐린 단계에서 선택한 인슐린으로 전환합니다
+  - 활성화 중에 스스로 인슐린 주입을 중지한 패치도 활성화되며, 마지막 화면에 중지된 이유가 표시됩니다
 - [자동화](../DailyLifeWithAaps/Automations.md)로 설정 내보내기: 동작이 클라우드 업로드를 기다리며, 선택한 위치 중 하나가 실패하면 동작도 실패합니다 @MilosKozak
 - 프로파일 도우미: 18세가 넘는 나이는 18세의 프로파일을 받습니다 (#5689) @MilosKozak
 
 **기여자**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 전체 변경 기록: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

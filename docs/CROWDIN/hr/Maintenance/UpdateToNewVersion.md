@@ -11,7 +11,7 @@
 - Nova verzija bit će objavljena i na Facebooku u trenutku izdavanja.
 - Nakon izdavanja pažljivo pročitajte [Bilješke o izdanju](ReleaseNotes.md) i sva pitanja razjasnite sa zajednicom na Facebooku ili Discordu prije nego što nastavite s ažuriranjem.
 - Ažurirate s **AAPS-a** 3.x? Najprije pročitajte [Što se promijenilo u AAPS-u v4](V4Changes.md): tamo su navedene značajke koje su premještene, preimenovane ili uklonjene.
-- Ne zaboravite [izvesti svoje postavke](ExportImportSettings.md). Kad ih nakon ažuriranja ponovno uvezete, birate hoće li se zamijeniti i postavke pumpe.
+- Ne zaboravite [izvesti svoje postavke](ExportImportSettings.md). Ako ih nakon ažuriranja morate ponovno uvesti (na primjer nakon ponovne instalacije s novim spremištem ključeva), birate hoće li se zamijeniti i postavke pumpe.
 
 ## Ažuriranje AAPS-a izradom u pregledniku
 
@@ -37,7 +37,7 @@ Ovi koraci su isti za svaku metodu izrade. Provjerite u [Bilješkama o izdanju](
 Nakon što ste instalirali novi APK:
 
 - verziju **AAPS-a** na telefonu možete provjeriti tako da otvorite **izbornik** (☰) gore lijevo, a zatim **O aplikaciji** (kao na snimci zaslona ispod). Može se vidjeti trenutačna verzija **AAPS-a**;
-- provjerite jeste li uvezli svoje postavke; i
+- ako ste najprije morali deinstalirati **AAPS**, provjerite jeste li uvezli svoje postavke; i
 - provjerite svoje postavke **AAPS-a** pod **Postavke** i uvjerite se da su i dalje točne.
 
 ![Dijaloški okvir O aplikaciji s instaliranom verzijom AAPS-a](../images/update/about_dialog_version.png)

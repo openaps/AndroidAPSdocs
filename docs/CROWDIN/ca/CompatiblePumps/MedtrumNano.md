@@ -135,6 +135,10 @@ Aquesta opció canvia la quantitat màxima d'insulina que es pot lliurar en un d
 
 Poseu-hi un valor raonable per a les vostres necessitats d'insulina.
 
+Els dos màxims són en unitats d'insulina (U), també quan feu servir una insulina concentrada com U200. **AAPS** els converteix per al patch. El valor més alt que podeu definir depèn del patch i de la concentració: amb insulina U100, un patch Nano 200U accepta fins a 40 U per hora i 180 U per dia.
+
+Si feu servir insulina U200 i vau definir aquests valors a **AAPS** 4.0.1 o anterior: el patch s'aturava al doble del valor que havíeu definit. Ara s'atura al valor que veieu. Comproveu que els dos valors encara s'ajusten a les vostres necessitats.
+
 #### Cercar en cas d'error de connexió
 
 ***Per defecte: desactivat.***
@@ -220,7 +224,7 @@ Quan el patch es detecta i està ple, apareix el botó **Següent**. Toqueu-lo.
 
 #### Seleccionar insulina
 
-Aquest pas només apareix si teniu més d'una insulina configurada a **AAPS**. Seleccioneu la insulina amb què ompliu el patch. Després de l'activació, **AAPS** aplica un canvi de perfil amb aquesta insulina.
+Aquest pas només apareix si teniu més d'una insulina configurada a **AAPS**. Seleccioneu la insulina amb què ompliu el patch i després toqueu **Següent**. Si heu triat una insulina diferent de la que es fa servir, **AAPS** hi canvia ara, abans de l'encebament. Si **AAPS** no pot fer el canvi, l'assistent es queda en aquest pas i un missatge us diu per què.
 
 #### Encebar el patch
 
@@ -262,6 +266,8 @@ A part de **Cercar bomba**, les captures de pantalla de l'activació d'aquí dal
 ```
 
 Mostra quantes unitats queden al patch. Toqueu **OK** per tornar a la pantalla de la bomba.
+
+Si el patch ha aturat ell mateix el lliurament d'insulina durant l'activació, aquesta pantalla ho diu en vermell, amb el motiu, per exemple *suspesa per màxim diari*. El patch està actiu. Busqueu-ne la causa, per exemple un valor d'insulina màxima massa baix, i després toqueu **Restablir alarmes** a la pantalla de la bomba, vegeu [Restablir alarmes](#nano-reset-alarms).
 
 ```{tip}
 Després d'una activació nova, [exporteu la configuració](../Maintenance/ExportImportSettings.md). Així podreu recuperar aquesta sessió del patch més endavant, per exemple en un telèfon nou.

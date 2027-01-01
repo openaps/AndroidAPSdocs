@@ -135,6 +135,10 @@ Denne indstilling ændrer den største mængde insulin, der kan gives på én da
 
 Sæt den til en fornuftig værdi i forhold til dit insulinbehov.
 
+Begge maksimumværdier er i insulinenheder (IE), også når du bruger en koncentreret insulin som U200. **AAPS** omregner dem til patchen. Den højeste værdi, du kan indstille, afhænger af patchen og af koncentrationen: med U100-insulin accepterer en Nano 200U-patch op til 40 IE pr. time og 180 IE pr. dag.
+
+Hvis du bruger U200-insulin, og du har indstillet disse værdier i **AAPS** 4.0.1 eller ældre: patchen stoppede først ved det dobbelte af den værdi, du havde indstillet. Nu stopper den ved den værdi, du ser. Tjek, at begge værdier stadig passer til dit behov.
+
 #### Scan ved forbindelsesfejl
 
 ***Standard: Fra.***
@@ -220,7 +224,7 @@ Når patchen er fundet og fyldt, vises knappen **Næste**. Tryk på den.
 
 #### Vælg insulin
 
-Dette trin vises kun, hvis du har sat mere end én insulin op i **AAPS**. Vælg den insulin, du fylder patchen med. **AAPS** laver et profilskift med denne insulin efter aktiveringen.
+Dette trin vises kun, hvis du har sat mere end én insulin op i **AAPS**. Vælg den insulin, du fylder patchen med, og tryk så på **Næste**. Hvis du har valgt en anden insulin end den, der er i brug, skifter **AAPS** til den nu, før klargøringen. Hvis **AAPS** ikke kan skifte, bliver guiden på dette trin, og en besked fortæller dig hvorfor.
 
 #### Klargør patchen
 
@@ -262,6 +266,8 @@ Bortset fra **Find pumpe** er skærmbillederne af aktiveringen ovenfor fra en æ
 ```
 
 Den viser, hvor mange enheder der er tilbage i patchen. Tryk på **OK** for at gå tilbage til pumpeskærmen.
+
+Hvis patchen selv stoppede insulintilførslen under aktiveringen, står det med rødt på denne skærm, med årsagen, f.eks. *dagsmaksimum suspenderet*. Patchen er aktiv. Find årsagen, f.eks. en indstilling for maks. insulin, der er for lav, og tryk så på **Nulstil alarmer** på pumpeskærmen, se [Nulstil alarmer](#nano-reset-alarms).
 
 ```{tip}
 Efter en ny aktivering skal du [eksportere dine indstillinger](../Maintenance/ExportImportSettings.md). Så kan du senere gendanne denne patch-session, f.eks. på en ny telefon.

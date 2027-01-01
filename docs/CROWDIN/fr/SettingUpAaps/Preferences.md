@@ -522,7 +522,7 @@ Vous pouvez aider à améliorer **AAPS** en envoyant des rapports de plantage au
 
 **Export des paramètres sans surveillance**<br/> Si vous activez cette fonction, vous autorisez **AAPS** à exporter les paramètres sans action de l'utilisateur. Pour cela, le mot de passe principal est enregistré de façon sécurisée sur votre téléphone (seulement) lors du prochain export manuel. Le mot de passe enregistré est utilisé pendant 4 semaines au maximum. Après 4 semaines, vous recevez une notification qui indique que le mot de passe va bientôt expirer. Pendant un délai de grâce d'1 semaine, vous pouvez alors renouveler le mot de passe en exportant manuellement les paramètres depuis le menu Maintenance.
 
-Après ce délai de grâce d'1 semaine, le mot de passe enregistré expire et tout export automatique des paramètres est annulé, avec une notification qui demande de saisir à nouveau le mot de passe. [(**Exports automatiques des paramètres**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) seront enregistrés dans les listes 'Careportal' et 'Entrées utilisateur' d'**AAPS**, sous Traitements.
+Après ce délai de grâce d'1 semaine, le mot de passe enregistré expire et tout export automatique des paramètres est annulé, avec une notification qui demande de saisir à nouveau le mot de passe. [(**Exports automatiques des paramètres**)](#automating-preference-settings-export) seront enregistrés dans les listes 'Careportal' et 'Entrées utilisateur' d'**AAPS**, sous Traitements.
 
 Après avoir activé cette option, faites un export manuel des paramètres. Le mot de passe vous sera demandé et **AAPS** pourra l'enregistrer.
 

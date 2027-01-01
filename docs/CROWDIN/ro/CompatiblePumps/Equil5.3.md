@@ -53,7 +53,9 @@ Deschideți setările Equil cu **Setări** de pe cardul **Equil** sau cu pictogr
 * **Alarmă baterie descărcată**: vă avertizează când bateria pompei este descărcată.
 * **Alarmă nivel scăzut de insulină**: vă avertizează când insulina din rezervor este puțină.
 * **Sunet alertă**: modul în care pompa vă alertează: **Amuțiți**, **Doar vibrare**, **Doar sunet** sau **Vibrare și sunet**.
-* **Viteză bolus**: cât de repede este administrat un bolus: **1,5 U/min (standard)**, **3 U/min**, **6 U/min** sau **12 U/min**. Un bolus mai rapid poate provoca mai multe alarme de ocluzie.
+* **Viteză bolus**: cât de repede este administrat un bolus: **1,5 U/min (standard)** sau **3 U/min**. Un bolus mai rapid poate provoca mai multe alarme de ocluzie.
+
+  Începând cu **AAPS** 4.0.2, vitezele 6 U/min și 12 U/min nu mai sunt oferite. Testele pe o pompă reală au arătat că, la aceste viteze, pompa administrează doar o parte din bolus. Dacă ați ales una dintre ele, **AAPS** setează singur viteza la **3 U/min**.
 
 ![Opțiunile pentru viteza bolusului în setările Equil](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ După ce pompa este asociată, ecranul pompei afișează aceste butoane:
 * **Suspendați** / **Reluați administrarea**: oprește sau repornește administrarea de insulină.
 * **Schimbare rezervor**: vă ghidează prin detașarea pompei, montarea unui rezervor nou (și, dacă este nevoie, a unei baterii noi), amorsare și atașarea ei din nou. Primul pas întreabă *Veți pune și un nou set de infuzie (placă de bază și canulă)?*
   * **Da, set nou de infuzie**: alegeți locul, canula este amorsată, iar **AAPS** înregistrează o schimbare de insulină și o schimbare de canulă.
-  * **Nu, doar rezervor sau baterie**: canula nu este amorsată, iar **AAPS** înregistrează doar o schimbare de insulină.
+  * **Nu, doar rezervor sau baterie**: canula nu este amorsată, iar **AAPS** înregistrează doar o schimbare de insulină. Începând cu **AAPS** 4.0.2, asistentul are un pas **Evacuați aer** înainte să puneți pompa înapoi pe placa de bază: acul pompei este gol după schimbare. Pompa **nu** trebuie să fie pe placa ei de bază. Apăsați **Evacuați aer** până când apare o picătură de insulină pe vârful acului, apoi apăsați **Următor**. Dacă există deja o picătură după umplere, apăsați direct **Următor**.
 
   După o schimbare de rezervor, nivelul bateriei afișează **-** până când **AAPS** îl citește din nou din pompă.
 

@@ -11,7 +11,7 @@
 - Nowa wersja zostanie też ogłoszona na Facebooku w dniu wydania.
 - Po wydaniu nowej wersji dokładnie przeczytaj [Informacje o wersji](ReleaseNotes.md) i wyjaśnij wszystkie pytania ze społecznością na Facebooku lub Discordzie, zanim zaczniesz aktualizację.
 - Aktualizujesz z **AAPS** 3.x? Najpierw przeczytaj [Co zmieniło się w AAPS v4](V4Changes.md): znajdziesz tam funkcje, które zostały przeniesione, mają nową nazwę lub zostały usunięte.
-- Nie zapomnij [wyeksportować ustawień](ExportImportSettings.md). Gdy po aktualizacji zaimportujesz je ponownie, wybierasz, czy ustawienia pompy też mają zostać zastąpione.
+- Nie zapomnij [wyeksportować ustawień](ExportImportSettings.md). Jeśli po aktualizacji musisz zaimportować je ponownie (na przykład po ponownej instalacji z nowym magazynem kluczy), wybierasz, czy ustawienia pompy też mają zostać zastąpione.
 
 ## Aktualizacja AAPS przez budowanie w przeglądarce
 
@@ -37,7 +37,7 @@ Te kroki są takie same dla każdej metody budowania. Sprawdź na stronie [Infor
 Po zainstalowaniu nowego pliku apk:
 
 - możesz sprawdzić wersję **AAPS** w telefonie: otwórz **menu** (☰) w lewym górnym rogu, a następnie **O aplikacji** (jak na zrzucie ekranu poniżej). Możesz sprawdzić aktualną wersję **AAPS**;
-- upewnij się, że zaimportowałeś ustawienia; oraz
+- jeśli trzeba było najpierw odinstalować **AAPS**, upewnij się, że zaimportowałeś ustawienia; oraz
 - sprawdź ustawienia **AAPS** w **Ustawieniach** i upewnij się, że nadal są prawidłowe.
 
 ![Okno „O aplikacji” z zainstalowaną wersją AAPS](../images/update/about_dialog_version.png)

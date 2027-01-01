@@ -135,6 +135,10 @@ Diese Einstellung begrenzt die maximal an einem Tag abzugebende Insulinmenge. Wi
 
 Setze den Wert auf eine für Deine speziellen Insulin-Anforderungen vernünftigen Wert.
 
+Beide Maximalwerte sind in Insulineinheiten (IE) angegeben, auch wenn Du ein konzentriertes Insulin wie U200 verwendest. **AAPS** rechnet sie für den Patch um. Der höchste Wert, den Du einstellen kannst, hängt vom Patch und von der Konzentration ab: Mit U100-Insulin nimmt ein Patch Nano 200U bis zu 40 IE pro Stunde und 180 IE pro Tag an.
+
+Wenn Du U200-Insulin verwendest und diese Werte in **AAPS** 4.0.1 oder älter eingestellt hast: Der Patch stoppte erst beim doppelten Wert von dem, was Du eingestellt hattest. Jetzt stoppt er bei dem Wert, den Du siehst. Prüfe, ob beide Werte noch zu Deinem Bedarf passen.
+
 #### Scan bei Verbindungsfehler
 
 ***Standard: Aus.***
@@ -220,7 +224,7 @@ Ist der Patch erkannt und gefüllt, erscheint die Schaltfläche **Weiter**. Tipp
 
 #### Insulin auswählen
 
-Dieser Schritt erscheint nur, wenn Du in **AAPS** mehr als ein Insulin eingerichtet hast. Wähle das Insulin aus, mit dem Du den Patch füllst. **AAPS** führt nach der Aktivierung einen Profilwechsel mit diesem Insulin durch.
+Dieser Schritt erscheint nur, wenn Du in **AAPS** mehr als ein Insulin eingerichtet hast. Wähle das Insulin aus, mit dem Du den Patch füllst, und tippe dann auf **Weiter**. Wenn Du ein anderes Insulin gewählt hast als das, das gerade verwendet wird, wechselt **AAPS** jetzt dazu, vor dem Entlüften. Wenn **AAPS** nicht wechseln kann, bleibt der Assistent bei diesem Schritt, und eine Meldung sagt Dir, warum.
 
 #### Patch entlüften
 
@@ -262,6 +266,8 @@ Abgesehen von **Pumpe suchen** stammen die Screenshots zur Aktivierung oben aus 
 ```
 
 Er zeigt, wie viele Einheiten noch im Patch sind. Tippe auf **OK**, um zum Pumpenbildschirm zurückzukehren.
+
+Wenn der Patch die Insulinabgabe während der Aktivierung von selbst gestoppt hat, steht das auf diesem Bildschirm in Rot, mit dem Grund, zum Beispiel *tägliches Max ausgesetzt*. Der Patch ist aktiv. Finde die Ursache, zum Beispiel eine zu niedrige Einstellung für das maximale Insulin, und tippe dann auf dem Pumpenbildschirm auf **Alarme zurücksetzen**, siehe [Alarme zurücksetzen](#nano-reset-alarms).
 
 ```{tip}
 [Exportiere Deine Einstellungen](../Maintenance/ExportImportSettings.md) nach jeder neuen Aktivierung. So kannst Du diese Patch-Sitzung später wiederherstellen, zum Beispiel auf einem neuen Smartphone.

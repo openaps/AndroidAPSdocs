@@ -141,7 +141,7 @@ Du musst eine Szene nicht beenden, um sie anzupassen. Solange eine Szene läuft,
 - Tippe auf **Anwenden**. Wie beim Starten einer Szene bekommst Du eine Bestätigung, die die Änderung auflistet, bevor etwas angewendet wird.
 - **Ende** beendet die Szene.
 
-Ein Wert, den die Szene nicht setzt, zeigt, was gerade gilt. Wenn Du ihn änderst, wird er Teil der Szene und endet mit ihr. Eine Szene ohne Ende zeigt *Bis du es beendet hast*: Ihr Ende kann nicht verschoben werden. Das Ändern des Endes sendet nichts Neues an die Pumpe. Eine Folgeszene verschiebt sich mit dem neuen Ende.
+Ein Wert, den die Szene nicht setzt, zeigt, was gerade gilt. Wenn Du ihn änderst, wird er Teil der Szene und endet mit ihr. Eine Szene ohne Ende zeigt *bis Du sie beendet hast*: Ihr Ende kann nicht verschoben werden. Das Ändern des Endes sendet nichts Neues an die Pumpe. Eine Folgeszene verschiebt sich mit dem neuen Ende.
 
 (scenes-ongoing)=
 ### Die fortlaufende Szene

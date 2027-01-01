@@ -135,6 +135,10 @@ Tímto nastavením se mění maximální množství inzulínu, které může bý
 
 Nastavte na rozumnou hodnotu dle svých potřeb.
 
+Obě maxima jsou v jednotkách inzulínu (U), i když používáte koncentrovaný inzulín, například U200. **AAPS** je pro patch přepočítá. Nejvyšší hodnota, kterou můžete nastavit, závisí na patchi a na koncentraci: s inzulínem U100 přijme patch Nano 200U nejvýše 40 U za hodinu a 180 U za den.
+
+Pokud používáte inzulín U200 a tyto hodnoty jste nastavili v **AAPS** 4.0.1 nebo starším: patch se zastavil až při dvojnásobku hodnoty, kterou jste nastavili. Nyní se zastaví při hodnotě, kterou vidíte. Zkontrolujte, zda obě hodnoty stále odpovídají vašim potřebám.
+
 #### Provést skenování při chybách připojení
 
 ***Výchozí: Vypnuto.***
@@ -220,7 +224,7 @@ Když je patch rozpoznán a naplněn, objeví se tlačítko **Další**. Klepně
 
 #### Výběr inzulínu
 
-Tento krok se objeví jen tehdy, když máte v **AAPS** nastaveno více než jeden inzulín. Vyberte inzulín, kterým patch plníte. **AAPS** po aktivaci provede přepnutí profilu s tímto inzulínem.
+Tento krok se objeví jen tehdy, když máte v **AAPS** nastaveno více než jeden inzulín. Vyberte inzulín, kterým patch plníte, a klepněte na **Další**. Pokud jste vybrali jiný inzulín, než je ten používaný, **AAPS** na něj přepne teď, ještě před plněním. Pokud **AAPS** nemůže přepnutí provést, průvodce zůstane na tomto kroku a zpráva vám řekne proč.
 
 #### Naplnit patch
 
@@ -262,6 +266,8 @@ Kromě kroku **Najít pumpu** jsou snímky obrazovky aktivace výše z dřívěj
 ```
 
 Ukazuje, kolik jednotek v patchi zbývá. Klepnutím na **OK** se vrátíte na obrazovku pumpy.
+
+Pokud patch během aktivace sám zastavil podávání inzulínu, tato obrazovka to červeně oznámí i s důvodem, například *pozastavení z důvodu denního překročení*. Patch je aktivní. Najděte příčinu, například příliš nízké nastavení maxima inzulínu, a potom klepněte na **Resetovat alarmy** na obrazovce pumpy, viz [Resetovat alarmy](#nano-reset-alarms).
 
 ```{tip}
 Po nové aktivaci [exportujte svá nastavení](../Maintenance/ExportImportSettings.md). Díky tomu můžete tuto relaci patche později obnovit, například v novém telefonu.

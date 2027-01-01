@@ -99,10 +99,10 @@ La **Esfera de reloj de resumen** es una esfera sencilla y fácil de leer. Se pa
 
 Qué muestra:
 
-- **El círculo de glucosa** de la pantalla principal: el valor de glucosa, el delta, la antigüedad de la lectura y la tendencia. La flecha del modo de funcionamiento y la marca de SMB están en el anillo, como en el teléfono. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
+- **El círculo de glucosa** de la pantalla principal: el valor de glucosa, el delta, la antigüedad de la lectura y la tendencia. La flecha del modo de funcionamiento y la marca de SMB están en el anillo, como en el teléfono. La marca de SMB es un pequeño triángulo. Está relleno cuando la última ejecución del lazo permitió los SMB. Es solo un contorno cuando la ejecución del lazo no permitió los SMB, por ejemplo con un objetivo temporal elevado. No hay triángulo cuando los SMB están desactivados. Para ver los motivos, consulta [el triángulo de SMB](#aaps-screens-smb-triangle) de la pantalla principal del teléfono.
 - **IOB** y **COB** debajo del círculo. Los carbohidratos que has introducido para más tarde se muestran en el lugar del nombre **COB**, por ejemplo «32 g después».
 - **Insulina ahora**: una línea con lo que hace el lazo con la insulina ahora. Muestra la basal temporal en % y el último SMB. Mientras el lazo no funciona (suspendido, desconectado o desactivado), muestra el tiempo que queda. Para un modo sin fin, muestra el nombre del modo.
-- **Dos barras laterales** en el borde de la pantalla. Por defecto, la barra izquierda muestra la batería del teléfono con **AAPS** y la barra derecha muestra la insulina que queda en el reservorio. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
+- **Dos barras laterales** en el borde de la pantalla. Por defecto, la barra izquierda muestra la batería del teléfono con **AAPS** y la barra derecha muestra la insulina que queda en el reservorio. Puedes cambiar lo que muestra cada barra, por ejemplo para ver tu objetivo; consulta [Barras laterales](#wearos-overview-watchface-side-bars).
 
 Un toque abre la pantalla correspondiente de la app del reloj:
 
@@ -120,27 +120,27 @@ Estos son los toques con **Acción al tocar la complicación** en **Por defecto*
 
 **Barras laterales.** Mantén pulsada la esfera, toca **Personalizar** y elige una fuente de datos para **Left of the circle** (izquierda del círculo) y **Right of the circle** (derecha del círculo). Solo se pueden cambiar las dos barras laterales. Las otras partes de la esfera son fijas.
 
-A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+Una barra lateral tiene un icono encima de la barra y un valor debajo. Estas fuentes de datos son adecuadas para una barra lateral:
 
-- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
-- **Target** of **AAPS**: your target, or the temporary target and its time left.
-- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+- **Batería de teléfono que sube los datos** y **Reservorio** de **AAPS**. Son las que vienen por defecto.
+- **Objetivo** de **AAPS**: tu objetivo, o el objetivo temporal y el tiempo que le queda.
+- Fuentes de datos del reloj y de otras apps, por ejemplo la batería del reloj, los pasos o la frecuencia cardíaca.
 
-The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+La barra se rellena cuando la fuente de datos envía un valor con un rango o una meta, por ejemplo los pasos hacia tu meta diaria. Una fuente de datos que solo envía un texto muestra su icono y su valor, sin barra. Un toque en una barra lateral abre la pantalla de su fuente de datos. Para las fuentes de datos de **AAPS**, consulta [Complicaciones](#Watchfaces-complications).
 
-**Target in a side bar.** Pick **Target** to see your target on the watchface.
+**El objetivo en una barra lateral.** Elige **Objetivo** para ver tu objetivo en la esfera.
 
-| No temporary target                                                                                         | A temporary target runs                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+| Sin objetivo temporal                                                                                                     | Hay un objetivo temporal activo                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Esfera de reloj de resumen con el objetivo en la barra lateral derecha](../images/wearos/overview_watchface_target.png) | ![Esfera de reloj de resumen con un objetivo temporal en la barra lateral derecha](../images/wearos/overview_watchface_temp_target.png) |
 
-- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
-- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
-- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+- **Sin objetivo temporal:** el icono del objetivo está encima de la barra y tu objetivo está debajo. La barra está vacía.
+- **Hay un objetivo temporal activo:** el tiempo que queda está encima de la barra, en el lugar del icono. El objetivo temporal está debajo de la barra. La barra muestra cuánto tiempo queda: está llena al principio y vacía al final.
+- **Un objetivo temporal sin fin**, por ejemplo de una [escena](#scenes) sin duración: la barra está llena y no se muestra ningún tiempo.
 
-In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+En la segunda imagen, el triángulo de SMB es solo un contorno. El objetivo temporal es elevado y **Habilitar SMB con objetivo temporal elevado** está desactivado, así que el lazo no administra ningún SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
+Un toque en esta barra lateral abre el [selector de objetivo temporal](#WearOsSmartwatch-temp-target-picker). Mientras **Control desde el reloj** está desactivado en el teléfono, abre el menú principal.
 
 **Pantalla siempre activa.** La pantalla siempre activa muestra la hora y el mismo círculo de glucosa, más tenue, con la lectura en blanco. Dos interruptores en el editor de esferas muestran u ocultan las otras partes: **Always-on: IOB and COB** (siempre activa: IOB y COB) y **Always-on: insulin now** (siempre activa: insulina ahora). Los dos están activados por defecto. Las barras laterales no se muestran en la pantalla siempre activa. La antigüedad de la lectura avanza sola, también mientras el reloj está en reposo.
 

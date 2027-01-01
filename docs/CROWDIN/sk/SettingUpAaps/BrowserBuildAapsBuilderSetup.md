@@ -77,9 +77,9 @@ Kroky zostavenia sa aktualizujú za vás: pri každom zostavení váš repozitá
 
 Aplikácia musí byť podpísaná vaším vlastným kľúčom. Vždy používajte ten istý kľúč, inak budete musieť pri aktualizácii AAPS odinštalovať (a prísť o jeho nastavenia). Zvoľte jednu z dvoch kariet.
 
-`````{tab-set}
+```{tab-set}
 
-````{tab-item} Už mám úložisko kľúčov
+:::{tab-item} Už mám úložisko kľúčov
 Napríklad z Android Studia (.jks).
 
 <label class="aapsb-label" for="aapsb-ksFile">Súbor úložiska kľúčov</label>
@@ -102,9 +102,9 @@ Napríklad z Android Studia (.jks).
 </div>
 
 <button class="aapsb-btn" type="button" id="aapsb-haveGo">Skontrolovať a pokračovať</button> <span class="aapsb-msg" id="aapsb-haveMsg"></span>
-````
+:::  
 
-````{tab-item} Vytvoriť nový kľúč
+:::{tab-item} Vytvoriť nový kľúč
 Zostavujete AAPS prvýkrát? Nový kľúč sa vytvorí tu, vo vašom prehliadači. Nič sa nikam neposiela.
 
 <label class="aapsb-label" for="aapsb-newPass">Zvoľte heslo (aspoň 8 znakov, bez písmen s diakritikou)</label>
@@ -130,29 +130,45 @@ Všetky tri budete potrebovať, ak niekedy budete AAPS zostavovať iným spôsob
 <button class="aapsb-btn" type="button" id="aapsb-downloadKs">Stiahnuť zálohu (aaps-keystore.jks)</button>
 
 </div>
-````
+:::  
 
-`````
+```
+
 (aaps-builder-setup-step3)=
+
 ## Krok 3 – Odovzdajte kľúč svojmu repozitáru
+
 <span id="aapsb-s3wait">Najprv dokončite krok 2.</span>
 
-<div id="aapsb-s3ready" hidden>
-  1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Otvoriť stránku secretov</a> Otvorí: <code class="aapsb-repoUrl"></code> Zobrazuje sa „Page not found“ (404)? Najprv skontrolujte, či ste v tomto prehliadači prihlásení na github.com: GitHub ukazuje 404 pri súkromných repozitároch, keď nie ste prihlásení. Inak sa vaše používateľské meno alebo názov repozitára v kroku 1 nezhoduje s vaším repozitárom: skontrolujte ich na github.com a zadajte ich v kroku 1. 2. Ťuknite na „Kopírovať názov“ a vložte ho do malého poľa „Name“: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Kopírovať názov</button> 3. Ťuknite na „Kopírovať secret“ a vložte dlhý kód do veľkého poľa „Secret“: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Kopírovať secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> Secret je veľmi dlhý kód (tisícky znakov), NIE slovo KEYSTORE_SET. Najprv skopírujte a vložte názov, potom dlhý kód. 4. Ťuknite na „Add secret“. Hotovo, toto už nikdy nebudete musieť robiť znova.
-</div>
+1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Otvoriť stránku secretov</a>
+
+   Otvorí: <code class="aapsb-repoUrl"></code>
+
+   Zobrazuje sa „Page not found“ (404)? Najprv skontrolujte, či ste v tomto prehliadači prihlásení na github.com: GitHub ukazuje 404 pri súkromných repozitároch, keď nie ste prihlásení. Inak sa vaše používateľské meno alebo názov repozitára v kroku 1 nezhoduje s vaším repozitárom: skontrolujte ich na github.com a zadajte ich v kroku 1.
+2. Ťuknite na „Kopírovať názov“ a vložte ho do malého poľa „Name“: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Kopírovať názov</button>
+3. Ťuknite na „Kopírovať secret“ a vložte dlhý kód do veľkého poľa „Secret“: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Kopírovať secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span>
+
+   Secret je veľmi dlhý kód (tisícky znakov), NIE slovo KEYSTORE_SET. Najprv skopírujte a vložte názov, potom dlhý kód.
+4. Ťuknite na „Add secret“. Hotovo, toto už nikdy nebudete musieť robiť znova.
+
 (aaps-builder-setup-step4)=
+
 ## Krok 4 – Zostavte aplikáciu
 
 1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">Otvoriť stránku zostavenia</a>
 
    Otvorí: <code class="aapsb-repoUrl"></code>
 
-   Zobrazuje sa „Page not found“ (404)? Najprv skontrolujte, či ste v tomto prehliadači prihlásení na github.com: GitHub ukazuje 404 pri súkromných repozitároch, keď nie ste prihlásení. Inak sa vaše používateľské meno alebo názov repozitára v kroku 1 nezhoduje s vaším repozitárom: skontrolujte ich na github.com a zadajte ich v kroku 1. Namiesto toho sa otvorila aplikácia GitHub? Ťuknite na „RUN WORKFLOW“, skontrolujte verziu a variant a znova ťuknite na „RUN WORKFLOW“. Ak aplikácia stále ukazuje „Nothing to see here“, potiahnite zoznam nadol, aby ste videli svoje zostavenie.
+   Zobrazuje sa „Page not found“ (404)? Najprv skontrolujte, či ste v tomto prehliadači prihlásení na github.com: GitHub ukazuje 404 pri súkromných repozitároch, keď nie ste prihlásení. Inak sa vaše používateľské meno alebo názov repozitára v kroku 1 nezhoduje s vaším repozitárom: skontrolujte ich na github.com a zadajte ich v kroku 1.
+
+   Namiesto toho sa otvorila aplikácia GitHub? Ťuknite na „RUN WORKFLOW“, skontrolujte verziu a variant a znova ťuknite na „RUN WORKFLOW“. Ak aplikácia stále ukazuje „Nothing to see here“, potiahnite zoznam nadol, aby ste videli svoje zostavenie.
 2. Ak sa zobrazí výzva, kliknite na zelené tlačidlo, ktoré povolí workflowy.
-Zoznam workflowov obsahuje dve položky: použite „Build AAPS“. „AAPS Builder“ ignorujte: obsahuje kroky zostavenia a nemá tlačidlo „Run workflow“.
+
+   Zoznam workflowov obsahuje dve položky: použite „Build AAPS“. „AAPS Builder“ ignorujte: obsahuje kroky zostavenia a nemá tlačidlo „Run workflow“.
 3. Kliknite na „Run workflow“ a potom na zelené tlačidlo „Run workflow“. „latest“ zostaví najnovšiu verziu AAPS. ***tip:*** *inú verziu môžete zostaviť tak, že namiesto „latest“ zadáte názov jej [tagu](https://github.com/nightscout/AndroidAPS/tags)*
 4. Počkajte asi 15–30 minút. Zelená fajka znamená, že je hotovo.
-Chcete e-mail, keď je zostavenie hotové? GitHub vám pošle e-mail, iba keď zostavenie zlyhá. Ak ho chcete dostať aj pri úspechu: na github.com otvorte svoj profilový obrázok → Settings → Notifications → System → Actions a zrušte zaškrtnutie „Only notify for failed workflows“.
+
+   Chcete e-mail, keď je zostavenie hotové? GitHub vám pošle e-mail, iba keď zostavenie zlyhá. Ak ho chcete dostať aj pri úspechu: na github.com otvorte svoj profilový obrázok → Settings → Notifications → System → Actions a zrušte zaškrtnutie „Only notify for failed workflows“.
 
 ```{admonition} No "Build AAPS" / "Run workflow" button?
 :class: warning
@@ -398,6 +414,10 @@ Všetko na tejto stránke beží vo vašom prehliadači. Váš kľúč a heslá 
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
+  // Step 3 stays hidden until the key is ready. It is a plain list in the text above.
+  const step3List = $('openSecrets').closest('ol');
+  if (step3List) step3List.hidden = true;
+
   let secretValue = null;
   function setSecret(ksBytes, storePass, alias, keyPass) {
     const raw = [bytesToB64(ksBytes), storePass, alias, keyPass].join('|');
@@ -405,7 +425,7 @@ Všetko na tejto stránke beží vo vašom prehliadači. Váš kľúč a heslá 
     $('secretPreview').textContent = secretValue.slice(0, 16) + '…';
     done(2);
     $('s3wait').hidden = true;
-    $('s3ready').hidden = false;
+    if (step3List) step3List.hidden = false;
   }
 
   // ---------- step 2a: existing keystore ----------

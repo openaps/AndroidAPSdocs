@@ -60,7 +60,7 @@ Versies met een kop zijn de laatste release voor elke Android-versie (zie de tab
 
 ## Versie 4.0.2
 
-Release datum: XX-12-2026
+Release datum: 29-12-2026
 
 4.0.2 verandert hoe de mastertelefoon Nightscout gebruikt. Lees [De mastertelefoon uploadt alleen naar Nightscout](#v4changes-nightscout-upload-only) voordat je bijwerkt.
 
@@ -74,11 +74,11 @@ De mastertelefoon neemt geen behandelingen, tijdelijke streefdoelen, profielwijz
 **Nieuw**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Wijzerplaat Overzicht](#wearos-overview-watchface): een eenvoudige wijzerplaat die lijkt op het overzicht op de telefoon
+  - De wijzerplaten zijn kaarten met een voorbeeld op het scherm **Wear** van de telefoon ([de wijzerplaat die AAPS installeert](#wearos-aaps-v4-watchface))
+  - Nieuwe complicatie **Reservoir** ([Complicaties](#Watchfaces-complications))
+  - De complicatie **Streefdoel** kan een [zijbalk](#wearos-overview-watchface-side-bars) van de Wijzerplaat Overzicht zijn, met de resterende tijd van een tijdelijk streefdoel
+- Wear OS: een [Keuzelijst Tijdelijk streefdoel](#WearOsSmartwatch-temp-target-picker) met alle voorinstellingen van de telefoon, ook die je zelf hebt gemaakt. De tegel Tijdelijk Streefdoel kan je eigen voorinstellingen tonen @olorinmaia
 
 **Verwisseld**
 
@@ -105,13 +105,21 @@ De mastertelefoon neemt geen behandelingen, tijdelijke streefdoelen, profielwijz
   - De [widgets](../DailyLifeWithAaps/Widgets.md) **AAPS-widget** en **AAPS-glucosecirkel** lijken op het statusblok van het hoofdscherm
 - [Configuratie](#configuration-v4): één kaart per categorie. Een tik op een plug-in opent hem, de wisselknop verandert hem @MilosKozak
 - Instellingen: een banner meldt wanneer de Eenvoudige modus instellingen verbergt ([Eenvoudige modus](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS controleert bij het koppelen het serienummer en de firmware van de pomp @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - AAPS controleert bij het koppelen het serienummer en de firmware van de pomp
+  - Alleen de bolussnelheden 1,5 E/min en 3 E/min worden aangeboden: bij een hogere snelheid geeft de pomp maar een deel van de bolus. Een hogere snelheid die eerder was gekozen, wordt op 3 E/min gezet (#5869)
+  - Een reservoir- of batterijwissel met de oude infusieset heeft een stap om de lucht te verwijderen voordat de pomp weer op de basisplaat gaat (#5854)
+  - Automatiseringen bij een laag reservoirniveau worden niet meer uitgevoerd bij het starten van de app, zolang het niveau nog niet bekend is (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - De maximale insuline per uur en per dag zijn in eenheden insuline, ook bij een geconcentreerde insuline. Met U200 stopte de patch voorheen pas bij twee keer de waarde
+  - De wizard voor het verwisselen van de patch schakelt bij de insulinestap over op de gekozen insuline, vóór het voorvullen
+  - Een patch die tijdens de activering zelf de insulinetoediening stopt, wordt geactiveerd, en het laatste scherm zegt waarom hij is gestopt
 - Export van instellingen door [Automatisering](../DailyLifeWithAaps/Automations.md): de actie wacht op de upload naar de cloud en mislukt als een gekozen plaats mislukt @MilosKozak
 - Profielhulp: een leeftijd boven 18 krijgt het profiel van leeftijd 18 (#5689) @MilosKozak
 
 **Bijdragers**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 Volledige lijst met wijzigingen: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

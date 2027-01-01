@@ -1,4 +1,6 @@
-# 应用和文档的翻译进度
+(state-of-translation-for-the-app-and-the-documentation)=
+
+# 翻译状态
 
 该状态每小时更新一次，且仅反映Crowdin平台中的翻译进度。
 

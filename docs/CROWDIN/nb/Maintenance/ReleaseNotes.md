@@ -60,7 +60,7 @@ Versjonene med overskrift er den nyeste utgivelsen for hver Android-versjon (se 
 
 ## Versjon 4.0.2
 
-Utgivelsesdato: XX-12-2026
+Utgivelsesdato: 29-12-2026
 
 4.0.2 endrer hvordan hovedtelefonen bruker Nightscout. Les [Hovedtelefonen laster bare opp til Nightscout](#v4changes-nightscout-upload-only) før du oppdaterer.
 
@@ -74,11 +74,11 @@ Hovedtelefonen tar ikke lenger imot behandlinger, midlertidige mål, profilendri
 **Nytt**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Oversikts-urskive](#wearos-overview-watchface): en enkel urskive som ligner på oversikten på telefonen
+  - Urskivene er kort med en forhåndsvisning på **Klokke**-skjermen på telefonen ([urskiven AAPS installerer](#wearos-aaps-v4-watchface))
+  - Ny komplikasjon **Reservoar** ([Komplikasjoner](#Watchfaces-complications))
+  - Komplikasjonen **Mål/TT** kan være en [sidestolpe](#wearos-overview-watchface-side-bars) på Oversikts-urskiven, med tiden som er igjen av et midlertidig mål
+- Wear OS: en [velger for midlertidig mål](#WearOsSmartwatch-temp-target-picker) med alle forhåndsinnstillingene fra telefonen, også dem du har laget selv. Midlertidig mål-flisen kan vise dine egne forhåndsinnstillinger @olorinmaia
 
 **Endret**
 
@@ -105,13 +105,21 @@ Hovedtelefonen tar ikke lenger imot behandlinger, midlertidige mål, profilendri
   - [Widgetene](../DailyLifeWithAaps/Widgets.md) **AAPS widget** og **AAPS glukosesirkel** ligner på statusblokken på hovedskjermen
 - [Konfigurasjon](#configuration-v4): ett kort per kategori. Et trykk på en plugin åpner den, og med bytteknappen bytter du plugin @MilosKozak
 - Innstillinger: et banner sier fra når Enkelmodus skjuler innstillinger ([Enkelmodus](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS kontrollerer serienummeret og fastvaren til pumpen ved sammenkobling @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - AAPS kontrollerer serienummeret og fastvaren til pumpen ved sammenkobling
+  - Bare bolushastighetene 1,5 E/min og 3 E/min tilbys: ved en raskere hastighet gir pumpen bare en del av bolusen. En raskere hastighet som var valgt fra før, settes til 3 E/min (#5869)
+  - Et bytte av reservoar eller batteri med det gamle infusjonssettet har et steg for å tømme luft før pumpen settes tilbake på baseplaten (#5854)
+  - Automatiseringer for lavt reservoarnivå kjører ikke lenger ved oppstart av appen, mens nivået ennå ikke er kjent (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - Maks insulin per time og per dag er i insulinenheter, også med et konsentrert insulin. Med U200 stoppet patchen tidligere på det dobbelte av verdien
+  - Veiviseren for patchbytte bytter til det valgte insulinet i insulinsteget, før primingen
+  - En patch som stopper insulintilførselen av seg selv under aktiveringen, blir aktivert, og den siste skjermen sier hvorfor den stoppet
 - Eksport av innstillinger med [Automasjon](../DailyLifeWithAaps/Automations.md): handlingen venter på opplastingen til skyen, og mislykkes når et valgt sted mislykkes @MilosKozak
 - Profilhjelper: en alder over 18 får profilen for 18 år (#5689) @MilosKozak
 
 **Bidragsytere**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 Full endringslogg: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

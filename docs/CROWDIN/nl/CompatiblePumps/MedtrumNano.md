@@ -135,6 +135,10 @@ Deze instelling wijzigt de maximale hoeveelheid insuline die in één dag kan wo
 
 Stel dit in op een waarde die past bij jouw insulinebehoefte.
 
+Beide maximumwaarden zijn in eenheden insuline (E), ook als je een geconcentreerde insuline zoals U200 gebruikt. **AAPS** rekent ze om voor de patch. De hoogste waarde die je kunt instellen, hangt af van de patch en van de concentratie: met U100-insuline accepteert een Nano 200U-patch maximaal 40 E per uur en 180 E per dag.
+
+Als je U200-insuline gebruikt en je deze waarden hebt ingesteld in **AAPS** 4.0.1 of ouder: de patch stopte pas bij twee keer de waarde die je had ingesteld. Nu stopt hij bij de waarde die je ziet. Controleer of beide waarden nog bij je behoefte passen.
+
 #### Scan bij verbindingsfout
 
 ***Standaard: Uit.***
@@ -220,7 +224,7 @@ Als de patch is gevonden en gevuld, verschijnt de knop **Volgende**. Tik erop.
 
 #### Selecteer insuline
 
-Deze stap verschijnt alleen als je meer dan één insuline in **AAPS** hebt ingesteld. Kies de insuline waarmee je de patch vult. **AAPS** doet na de activering een profielwissel met deze insuline.
+Deze stap verschijnt alleen als je meer dan één insuline in **AAPS** hebt ingesteld. Selecteer de insuline waarmee je de patch vult en tik dan op **Volgende**. Als je een andere insuline hebt gekozen dan de insuline die in gebruik is, schakelt **AAPS** daar nu op over, vóór het voorvullen. Als **AAPS** niet kan overschakelen, blijft de wizard bij deze stap en vertelt een melding je waarom.
 
 #### Patch voorvullen
 
@@ -262,6 +266,8 @@ Behalve **Pomp zoeken** komen de schermafbeeldingen van de activering hierboven 
 ```
 
 Het toont hoeveel eenheden er nog in de patch zitten. Tik op **OK** om terug te gaan naar het pompscherm.
+
+Als de patch tijdens de activering zelf de insulinetoediening heeft gestopt, staat dat in rood op dit scherm, met de reden, bijvoorbeeld *Onderbroken, max per dag*. De patch is actief. Zoek de oorzaak, bijvoorbeeld een instelling voor maximale insuline die te laag is, en tik dan op **Reset alarmen** op het pompscherm, zie [Reset alarmen](#nano-reset-alarms).
 
 ```{tip}
 Na een nieuwe activering: [exporteer je instellingen](../Maintenance/ExportImportSettings.md). Zo kun je deze patchsessie later herstellen, bijvoorbeeld op een nieuwe telefoon.

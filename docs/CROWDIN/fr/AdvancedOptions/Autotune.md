@@ -1,4 +1,6 @@
-# Comment utiliser le plugin Autotune
+(how-to-use-autotune-plugin)=
+
+# Autotune
 
 Le plugin Autotune est une implémentation de l'algorithme autotune OpenAPS dans AAPS. Il analyse votre historique AAPS récent pour proposer des ajustements de vos débits de basal, de votre SI et de votre G/I.
 

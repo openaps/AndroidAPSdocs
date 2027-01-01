@@ -1,4 +1,6 @@
-# Прехвърляне и инсталиране на AAPS на вашия смартфон
+(transferring-and-installing-aaps-on-your-smartphone)=
+
+# Прехвърляне и инсталиране на AAPS
 
 В предишния раздел, [компилиране на **AAPS**](../SettingUpAaps/BuildingAaps.md), компилирахте приложението **AAPS** (файл .apk) на компютър.
 

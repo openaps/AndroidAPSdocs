@@ -60,7 +60,7 @@ Verzie s nadpisom sú posledné vydania pre každú verziu Androidu (pozrite tab
 
 ## Verzia 4.0.2
 
-Dátum vydania: XX.12.2026
+Dátum vydania: 29.12.2026
 
 4.0.2 mení spôsob, akým hlavný telefón používa Nightscout. Pred aktualizáciou si, prosím, prečítajte [Hlavný telefón do Nightscoutu iba nahráva](#v4changes-nightscout-upload-only).
 
@@ -74,11 +74,11 @@ Hlavný telefón už nepreberá ošetrenia, dočasné ciele, zmeny profilu ani z
 **Novinky**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Ciferník Prehľad](#wearos-overview-watchface): jednoduchý ciferník, ktorý vyzerá ako prehľad v telefóne
+  - Ciferníky sú karty s náhľadom na obrazovke **Wear** v telefóne ([ciferník, ktorý AAPS nainštaluje](#wearos-aaps-v4-watchface))
+  - Nová komplikácia **Zásobník** ([Komplikácie](#Watchfaces-complications))
+  - Komplikácia **Cieľ** môže byť [bočným pruhom](#wearos-overview-watchface-side-bars) ciferníka Prehľad, so zostávajúcim časom dočasného cieľa
+- Wear OS: [výber dočasného cieľa](#WearOsSmartwatch-temp-target-picker) so všetkými predvoľbami z telefónu, aj s tými, ktoré ste vytvorili sami. Dlaždica Dočasný cieľ môže zobrazovať vaše vlastné predvoľby @olorinmaia
 
 **Zmenené**
 
@@ -105,13 +105,21 @@ Hlavný telefón už nepreberá ošetrenia, dočasné ciele, zmeny profilu ani z
   - [Widgety](../DailyLifeWithAaps/Widgets.md) **AAPS widget** a **Kruhové zobrazenie glykémie AAPS** vyzerajú ako blok stavu hlavnej obrazovky
 - [Konfigurácia](#configuration-v4): jedna karta pre každú kategóriu. Ťuknutie na plugin ho otvorí, tlačidlo na prepnutie ho zmení @MilosKozak
 - Nastavenia: banner upozorní, keď Jednoduchý mód skrýva nastavenia ([Jednoduchý mód](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS pri párovaní kontroluje sériové číslo a firmvér pumpy @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - AAPS pri párovaní kontroluje sériové číslo a firmvér pumpy
+  - Ponúkajú sa iba rýchlosti bolusu 1,5 U/min a 3 U/min: pri vyššej rýchlosti podá pumpa iba časť bolusu. Vyššia rýchlosť zvolená v minulosti sa nastaví na 3 U/min (#5869)
+  - Výmena zásobníka alebo batérie so starým infúznym setom má krok na odstránenie vzduchu, skôr než sa pumpa vráti na základňu (#5854)
+  - Automatizácie na nízky stav zásobníka sa už nespúšťajú pri štarte aplikácie, kým stav zásobníka ešte nie je známy (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - Hodinové a denné maximum inzulínu je v jednotkách inzulínu, aj pri koncentrovanom inzulíne. S U200 sa Patch predtým zastavil až pri dvojnásobku nastavenej hodnoty
+  - Sprievodca výmenou Patchu prepne na zvolený inzulín v kroku výberu inzulínu, ešte pred plnením
+  - Patch, ktorý počas aktivácie sám zastaví podávanie inzulínu, sa aktivuje a posledná obrazovka ukáže, prečo podávanie zastavil
 - Export nastavení pomocou [automatizácie](../DailyLifeWithAaps/Automations.md): akcia čaká na nahranie do cloudu a zlyhá, keď zlyhá niektoré zvolené miesto @MilosKozak
 - Pomocník s profilom: vek nad 18 rokov dostane profil pre vek 18 rokov (#5689) @MilosKozak
 
 **Prispievatelia**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 Úplný zoznam zmien: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

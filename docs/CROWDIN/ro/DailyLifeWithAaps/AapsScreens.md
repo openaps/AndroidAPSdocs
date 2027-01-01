@@ -84,21 +84,21 @@ Culorile modurilor de funcționare:
 
 (aaps-screens-smb-triangle)=
 
-{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). Este același triunghi ca al SMB-urilor din grafic:
+{bdg-info}`AAPS 4.0.2+` În buclă închisă, un triunghi mic la capătul de jos al săgeții din jurul cercului glicemiei arată starea [SMB](#Open-APS-features-super-micro-bolus-smb). Este același triunghi ca al SMB-urilor din grafic:
 
-* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
-* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
-* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+* triunghi **plin**: SMB este activat, iar ultima rulare a buclei l-a permis. Triunghiul este plin și atunci când bucla nu a administrat niciun SMB pentru că nu era nevoie de insulină.
+* triunghi **conturat**: SMB este activat în setările dumneavoastră, dar ultima rulare a buclei nu l-a permis
+* **niciun** triunghi: SMB este dezactivat sau algoritmul nu are SMB (AMA)
 
-The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+Triunghiul arată ce a decis ultima rulare a buclei, deci se poate schimba la fiecare rulare. Acestea sunt exemple de motive pentru care o rulare a buclei nu permite SMB:
 
-* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
-* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
-* your glucose is low, or the prediction goes too low
-* your glucose rises very fast, by more than 20% of its value in 5 minutes
-* an objective is not reached yet, or the pump cannot give SMBs
+* o țintă temporară ridicată, în timp ce [Activați SMB cu ținte temporare ridicate](#Open-APS-features-enable-smb-with-high-temp-targets) este dezactivat
+* niciuna dintre setările **Activați SMB** nu se aplică acum, de exemplu nu există carbohidrați activi, în timp ce [Activați SMB întotdeauna](#Open-APS-features-enable-smb-always) este dezactivat
+* glicemia dumneavoastră este scăzută sau predicția coboară prea mult
+* glicemia dumneavoastră crește foarte repede, cu mai mult de 20% din valoarea ei în 5 minute
+* un obiectiv nu a fost încă atins sau pompa nu poate administra SMB-uri
 
-The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
+Triunghiul este doar un contur și atunci când bucla nu a rulat în ultimele 10 minute. Un **AAPSClient** asociat și [Cadranul cu prezentare generală](#wearos-overview-watchface) arată același triunghi ca telefonul principal.
 
 Apăsați **cercul glicemiei** sau modul de funcționare de la începutul pastilei pentru a deschide dialogul Buclă. Conținutul dialogului depinde de starea curentă:
 

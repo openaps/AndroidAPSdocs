@@ -205,8 +205,8 @@ AAPS fornisce le complicazioni qui sotto. "Apre" è ciò che fa un tocco con **A
 
 * **Velocità basale** (`SHORT TEXT`, apre *Menu*): la velocità basale attuale.
 * **BR & IoB** (`SHORT TEXT`, apre *Menu*): l'insulina attiva nella prima riga, la velocità basale nella seconda.
-* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **BR & Target** (`SHORT TEXT`, apre *Selettore del Target Temporaneo*): il target nella prima riga, con il tempo che resta quando è in corso un target temporaneo, e la velocità basale nella seconda.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, apre *Selettore del Target Temporaneo*): il target nella prima riga e, mentre è in corso un target temporaneo, il tempo che gli resta nella seconda. {bdg-info}`AAPS 4.0.2+` Come indicatore mostra anche quanto tempo resta del target temporaneo. L'indicatore è pieno all'inizio e vuoto alla fine. Senza un target temporaneo è vuoto. Vedi [Barre laterali](#wearos-overview-watchface-side-bars) del Panoramica watchface.
 * **BR, CoB & IoB** (`SHORT TEXT`, apre *Menu*): la velocità basale nella prima riga, i CHO attivi e l'insulina attiva nella seconda.
 
 **Loop e telefono**
@@ -221,24 +221,24 @@ Il selettore della **Modalità esecuzione**, aperto dalla complicazione, dal men
 
 (WearOsSmartwatch-temp-target-picker)=
 
-### Temp Target picker
+### Selettore del Target Temporaneo
 
-{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+{bdg-info}`AAPS 4.0.2+` Il selettore del **Target Temporaneo** è un elenco dei target temporanei che puoi avviare. Un tocco sulla complicazione **BR & Target** o sulla complicazione **Target** lo apre. Lo aprono anche **Target Temporaneo** nel menu principale, **TempT** nel tile Azioni e **Preimpostazioni** nel tile Target Temporaneo. Prima della 4.0.2 questi aprivano la finestra per un target temporaneo personalizzato.
 
-| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+| È attivo un target temporaneo                                                                                                            | Preset che hai creato sul telefono                                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Selettore del Target Temporaneo con il target temporaneo in corso, Annulla e il primo preset](../images/wearos/temp_target_picker.png) | ![Selettore del Target Temporaneo con due preset dell'utente e Target temporaneo personalizzato](../images/wearos/temp_target_picker_own_presets.png) |
 
-* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
-* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
-* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
-* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+* **La parte in alto** mostra il target in uso ora, con la sua unità. Per un target temporaneo con una fine mostra anche il tempo che resta. Un'icona di scena accanto al tempo significa che la [scena](#scenes-from-watch) attiva ha impostato il target.
+* **Annulla** ferma il target temporaneo in corso. Compare solo mentre è in corso un target temporaneo.
+* **I preset del telefono**, nello stesso ordine del telefono. Prima ci sono **Pasto a breve**, **Attività** e **Ipoglicemia**, poi i preset che hai creato tu, con una matita viola. Ogni preset mostra il suo target e la sua durata. Per aggiungere o cambiare un preset, vedi [Impostare e gestire i target temporanei](#TempTargets-manage-v4).
+* **Target temporaneo personalizzato** apre la finestra dove imposti tu la durata e il target.
 
-A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+Un tocco su una riga invia la richiesta al telefono. Confermala sull'orologio, come per ogni altra azione.
 
-While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+Mentre una [scena](../DailyLifeWithAaps/Scenes.md) è in esecuzione, il telefono rifiuta un nuovo target temporaneo, tranne **Ipoglicemia**, e l'orologio mostra il messaggio del telefono. Vedi [Cosa non puoi cambiare mentre una scena è in esecuzione](#scenes-locks).
 
-The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
+L'orologio riceve l'elenco dei preset dal telefono. Un telefono con un **AAPS** precedente alla 4.0.2 non invia nessun elenco. In questo caso il selettore mostra i tre preset fissi **Pasto**, **Attività fisica** e **Ipoglicemia**, senza target e durata, e nessuno dei preset che hai creato.
 
 (WearOsSmartwatch-complication-settings)=
 
@@ -304,14 +304,14 @@ Scorciatoie verso le finestre dell'app **AAPS** per l'orologio. Scegli fino a qu
 * **Insulina**: un bolo, inserito in unità
 * **CHO**: carboidrati, anche estesi. Si accetta anche una quantità **negativa**, fino ai CHO attivi attuali, per correggere carboidrati inseriti prima. Le rimozioni di carboidrati sono mostrate nel grafico BG dell'orologio.
 * **CHO estesi**: carboidrati estesi
-* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
+* **TempT**: il [selettore del Target Temporaneo](#WearOsSmartwatch-temp-target-picker), con i preset del telefono e un target temporaneo personalizzato. Prima di **AAPS** 4.0.2 apriva la finestra per un target e una durata a scelta.
 * **Cambio profilo**: un cambio profilo con percentuale, spostamento orario e durata
 
 ![Impostazioni del tile Azioni: una voce per posto](../images/wearos/tiles/tile_settings_actions.png)
 
 Le finestre che i pulsanti aprono. Scorri da destra a sinistra per raggiungere la pagina successiva di una finestra, e tocca la spunta nell'ultima pagina per inviare la richiesta al telefono:
 
-| Tratt                                                                                            | Insulina                                                               | CHO                                                            | CHO estesi                                                           | Custom temp target                                                                                      | Cambio profilo                                                                     |
+| Tratt                                                                                            | Insulina                                                               | CHO                                                            | CHO estesi                                                           | Target temporaneo personalizzato                                                                        | Cambio profilo                                                                     |
 | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | ![Finestra del trattamento, pagina dell'insulina](../images/wearos/dialogs/dialog_treatment.png) | ![Finestra dell'insulina](../images/wearos/dialogs/dialog_insulin.png) | ![Finestra dei CHO](../images/wearos/dialogs/dialog_carbs.png) | ![Finestra degli eCarbs](../images/wearos/dialogs/dialog_ecarbs.png) | ![Finestra del Target Temporaneo, pagina della durata](../images/wearos/dialogs/dialog_temp_target.png) | ![Finestra del cambio profilo](../images/wearos/dialogs/dialog_profile_switch.png) |
 
@@ -329,9 +329,9 @@ Target temporanei dai preset del telefono. Imposta durata e target di ogni prese
 * **Pasto**: pasto in arrivo, un target più basso per avere più insulina attiva al momento del pasto
 * **Ipoglicemia**: un target più alto durante il trattamento di un'ipoglicemia
 * **Manuale**: un target e una durata a scelta
-* **Cancel**: stops the running temporary target
-* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
-* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
+* **Annulla**: ferma il target temporaneo in corso
+* **Preimpostazioni** {bdg-info}`AAPS 4.0.2+`: apre il [selettore del Target Temporaneo](#WearOsSmartwatch-temp-target-picker) con tutti i preset del telefono.
+* **I preset che hai creato sul telefono** {bdg-info}`AAPS 4.0.2+`: ognuno può avere un posto nel tile. Il posto mostra il nome del preset e una matita viola. Se cancelli un preset sul telefono, il suo posto nel tile resta vuoto, e le impostazioni del tile mostrano **Non disponibile** per quel posto.
 
 ### Tile Assistente Rapido
 

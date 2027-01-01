@@ -60,7 +60,7 @@ Versiunile cu titlu sunt ultima lansare pentru fiecare versiune de Android (vede
 
 ## Versiunea 4.0.2
 
-Data lansării: XX-12-2026
+Data lansării: 29-12-2026
 
 4.0.2 schimbă modul în care telefonul principal folosește Nightscout. Vă rugăm să citiți [Telefonul principal doar încarcă în Nightscout](#v4changes-nightscout-upload-only) înainte de a actualiza.
 
@@ -74,11 +74,11 @@ Telefonul principal nu mai preia tratamente, ținte temporare, schimbări de pro
 **Noutăți**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Cadran cu prezentare generală](#wearos-overview-watchface): un cadran simplu care arată ca prezentarea generală de pe telefon
+  - Cadranele sunt carduri cu o previzualizare pe ecranul **Ceas** de pe telefon ([cadranul pe care îl instalează AAPS](#wearos-aaps-v4-watchface))
+  - Complicație nouă **Rezervor** ([Complicații](#Watchfaces-complications))
+  - Complicația **Țintă** poate fi o [bară laterală](#wearos-overview-watchface-side-bars) a cadranului cu prezentare generală, cu timpul rămas al unei ținte temporare
+- Wear OS: un [selector Țintă temporară](#WearOsSmartwatch-temp-target-picker) cu toate presetările de pe telefon, inclusiv cele create de dumneavoastră. Panoul Țintă temporară poate afișa propriile dumneavoastră presetări @olorinmaia
 
 **Schimbat**
 
@@ -105,13 +105,21 @@ Telefonul principal nu mai preia tratamente, ținte temporare, schimbări de pro
   - [Widgeturile](../DailyLifeWithAaps/Widgets.md) **Widget AAPS** și **Cerc glicemie AAPS** arată ca blocul de stare al ecranului principal
 - [Configurație](#configuration-v4): un card pentru fiecare categorie. O apăsare pe un modul îl deschide, butonul de schimbare îl schimbă @MilosKozak
 - Setări: un banner anunță când Modul simplu ascunde setări ([Modul simplu](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS verifică numărul de serie și firmware-ul pompei la asociere @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - AAPS verifică numărul de serie și firmware-ul pompei la asociere
+  - Sunt oferite numai vitezele de bolus 1,5 U/min și 3 U/min: la o viteză mai mare, pompa administrează doar o parte din bolus. O viteză mai mare aleasă înainte este setată la 3 U/min (#5869)
+  - O schimbare de rezervor sau de baterie cu setul de infuzie vechi are un pas pentru evacuarea aerului, înainte ca pompa să fie pusă înapoi pe placa de bază (#5854)
+  - Automatizările pentru nivelul scăzut al rezervorului nu mai rulează la pornirea aplicației, cât timp nivelul nu este încă cunoscut (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - Insulina maximă pe oră și insulina maximă zilnică sunt în unități de insulină, și cu o insulină concentrată. Înainte, cu U200, pompa se oprea la dublul valorii
+  - Asistentul de schimbare a pompei trece la insulina aleasă la pasul pentru insulină, înainte de amorsare
+  - O pompă care oprește singură administrarea de insulină în timpul activării este activată, iar ultimul ecran spune de ce s-a oprit
 - Exportul setărilor prin [Automatizare](../DailyLifeWithAaps/Automations.md): acțiunea așteaptă încărcarea în cloud și eșuează când un loc ales eșuează @MilosKozak
 - Ajutor de profil: o vârstă peste 18 ani primește profilul pentru vârsta de 18 ani (#5689) @MilosKozak
 
 **Contribuitori**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 Lista completă a modificărilor: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

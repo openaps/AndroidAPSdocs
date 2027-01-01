@@ -135,6 +135,10 @@ Este ajuste cambia la cantidad máxima de insulina que se puede administrar en u
 
 Pon un valor razonable para tus necesidades de insulina.
 
+Los dos máximos están en unidades de insulina (U), también cuando usas una insulina concentrada como U200. **AAPS** los convierte para el parche. El valor más alto que puedes poner depende del parche y de la concentración: con insulina U100, un parche Nano 200U acepta hasta 40 U por hora y 180 U por día.
+
+Si usas insulina U200 y pusiste estos valores en **AAPS** 4.0.1 o anterior: el parche se paraba al doble del valor que habías puesto. Ahora se para en el valor que ves. Comprueba que los dos valores siguen siendo adecuados para tus necesidades.
+
 #### Escanear por error de conexión
 
 ***Por defecto: desactivado.***
@@ -220,7 +224,7 @@ Cuando el parche se detecta y está lleno, aparece el botón **Siguiente**. Tóc
 
 #### Seleccionar insulina
 
-Este paso solo aparece si tienes más de una insulina configurada en **AAPS**. Selecciona la insulina con la que llenas el parche. **AAPS** aplica un cambio de perfil con esta insulina después de la activación.
+Este paso solo aparece si tienes más de una insulina configurada en **AAPS**. Selecciona la insulina con la que llenas el parche y luego toca **Siguiente**. Si has elegido una insulina distinta de la que está en uso, **AAPS** cambia a ella ahora, antes del purgado. Si **AAPS** no puede hacer el cambio, el asistente se queda en este paso y un mensaje te dice por qué.
 
 #### Purgar el parche
 
@@ -262,6 +266,8 @@ Excepto **Buscar bomba**, las capturas de pantalla de la activación de arriba s
 ```
 
 Muestra cuántas unidades quedan en el parche. Toca **OK** para volver a la pantalla de la bomba.
+
+Si el parche ha parado por sí solo la administración de insulina durante la activación, esta pantalla lo dice en rojo, con el motivo, por ejemplo *suspensión por máximo por día*. El parche está activo. Busca la causa, por ejemplo un ajuste de insulina máxima demasiado bajo, y luego toca **Restablecer alarmas** en la pantalla de la bomba, ver [Restablecer alarmas](#nano-reset-alarms).
 
 ```{tip}
 Después de una nueva activación, [exporta tus ajustes](../Maintenance/ExportImportSettings.md). Así puedes recuperar esta sesión del parche más tarde, por ejemplo en un teléfono nuevo.

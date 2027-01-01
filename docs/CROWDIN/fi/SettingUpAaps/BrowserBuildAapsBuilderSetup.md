@@ -77,9 +77,9 @@ Build-vaiheet päivitetään puolestasi: jokaisessa build-ajossa repositoriosi s
 
 Sovellus on allekirjoitettava omalla avaimellasi. Käytä aina samaa avainta, muuten joudut päivittääksesi poistamaan AAPS:n (ja menettämään sen asetukset). Valitse toinen kahdesta välilehdestä.
 
-`````{tab-set}
+```{tab-set}
 
-````{tab-item} I already have a keystore
+:::{tab-item} I already have a keystore
 Esimerkiksi Android Studiosta (.jks).
 
 <label class="aapsb-label" for="aapsb-ksFile">Keystore file</label>
@@ -102,9 +102,9 @@ Esimerkiksi Android Studiosta (.jks).
 </div>
 
 <button class="aapsb-btn" type="button" id="aapsb-haveGo">Check and continue</button> <span class="aapsb-msg" id="aapsb-haveMsg"></span>
-````
+:::  
 
-````{tab-item} Create a new key
+:::{tab-item} Create a new key
 Rakennatko AAPS:n ensimmäistä kertaa? Uusi avain luodaan tässä selaimessasi. Mitään ei lähetetä minnekään.
 
 <label class="aapsb-label" for="aapsb-newPass">Choose a password (at least 8 characters, no accented letters)</label>
@@ -130,29 +130,45 @@ Tarvitset kaikki kolme, jos joskus rakennat AAPS:n muulla tavalla, esim. Android
 <button class="aapsb-btn" type="button" id="aapsb-downloadKs">Download backup (aaps-keystore.jks)</button>
 
 </div>
-````
+:::  
 
-`````
+```
+
 (aaps-builder-setup-step3)=
+
 ## Vaihe 3 – Anna avain repositoriollesi
+
 <span id="aapsb-s3wait">Tee ensin vaihe 2 loppuun.</span>
 
-<div id="aapsb-s3ready" hidden>
-  1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a> Avaa: <code class="aapsb-repoUrl"></code> Näkyykö ”Page not found” (404)? Tarkista ensin, että olet kirjautunut github.com-sivustolle tällä selaimella: GitHub näyttää yksityisille repositorioille 404, kun et ole kirjautunut. Muuten vaiheen 1 käyttäjänimesi tai repositorion nimi ei vastaa repositoriotasi: tarkista ne github.com-sivustolla ja kirjoita ne vaiheeseen 1. 2. Napauta ”Copy name” ja liitä nimi pieneen ”Name”-kenttään: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button> 3. Napauta ”Copy secret” ja liitä pitkä koodi isoon ”Secret”-ruutuun: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> Secret on hyvin pitkä koodi (tuhansia merkkejä), EI sana KEYSTORE_SET. Kopioi ja liitä ensin nimi, sitten pitkä koodi. 4. Napauta ”Add secret”. Valmis, tätä ei tarvitse koskaan tehdä uudelleen.
-</div>
+1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a>
+
+   Avaa: <code class="aapsb-repoUrl"></code>
+
+   Näkyykö ”Page not found” (404)? Tarkista ensin, että olet kirjautunut github.com-sivustolle tällä selaimella: GitHub näyttää yksityisille repositorioille 404, kun et ole kirjautunut. Muuten vaiheen 1 käyttäjänimesi tai repositorion nimi ei vastaa repositoriotasi: tarkista ne github.com-sivustolla ja kirjoita ne vaiheeseen 1.
+2. Napauta ”Copy name” ja liitä nimi pieneen ”Name”-kenttään: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button>
+3. Napauta ”Copy secret” ja liitä pitkä koodi isoon ”Secret”-ruutuun: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span>
+
+   Secret on hyvin pitkä koodi (tuhansia merkkejä), EI sana KEYSTORE_SET. Kopioi ja liitä ensin nimi, sitten pitkä koodi.
+4. Napauta ”Add secret”. Valmis, tätä ei tarvitse koskaan tehdä uudelleen.
+
 (aaps-builder-setup-step4)=
+
 ## Vaihe 4 – Rakenna sovellus
 
 1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">Open the build page</a>
 
    Avaa: <code class="aapsb-repoUrl"></code>
 
-   Näkyykö ”Page not found” (404)? Tarkista ensin, että olet kirjautunut github.com-sivustolle tällä selaimella: GitHub näyttää yksityisille repositorioille 404, kun et ole kirjautunut. Muuten vaiheen 1 käyttäjänimesi tai repositorion nimi ei vastaa repositoriotasi: tarkista ne github.com-sivustolla ja kirjoita ne vaiheeseen 1. Avautuiko sen sijaan GitHub-sovellus? Napauta ”RUN WORKFLOW”, tarkista versio ja variantti ja napauta uudelleen ”RUN WORKFLOW”. Jos sovellus näyttää yhä ”Nothing to see here”, vedä luetteloa alas, niin näet build-ajosi.
+   Näkyykö ”Page not found” (404)? Tarkista ensin, että olet kirjautunut github.com-sivustolle tällä selaimella: GitHub näyttää yksityisille repositorioille 404, kun et ole kirjautunut. Muuten vaiheen 1 käyttäjänimesi tai repositorion nimi ei vastaa repositoriotasi: tarkista ne github.com-sivustolla ja kirjoita ne vaiheeseen 1.
+
+   Avautuiko sen sijaan GitHub-sovellus? Napauta ”RUN WORKFLOW”, tarkista versio ja variantti ja napauta uudelleen ”RUN WORKFLOW”. Jos sovellus näyttää yhä ”Nothing to see here”, vedä luetteloa alas, niin näet build-ajosi.
 2. Jos sitä pyydetään, ota työnkulut käyttöön napsauttamalla vihreää painiketta.
-Työnkulkuluettelossa on kaksi kohtaa: käytä kohtaa ”Build AAPS”. Ohita ”AAPS Builder”: se sisältää build-vaiheet, eikä siinä ole ”Run workflow” -painiketta.
+
+   Työnkulkuluettelossa on kaksi kohtaa: käytä kohtaa ”Build AAPS”. Ohita ”AAPS Builder”: se sisältää build-vaiheet, eikä siinä ole ”Run workflow” -painiketta.
 3. Napsauta ”Run workflow” ja sitten vihreää ”Run workflow” -painiketta. ”latest” rakentaa uusimman AAPS-version. ***vinkki:*** *voit rakentaa toisen version kirjoittamalla sen [tagin](https://github.com/nightscout/AndroidAPS/tags) nimen ”latest”-sanan tilalle*
 4. Odota noin 15–30 minuuttia. Vihreä valintamerkki tarkoittaa, että se on valmis.
-Haluatko sähköpostin, kun build-ajo on valmis? GitHub lähettää sinulle sähköpostia vain, kun build-ajo epäonnistuu. Saadaksesi viestin myös onnistumisesta: avaa github.com-sivustolla profiilikuvasi → Settings → Notifications → System → Actions ja poista valinta kohdasta ”Only notify for failed workflows”.
+
+   Haluatko sähköpostin, kun build-ajo on valmis? GitHub lähettää sinulle sähköpostia vain, kun build-ajo epäonnistuu. Saadaksesi viestin myös onnistumisesta: avaa github.com-sivustolla profiilikuvasi → Settings → Notifications → System → Actions ja poista valinta kohdasta ”Only notify for failed workflows”.
 
 ```{admonition} No "Build AAPS" / "Run workflow" button?
 :class: warning
@@ -398,6 +414,10 @@ Kaikki tällä sivulla toimii selaimessasi. Avaintasi ja salasanojasi ei koskaan
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
+  // Step 3 stays hidden until the key is ready. It is a plain list in the text above.
+  const step3List = $('openSecrets').closest('ol');
+  if (step3List) step3List.hidden = true;
+
   let secretValue = null;
   function setSecret(ksBytes, storePass, alias, keyPass) {
     const raw = [bytesToB64(ksBytes), storePass, alias, keyPass].join('|');
@@ -405,7 +425,7 @@ Kaikki tällä sivulla toimii selaimessasi. Avaintasi ja salasanojasi ei koskaan
     $('secretPreview').textContent = secretValue.slice(0, 16) + '…';
     done(2);
     $('s3wait').hidden = true;
-    $('s3ready').hidden = false;
+    if (step3List) step3List.hidden = false;
   }
 
   // ---------- step 2a: existing keystore ----------

@@ -107,9 +107,9 @@ Kun haluat viedä tai tuoda asetuksia, avaa **valikko** (☰) ja valitse **Yllä
 (ExportImportSettings-Automating-Settings-Export)=
 ### Asetusten viennin automatisointi
 
-Automatisoidaksesi asetusten viennin [(**katso Automaatiot**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) avaa [**Asetukset** > **Ylläpito**](#preferences-maintenance-settings), laajenna **Asetusten automaattinen vienti** ja kytke päälle **Ota automaattinen asetusten vienti käyttöön**.
+Automatisoidaksesi asetusten viennin [(**katso Automaatiot**)](#automating-preference-settings-export) avaa [**Asetukset** > **Ylläpito**](#preferences-maintenance-settings), laajenna **Asetusten automaattinen vienti** ja kytke päälle **Ota automaattinen asetusten vienti käyttöön**.
 
-Voit nyt määrittää [automaation](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) viemään asetukset joko säännöllisesti (_esim._ kerran viikossa) tai podin vaihdon jälkeen.
+Voit nyt määrittää [automaation](#automating-preference-settings-export) viemään asetukset joko säännöllisesti (_esim._ kerran viikossa) tai podin vaihdon jälkeen.
 
 _**Huomautus:** Kun tuot asetuksia, sinun on aina syötettävä AAPS:n pääsalasana!_
 
@@ -189,6 +189,20 @@ Jos tiedostossa on valittu pumppu, jota tässä **AAPS**-versiossa ei ole, **AAP
 14. Vain letkuttomien pumppujen (Omnipod ja Medtrum) käyttäjät: jos valitsit **Korvaa myös pumpun asetukset** eikä **Asetukset**-varmuuskopiota ole tehty samasta podista, jota käytät nyt, sinun on käynnistettävä uusi podi, jotta insuliinin annostelu alkaa.
 
 **Vianmääritys:** jos et pysty asettamaan aktiivista profiilia **AAPS**:n päänäkymästä, avaa vasemmasta yläkulmasta **valikko** (☰) > **Kokoonpano** > **Pumppu** > vaihda **Virtuaalipumppu** -pumppuun > vaihda sitten takaisin omaan pumpputyyppiisi
+
+(ExportImportSettings-import-from-aaps-3)=
+
+### Asetustiedoston tuonti AAPS 3.x:stä
+
+Voit tuoda **AAPS**:n versiosta 3.3 tai 3.4 viedyn asetustiedoston samoilla vaiheilla. Tiedoston on oltava salattu vienti (suojattu pääsalasanallasi).
+
+- Tiedostoluettelossa **AAPS** varoittaa, että tiedosto on peräisin eri pääversiosta. Tämä on odotettua: tarkista asetuksesi tuonnin jälkeen.
+- Asetukset, joiden nimi on muuttunut **AAPS** v4:ssä, muunnetaan, kun napautat **OK**. Mitään ei muuteta ennen sitä.
+- Kohdassa **Otetaanko tuodut asetukset käyttöön?** näkyvä asetusten määrä voi olla pienempi kuin todellisuudessa muuttuvien asetusten määrä.
+- Profiilisi, kohdassa **Kokoonpano** valitut lisäosat, tehtäväsi ja loopin käyttötila tuodaan. Jos käytit **Dynamic ISF** -lisäosaa, **AAPS** valitsee **SMB**:n ja kytkee **Dynamic ISF** -toiminnon päälle.
+- Insuliiniasi ei tuoda. Tarkista tuonnin jälkeen insuliini, jonka merkintä on **AKTIIVINEN** kohdassa **Hallinta → Insuliiniasetukset**, katso [Käytössä olevaa insuliinia ei voi muokata](#v4changes-active-insulin).
+- **AAPS**:n versiosta 3.3 viety tiedosto sisältää vielä vanhat Tidepool-kirjautumistiedot. Ne poistetaan, ja sinun on [kirjauduttava Tidepooliin](../SettingUpAaps/Tidepool.md) uudelleen.
+- Tähän puhelimeen kuuluvia asetuksia, kuten tietoa siitä, kuinka pitkälle synkronointi Nightscoutin, xDrip+:n tai Tidepoolin kanssa on edennyt, ei koskaan tuoda. Asetukset, joita tämä **AAPS**-versio ei tunne, ohitetaan.
 
 ### Huomautus Dana RS -käyttäjille
 

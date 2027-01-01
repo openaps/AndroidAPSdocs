@@ -1,4 +1,6 @@
-# Estado da tradução do app e da documentação
+(state-of-translation-for-the-app-and-the-documentation)=
+
+# Estado das traduções
 
 O estado é atualizado uma vez por hora e reflete apenas o estado no Crowdin.
 

@@ -53,7 +53,9 @@ Abra as configurações da Equil com **Configurações** no cartão **Equil**, o
 * **Alarme de bateria fraca**: avisa quando a bateria da bomba está fraca.
 * **Alarme de reservatório baixo**: avisa quando a insulina no reservatório está baixa.
 * **Tom do alerta**: como a bomba alerta você: **Silencioso**, **Somente vibração**, **Somente som** ou **Vibração e som**.
-* **Velocidade do bólus**: a velocidade com que um bólus é aplicado: **1,5 U/min (padrão)**, **3 U/min**, **6 U/min** ou **12 U/min**. Um bólus mais rápido pode causar mais alarmes de oclusão.
+* **Velocidade do bólus**: a velocidade com que um bólus é aplicado: **1,5 U/min (padrão)** ou **3 U/min**. Um bólus mais rápido pode causar mais alarmes de oclusão.
+
+  A partir do **AAPS** 4.0.2, as velocidades 6 U/min e 12 U/min não são mais oferecidas. Testes em uma bomba real mostraram que, nessas velocidades, a bomba aplica apenas uma parte do bólus. Se você tinha escolhido uma delas, o **AAPS** muda sozinho a velocidade para **3 U/min**.
 
 ![As opções de Velocidade do bólus nas configurações da Equil](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ Depois que a bomba estiver pareada, a tela da bomba mostra estes botões:
 * **Suspender** / **Retomar administração**: para ou reinicia a administração de insulina.
 * **Trocar reservatório**: guia você para desconectar a bomba, colocar um novo reservatório (e, se necessário, uma nova bateria), purgar e conectar a bomba de novo. A primeira etapa pergunta *Você também vai colocar um novo conjunto de infusão (base e cânula)?*
   * **Sim, novo conjunto de infusão**: você escolhe o local, a cânula é purgada e o **AAPS** registra uma troca de insulina e uma troca de cânula.
-  * **Não, somente reservatório ou bateria**: a cânula não é purgada e o **AAPS** registra somente uma troca de insulina.
+  * **Não, somente reservatório ou bateria**: a cânula não é purgada e o **AAPS** registra somente uma troca de insulina. A partir do **AAPS** 4.0.2, o assistente tem uma etapa **Purgar ar** antes de você colocar a bomba de volta na placa de base: a agulha da bomba está vazia depois da troca. A bomba **não** pode estar na placa de base. Pressione **Purgar ar** até aparecer uma gota de insulina na ponta da agulha e depois pressione **Seguinte**. Se já houver uma gota depois do preenchimento, pressione **Seguinte** diretamente.
 
   Depois de uma troca de reservatório, o nível da bateria mostra **-** até que o **AAPS** o leia de novo da bomba.
 

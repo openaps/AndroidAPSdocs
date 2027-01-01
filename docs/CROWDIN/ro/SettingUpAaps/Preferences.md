@@ -522,7 +522,7 @@ Puteți ajuta la dezvoltarea în continuare a **AAPS** trimițând rapoarte de e
 
 **Exportare nesupravegheată a setărilor**<br/> Activând această funcție, permiteți **AAPS** să execute exporturi de setări fără intervenția utilizatorului. Pentru aceasta, parola principală este salvată în siguranță pe telefon (doar acolo) la următorul export manual. Parola stocată va fi folosită timp de până la 4 săptămâni. După 4 săptămâni veți fi notificat că parola este pe punctul de a expira. Pe durata unei perioade de grație de 1 săptămână, parola poate fi reîmprospătată prin exportarea manuală a setărilor din meniul de mentenanță.
 
-După trecerea perioadei de grație de 1 săptămână, parola stocată expiră, iar orice export automat al setărilor se va opri, notificându-vă și cerându-vă să introduceți din nou parola. [(**Exporturile automate de setări**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) vor fi înregistrate în listele „Careportal” și „Înregistrare utilizator” din **AAPS**, sub Tratamente.
+După trecerea perioadei de grație de 1 săptămână, parola stocată expiră, iar orice export automat al setărilor se va opri, notificându-vă și cerându-vă să introduceți din nou parola. [(**Exporturile automate de setări**)](#automating-preference-settings-export) vor fi înregistrate în listele „Careportal” și „Înregistrare utilizator” din **AAPS**, sub Tratamente.
 
 După activarea acestei opțiuni, aveți grijă să faceți un export manual al setărilor, în care vi se va cere parola, astfel încât **AAPS** să o poată stoca.
 

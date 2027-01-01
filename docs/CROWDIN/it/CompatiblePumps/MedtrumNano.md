@@ -135,6 +135,10 @@ Questa impostazione cambia la quantità massima di insulina che può essere erog
 
 Impostala su un valore adatto al tuo fabbisogno di insulina.
 
+I due massimi sono in unità di insulina (U), anche quando usi un'insulina concentrata come U200. **AAPS** li converte per il patch. Il valore più alto che puoi impostare dipende dal patch e dalla concentrazione: con insulina U100, un patch Nano 200U accetta fino a 40 U all'ora e 180 U al giorno.
+
+Se usi insulina U200 e hai impostato questi valori in **AAPS** 4.0.1 o precedente: il patch si fermava al doppio del valore che avevi impostato. Ora si ferma al valore che vedi. Controlla che i due valori siano ancora adatti alle tue esigenze.
+
 #### Scansione in caso di errore di connessione
 
 ***Predefinito: Disattivato.***
@@ -220,7 +224,7 @@ Quando il patch viene rilevato e caricato, compare il pulsante **Avanti**. Tocca
 
 #### Seleziona l'insulina
 
-Questo passo compare solo se in **AAPS** hai impostato più di un'insulina. Seleziona l'insulina con cui stai caricando il patch. Dopo l'attivazione **AAPS** applica un cambio profilo con questa insulina.
+Questo passo compare solo se in **AAPS** hai impostato più di un'insulina. Seleziona l'insulina con cui riempi il patch, poi tocca **Avanti**. Se hai scelto un'insulina diversa da quella in uso, **AAPS** passa a questa insulina ora, prima del riempimento. Se **AAPS** non può fare il cambio, la procedura guidata resta su questo passo e un messaggio ti dice perché.
 
 #### Riempimento del patch
 
@@ -262,6 +266,8 @@ A parte **Trova Micro**, gli screenshot dell'attivazione qui sopra sono di una v
 ```
 
 Mostra quante unità restano nel patch. Tocca **OK** per tornare alla schermata del micro.
+
+Se il patch ha fermato da solo l'erogazione di insulina durante l'attivazione, questa schermata lo dice in rosso, con il motivo, per esempio *sospensione per massimo giornaliero*. Il patch è attivo. Cerca la causa, per esempio un'impostazione di insulina massima troppo bassa, poi tocca **Reset allarmi** nella schermata del micro, vedi [Reset allarmi](#nano-reset-alarms).
 
 ```{tip}
 Dopo una nuova attivazione, [esporta le tue impostazioni](../Maintenance/ExportImportSettings.md). Così potrai recuperare in seguito questa sessione del patch, per esempio su un telefono nuovo.

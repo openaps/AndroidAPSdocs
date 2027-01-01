@@ -84,21 +84,21 @@ Loop-tilstandenes farver:
 
 (aaps-screens-smb-triangle)=
 
-{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). Det er den samme trekant som for SMB'er i grafen:
+{bdg-info}`AAPS 4.0.2+` I lukket loop viser en lille trekant ved den nederste ende af pilen omkring BS-cirklen status for [SMB](#Open-APS-features-super-micro-bolus-smb). Det er den samme trekant som for SMB'er i grafen:
 
-* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
-* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
-* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+* **udfyldt** trekant: SMB er slået til, og den seneste loop-kørsel tillod det. Trekanten er også udfyldt, når loopet ikke gav nogen SMB, fordi der ikke var brug for insulin.
+* trekant **kun med omrids**: SMB er slået til i dine indstillinger, men den seneste loop-kørsel tillod det ikke
+* **ingen** trekant: SMB er slået fra, eller algoritmen har ikke SMB (AMA)
 
-The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+Trekanten viser, hvad den seneste loop-kørsel besluttede, så den kan ændre sig ved hver kørsel. Her er eksempler på, hvorfor en loop-kørsel ikke tillader SMB:
 
-* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
-* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
-* your glucose is low, or the prediction goes too low
-* your glucose rises very fast, by more than 20% of its value in 5 minutes
-* an objective is not reached yet, or the pump cannot give SMBs
+* et højt midlertidigt mål, mens [Aktiver SMB ved højt midlertidigt mål](#Open-APS-features-enable-smb-with-high-temp-targets) er slået fra
+* ingen af indstillingerne **Aktiver SMB** gælder lige nu, f.eks. er der ingen kulhydrater om bord, mens [Aktiver SMB altid](#Open-APS-features-enable-smb-always) er slået fra
+* din glukose er lav, eller prognosen går for lavt
+* din glukose stiger meget hurtigt, med mere end 20% af værdien på 5 minutter
+* et læringsmål er ikke nået endnu, eller pumpen kan ikke give SMB'er
 
-The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
+Trekanten er også kun et omrids, når loopet ikke har kørt i de seneste 10 minutter. En parret **AAPSClient** og [Urskive med oversigt](#wearos-overview-watchface) viser den samme trekant som hovedenheden.
 
 Tryk på **BS-cirklen** eller på loop-tilstanden i begyndelsen af pillen for at åbne Loop-dialogen. Hvad dialogen viser, afhænger af den aktuelle tilstand:
 

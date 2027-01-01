@@ -1,4 +1,6 @@
-# Návod na zostavenie z príkazového riadku
+(build-instructions-for-the-command-line)=
+
+# Zostavenie z príkazového riadku
 
 ```{admonition} For users familiar with the command-line and git
 :class: note

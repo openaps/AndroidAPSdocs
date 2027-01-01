@@ -107,9 +107,9 @@ Pour exporter ou importer les paramètres, ouvrez le **menu** (☰) et choisisse
 (ExportImportSettings-Automating-Settings-Export)=
 ### Automatiser l'export des paramètres
 
-Pour automatiser l'export des paramètres [(**voir Automatisation**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export), ouvrez [**Paramètres** > **Maintenance**](#preferences-maintenance-settings), développez **Export des paramètres sans surveillance** et activez **Activer l'export automatique des paramètres**.
+Pour automatiser l'export des paramètres [(**voir Automatisation**)](#automating-preference-settings-export), ouvrez [**Paramètres** > **Maintenance**](#preferences-maintenance-settings), développez **Export des paramètres sans surveillance** et activez **Activer l'export automatique des paramètres**.
 
-Vous pouvez maintenant configurer l'[Automatisation](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) pour exporter les paramètres, soit régulièrement (_par ex._ chaque semaine), soit après un changement de pod.
+Vous pouvez maintenant configurer l'[Automatisation](#automating-preference-settings-export) pour exporter les paramètres, soit régulièrement (_par ex._ chaque semaine), soit après un changement de pod.
 
 _**Remarque :** lors de l'import des paramètres, l'utilisateur doit toujours saisir le mot de passe principal AAPS !_
 
@@ -189,6 +189,20 @@ Si le fichier a choisi une pompe que cette version d'**AAPS** ne possède pas, *
 14. Utilisateurs de pompes sans tubulure (Omnipod et Medtrum) uniquement : si vous avez coché **Remplacer aussi les paramètres de pompe** et que vos **Préférences** n'ont pas été sauvegardées avec le pod que vous utilisez actuellement, vous devrez démarrer un nouveau pod pour commencer l'administration d'insuline.
 
 **Dépannage :** si vous n'arrivez pas à activer un profil depuis l'écran principal d'**AAPS**, ouvrez le **menu** (☰) en haut à gauche > **Configuration** > **Pompe** > passez à **Pompe virtuelle** > puis revenez à votre type de pompe
+
+(ExportImportSettings-import-from-aaps-3)=
+
+### Importer un fichier de paramètres d'AAPS 3.x
+
+Vous pouvez importer un fichier de paramètres exporté depuis **AAPS** 3.3 ou 3.4 en suivant les mêmes étapes. Le fichier doit être un export chiffré (protégé par votre mot de passe principal).
+
+- Dans la liste des fichiers, **AAPS** avertit que le fichier vient d'une version majeure différente. C'est normal : vérifiez vos paramètres après l'import.
+- Les paramètres qui ont été renommés dans **AAPS** v4 sont convertis quand vous appuyez sur **OK**. Rien n'est modifié avant cela.
+- Le nombre de paramètres affiché dans **Appliquer les paramètres importés ?** peut être inférieur au nombre de paramètres réellement modifiés.
+- Vos profils, les plugins sélectionnés dans **Configuration**, vos objectifs et le mode de la boucle sont importés. Si vous utilisiez le plugin **SI dynamique**, **AAPS** sélectionne **SMB** et active **SI dynamique**.
+- Votre insuline n'est pas importée. Après l'import, vérifiez l'insuline marquée **ACTIF** dans **Gestion → Paramètres Insuline**, voir [L'insuline utilisée ne peut pas être modifiée](#v4changes-active-insulin).
+- Un fichier d'**AAPS** 3.3 contient encore l'ancienne connexion à Tidepool. Elle est supprimée, et vous devez de nouveau [vous connecter à Tidepool](../SettingUpAaps/Tidepool.md).
+- Les paramètres propres à ce téléphone, par exemple jusqu'où est allée la synchronisation avec Nightscout, xDrip+ ou Tidepool, ne sont jamais importés. Les paramètres que cette version d'**AAPS** ne connaît pas sont ignorés.
 
 ### Remarque pour les utilisateurs de Dana RS
 

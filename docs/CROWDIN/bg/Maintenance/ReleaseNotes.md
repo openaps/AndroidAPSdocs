@@ -60,7 +60,7 @@ WearOS 5, API ниво 34 (Android 14) има [ограничения](#Building
 
 ## Версия 4.0.2
 
-Дата на издаване: XX-12-2026
+Дата на издаване: 29-12-2026
 
 4.0.2 променя начина, по който основният телефон използва Nightscout. Моля, прочетете [Основният телефон само качва в Nightscout](#v4changes-nightscout-upload-only), преди да актуализирате.
 
@@ -74,11 +74,11 @@ WearOS 5, API ниво 34 (Android 14) има [ограничения](#Building
 **Ново**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Циферблат с общ преглед](#wearos-overview-watchface): прост циферблат, който изглежда като главния екран на телефона
+  - Циферблатите са карти с картинка за преглед на екрана **Wear** на телефона ([циферблатът, който AAPS инсталира](#wearos-aaps-v4-watchface))
+  - Ново усложнение **Резервоар** ([Усложнения](#Watchfaces-complications))
+  - Усложнението **Цел** може да бъде [странична лента](#wearos-overview-watchface-side-bars) на циферблата с общ преглед, с оставащото време на временната цел
+- Wear OS: [избор на временна цел](#WearOsSmartwatch-temp-target-picker) с всички шаблони от телефона, също и тези, които сте създали сами. Тайлът „Временна цел“ може да показва ваши собствени шаблони @olorinmaia
 
 **Променено**
 
@@ -105,13 +105,21 @@ WearOS 5, API ниво 34 (Android 14) има [ограничения](#Building
   - [Уиджетите](../DailyLifeWithAaps/Widgets.md) **AAPS уиджет** и **AAPS кръг за КЗ** изглеждат като блока за статус на главния екран
 - [Конфигурация](#configuration-v4): по една карта за всяка категория. Докосване на плъгин го отваря, бутонът за смяна го сменя @MilosKozak
 - Настройки: лента съобщава, когато Опростеният режим скрива настройки ([Опростен режим](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS проверява серийния номер и фърмуера на помпата при свързването @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - AAPS проверява серийния номер и фърмуера на помпата при свързването
+  - Предлагат се само скоростите на болус 1,5 Ед/мин и 3 Ед/мин: при по-висока скорост помпата подава само част от болуса. По-висока скорост, избрана преди, се променя на 3 Ед/мин (#5869)
+  - Смяната на резервоар или батерия със стария инфузионен сет има стъпка за изкарване на въздуха, преди помпата да се върне на основата (#5854)
+  - Автоматизациите за ниско ниво на резервоара вече не се изпълняват при стартиране на приложението, докато нивото още не е известно (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - Максималният инсулин за час и за ден е в единици инсулин, също и при концентриран инсулин. С U200 пачът преди спираше чак при два пъти по-голяма стойност от зададената
+  - Съветникът за смяна на пача превключва на избрания инсулин на стъпката за инсулин, преди пълненето (prime)
+  - Пач, който сам спре подаването на инсулин по време на активирането, се активира и последният екран показва защо е спрял
 - Експорт на настройките чрез [Автоматизация](../DailyLifeWithAaps/Automations.md): действието изчаква качването в облака и се проваля, когато избрано място се провали @MilosKozak
 - Профил съветник: при възраст над 18 години се използва профилът за 18 години (#5689) @MilosKozak
 
 **Сътрудници**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 Пълен списък с промените: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

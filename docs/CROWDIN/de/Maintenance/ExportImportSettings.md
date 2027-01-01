@@ -107,9 +107,9 @@ Um Einstellungen zu exportieren oder zu importieren, öffne das **Menü** (☰) 
 (ExportImportSettings-Automating-Settings-Export)=
 ### Automatisierter Export der Einstellungen
 
-Um Einstellungen automatisch zu exportieren [(**siehe Automatisierung**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export), öffne [**Einstellungen** > **Wartung**](#preferences-maintenance-settings), klappe **Automatischer Einstellungsexport** auf und schalte **Automatischen Einstellungsexport aktivieren** ein.
+Um Einstellungen automatisch zu exportieren [(**siehe Automatisierung**)](#automating-preference-settings-export), öffne [**Einstellungen** > **Wartung**](#preferences-maintenance-settings), klappe **Automatischer Einstellungsexport** auf und schalte **Automatischen Einstellungsexport aktivieren** ein.
 
-Du kannst [Automatisierungen](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) so konfigurieren, dass die Einstellungen auitomatisch exportiert werden, entweder regelmäßig (_z. B._ wöchentlich) oder nach einem Pod-Wechsel.
+Du kannst [Automatisierungen](#automating-preference-settings-export) so konfigurieren, dass die Einstellungen auitomatisch exportiert werden, entweder regelmäßig (_z. B._ wöchentlich) oder nach einem Pod-Wechsel.
 
 _**Hinweis:** Beim Importieren von Einstellungen musst Du immer das AAPS-Master-Passwort eingeben!_
 
@@ -189,6 +189,20 @@ Ist in der Datei eine Pumpe gewählt, die diese Version von **AAPS** nicht hat, 
 14. Nur für schlauchlose Pumpen (Omnipod und Medtrum): Hast Du **Pumpeneinstellungen auch ersetzen** angehakt und wurden Deine **Einstellungen** nicht während des Pods gesichert, den Du gerade verwendest, musst Du einen neuen Pod starten, damit Insulin abgegeben wird.
 
 **Fehlerbehebung:** Kannst Du auf dem **AAPS**-Startbildschirm kein aktives Profil setzen, öffne oben links das **Menü** (☰) > **Konfiguration** > **Pumpe** > wechsle auf **Virtuelle Pumpe** > und dann zurück zu Deinem Pumpentyp
+
+(ExportImportSettings-import-from-aaps-3)=
+
+### Eine Einstellungsdatei aus AAPS 3.x importieren
+
+Eine Einstellungsdatei, die aus **AAPS** 3.3 oder 3.4 exportiert wurde, kannst Du mit denselben Schritten importieren. Die Datei muss ein verschlüsselter Export sein (geschützt mit Deinem Master-Passwort).
+
+- In der Dateiliste warnt **AAPS**, dass die Datei aus einer anderen Hauptversion stammt. Das ist normal: Prüfe Deine Einstellungen nach dem Import.
+- Einstellungen, die in **AAPS** v4 umbenannt wurden, werden umgewandelt, wenn Du auf **OK** tippst. Vorher wird nichts geändert.
+- Die Anzahl der Einstellungen, die bei **Importierte Einstellungen übernehmen?** angezeigt wird, kann niedriger sein als die Anzahl der Einstellungen, die tatsächlich geändert werden.
+- Deine Profile, die in der **Konfiguration** ausgewählten Module, Deine Objectives (Ziele) und der Loop-Modus werden importiert. Wenn Du das Modul **Dynamischer ISF** verwendet hast, wählt **AAPS** **SMB** aus und schaltet **Dynamischer ISF** ein.
+- Dein Insulin wird nicht importiert. Prüfe nach dem Import das Insulin, das unter **Verwalten → Insulineinstellungen** mit **AKTIV** markiert ist, siehe [Das verwendete Insulin kann nicht bearbeitet werden](#v4changes-active-insulin).
+- Eine Datei aus **AAPS** 3.3 enthält noch die alten Tidepool-Anmeldedaten. Sie werden entfernt, und Du musst Dich erneut [bei Tidepool anmelden](../SettingUpAaps/Tidepool.md).
+- Einstellungen, die zu diesem Smartphone gehören, werden nie importiert, zum Beispiel wie weit die Synchronisierung mit Nightscout, xDrip+ oder Tidepool gekommen ist. Einstellungen, die diese Version von **AAPS** nicht kennt, werden übersprungen.
 
 ### Hinweis für Dana RS Nutzer
 

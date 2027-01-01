@@ -1,3 +1,5 @@
+(making-changes-to-your-aaps-configuration)=
+
 # Ændringer i din AAPS-konfiguration
 
 Når du har gennemført **[Opsætningsguide](../SettingUpAaps/SetupWizard.md)**, behøver du ikke køre hele guiden igen, hvis du kun vil ændre dele af din **AAPS**-konfiguration.

@@ -135,6 +135,10 @@ Esta definição muda a quantidade máxima de insulina que pode ser administrada
 
 Defina um valor sensato para as suas necessidades de insulina.
 
+Os dois máximos estão em unidades de insulina (U), também quando usa uma insulina concentrada como a U200. O **AAPS** converte-os para o patch. O valor mais alto que pode definir depende do patch e da concentração: com insulina U100, um patch Nano 200U aceita até 40 U por hora e 180 U por dia.
+
+Se usa insulina U200 e definiu estes valores no **AAPS** 4.0.1 ou mais antigo: o patch parava no dobro do valor que tinha definido. Agora para no valor que vê. Verifique se os dois valores ainda são adequados às suas necessidades.
+
 #### Procurar em caso de erro de ligação
 
 ***Predefinição: Desligado.***
@@ -220,7 +224,7 @@ Quando o patch é detetado e está cheio, aparece o botão **Seguinte**. Toque n
 
 #### Selecionar insulina
 
-Este passo só aparece se tiver mais de uma insulina configurada no **AAPS**. Selecione a insulina com que está a encher o patch. O **AAPS** aplica uma troca de perfil com esta insulina após a ativação.
+Este passo só aparece se tiver mais de uma insulina configurada no **AAPS**. Selecione a insulina com que está a encher o patch e depois toque em **Seguinte**. Se escolheu uma insulina diferente da que está em uso, o **AAPS** muda para ela agora, antes da purga. Se o **AAPS** não conseguir fazer a mudança, o assistente fica neste passo e uma mensagem diz-lhe porquê.
 
 #### Purgar o patch
 
@@ -262,6 +266,8 @@ Exceto **Procurar bomba**, as capturas de ecrã da ativação acima são de uma 
 ```
 
 Mostra quantas unidades restam no patch. Toque em **OK** para voltar ao ecrã da bomba.
+
+Se o patch parou sozinho a administração de insulina durante a ativação, este ecrã indica-o a vermelho, com o motivo, por exemplo *suspensão por máximo diário*. O patch está ativo. Procure a causa, por exemplo uma definição de insulina máxima demasiado baixa, e depois toque em **Repor alarmes** no ecrã da bomba, ver [Repor alarmes](#nano-reset-alarms).
 
 ```{tip}
 Após uma nova ativação, [exporte as suas definições](../Maintenance/ExportImportSettings.md). Assim pode recuperar esta sessão do patch mais tarde, por exemplo num telefone novo.

@@ -53,7 +53,9 @@ Equil nustatymus atidarykite mygtuku **Parametrai** **Equil** kortelėje arba kr
 * **Senkančios baterijos aliarmas**: įspėja, kai pompos baterija senka.
 * **Mažo insulino likučio aliarmas**: įspėja, kai rezervuare lieka mažai insulino.
 * **Perspėjimo tonas**: kaip pompa jus perspėja: **Nutildyti**, **Tik vibravimas**, **Tik garsas** arba **Vibracija ir garsas**.
-* **Boluso greitis**: kaip greitai suleidžiamas bolusas: **1,5 V/min (standartinis)**, **3 V/min**, **6 V/min** arba **12 V/min**. Greitesni bolusai gali sukelti daugiau užsikimšimo aliarmų.
+* **Boluso greitis**: kaip greitai suleidžiamas bolusas: **1,5 V/min (standartinis)** arba **3 V/min**. Greitesnis bolusas gali sukelti daugiau užsikimšimo aliarmų.
+
+  Nuo **AAPS** 4.0.2 versijos 6 V/min ir 12 V/min greičiai nebesiūlomi. Bandymai su tikra pompa parodė, kad tokiu greičiu pompa suleidžia tik dalį boluso. Jei buvote pasirinkę vieną iš jų, **AAPS** pati nustato **3 V/min** greitį.
 
 ![Boluso greičio pasirinkimai Equil nustatymuose](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ Kai pompa susieta, pompos ekrane rodomi šie mygtukai:
 * **Sustabdyti** / **Atnaujinti suleidimą**: sustabdo arba vėl paleidžia insulino tiekimą.
 * **Rezervuaro keitimas**: padeda atjungti pompą, įdėti naują rezervuarą (ir, jei reikia, naują bateriją), užpildyti ir vėl ją pritvirtinti. Pirmame žingsnyje klausiama *Ar taip pat naudosite naują infuzijos rinkinį (pagrindą ir kaniulę)?*
   * **Taip, naują infuzijos rinkinį**: pasirenkate vietą, kaniulė užpildoma, o **AAPS** įrašo insulino keitimą ir kaniulės keitimą.
-  * **Ne, tik rezervuarą arba bateriją**: kaniulė neužpildoma, o **AAPS** įrašo tik insulino keitimą.
+  * **Ne, tik rezervuarą arba bateriją**: kaniulė neužpildoma, o **AAPS** įrašo tik insulino keitimą. Nuo **AAPS** 4.0.2 versijos vedlyje yra žingsnis **Išleisti orą**, prieš dedant pompą atgal ant pagrindo: po keitimo pompos adata yra tuščia. Pompa **neturi** būti ant savo pagrindo. Spauskite **Išleisti orą**, kol ant adatos galiuko atsiras insulino lašas, tada spauskite **Toliau**. Jei po pildymo lašas jau yra, iš karto spauskite **Toliau**.
 
   Po rezervuaro keitimo baterijos lygis rodomas kaip **-**, kol **AAPS** vėl jį nuskaito iš pompos.
 

@@ -1,4 +1,6 @@
-# Инструкции за компилиране от командния ред
+(build-instructions-for-the-command-line)=
+
+# Компилиране от командния ред
 
 ```{admonition} For users familiar with the command-line and git
 :class: note

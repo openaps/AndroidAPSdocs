@@ -205,8 +205,8 @@ AAPS oferă complicațiile de mai jos. „Deschide” este ce face o apăsare c�
 
 * **Rată bazală** (`SHORT TEXT`, deschide *Meniu*): rata bazală curentă.
 * **BR & IoB** (`SHORT TEXT`, deschide *Meniu*): insulina activă pe primul rând, rata bazală pe al doilea.
-* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **RB & Țintă** (`SHORT TEXT`, deschide *Selectorul Țintă temporară*): ținta pe primul rând, cu timpul rămas când rulează o țintă temporară, și rata bazală pe al doilea.
+* **Țintă** (`RANGED VALUE` / `SHORT TEXT`, deschide *Selectorul Țintă temporară*): ținta pe primul rând și, cât timp rulează o țintă temporară, timpul ei rămas pe al doilea. {bdg-info}`AAPS 4.0.2+` Ca indicator, arată și cât timp a mai rămas din ținta temporară. Indicatorul este plin la început și gol la sfârșit. Fără o țintă temporară, este gol. Vedeți [Bare laterale](#wearos-overview-watchface-side-bars) la Cadranul cu prezentare generală.
 * **BR, CoB & IoB** (`SHORT TEXT`, deschide *Meniu*): rata bazală pe primul rând, carbohidrații activi și insulina activă pe al doilea.
 
 **Buclă și telefon**
@@ -221,24 +221,24 @@ Selectorul **Mod de funcționare**, așa cum se deschide din complicație, din m
 
 (WearOsSmartwatch-temp-target-picker)=
 
-### Temp Target picker
+### Selectorul Țintă temporară
 
-{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+{bdg-info}`AAPS 4.0.2+` Selectorul **Țintă temporară** este o listă a țintelor temporare pe care le puteți porni. O apăsare pe complicația **RB & Țintă** sau pe complicația **Țintă** îl deschide. Îl deschid și **Țintă temporară** din meniul principal, **Țintă temporară** de pe panoul Acțiuni și **Presetări** de pe panoul Țintă temporară. Înainte de 4.0.2, acestea deschideau dialogul pentru o țintă temporară personalizată.
 
-| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+| Rulează o țintă temporară                                                                                                     | Presetări pe care le-ați creat pe telefon                                                                                                                |
+| ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Selectorul Țintă temporară cu ținta temporară în curs, Anulați și prima presetare](../images/wearos/temp_target_picker.png) | ![Selectorul Țintă temporară cu două presetări ale utilizatorului și Țintă temporară personalizată](../images/wearos/temp_target_picker_own_presets.png) |
 
-* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
-* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
-* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
-* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+* **Partea de sus** afișează ținta folosită acum, cu unitatea ei. Pentru o țintă temporară cu sfârșit, afișează și timpul rămas. O pictogramă de scenariu lângă timp înseamnă că [scenariul](#scenes-from-watch) activ a setat ținta.
+* **Anulați** oprește ținta temporară în curs. Apare numai cât timp rulează o țintă temporară.
+* **Presetările de pe telefon**, în aceeași ordine ca pe telefon. Primele sunt **Mănânc în curând**, **Antrenament** și **Hipoglicemie**, apoi presetările create de dumneavoastră, cu un creion mov. Fiecare presetare își afișează ținta și durata. Pentru a adăuga sau a schimba o presetare, vedeți [Stabilirea și gestionarea țintelor temporare](#TempTargets-manage-v4).
+* **Țintă temporară personalizată** deschide dialogul în care setați chiar dumneavoastră durata și ținta.
 
-A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+O apăsare pe un rând trimite solicitarea către telefon. Confirmați-o pe ceas, ca pentru orice altă acțiune.
 
-While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+Cât timp rulează un [scenariu](../DailyLifeWithAaps/Scenes.md), telefonul refuză o țintă temporară nouă, cu excepția **Hipoglicemie**, iar ceasul afișează mesajul telefonului. Vedeți [Ce nu puteți schimba cât timp rulează un scenariu](#scenes-locks).
 
-The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
+Ceasul primește lista de presetări de la telefon. Un telefon cu un **AAPS** mai vechi de 4.0.2 nu trimite nicio listă. În acest caz, selectorul afișează cele trei presetări fixe **Mănânc**, **Antrenament** și **Hipoglicemie**, fără țintă și durată, și niciuna dintre presetările create de dumneavoastră.
 
 (WearOsSmartwatch-complication-settings)=
 
@@ -304,14 +304,14 @@ Scurtături către dialogurile aplicației **AAPS** de pe ceas. Alegeți până 
 * **Insulină**: un bolus, introdus în unități
 * **Carbohidrați**: carbohidrați, inclusiv carbohidrați extinși. O cantitate **negativă** este acceptată, până la valoarea curentă a COB, pentru a corecta carbohidrații introduși mai devreme. Eliminările de carbohidrați sunt afișate în graficul glicemiei de pe ceas.
 * **Carbohidrați extinși**: carbohidrați extinși
-* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
+* **Țintă temporară**: [selectorul Țintă temporară](#WearOsSmartwatch-temp-target-picker), cu presetările de pe telefon și o țintă temporară personalizată. Înainte de **AAPS** 4.0.2, deschidea dialogul pentru o țintă și o durată personalizate.
 * **Schimbare de profil**: o schimbare de profil cu procentaj, decalaj de timp și durată
 
 ![Setările panoului Acțiuni: o intrare pentru fiecare loc](../images/wearos/tiles/tile_settings_actions.png)
 
 Dialogurile pe care le deschid butoanele. Glisați de la dreapta la stânga pentru a ajunge la pagina următoare a unui dialog și apăsați bifa de pe ultima pagină pentru a trimite solicitarea către telefon:
 
-| Tratare                                                                                     | Insulină                                                          | CH                                                                  | eCarbs                                                                       | Custom temp target                                                                             | Schimbare de profil                                                                 |
+| Tratare                                                                                     | Insulină                                                          | CH                                                                  | eCarbs                                                                       | Țintă temporară personalizată                                                                  | Schimbare de profil                                                                 |
 | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | ![Dialogul de tratament, pagina de insulină](../images/wearos/dialogs/dialog_treatment.png) | ![Dialogul Insulină](../images/wearos/dialogs/dialog_insulin.png) | ![Dialogul Carbohidrați](../images/wearos/dialogs/dialog_carbs.png) | ![Dialogul Carbohidrați extinși](../images/wearos/dialogs/dialog_ecarbs.png) | ![Dialogul Țintă temporară, pagina de durată](../images/wearos/dialogs/dialog_temp_target.png) | ![Dialogul Schimbare de profil](../images/wearos/dialogs/dialog_profile_switch.png) |
 
@@ -329,9 +329,9 @@ Dialogurile pe care le deschid butoanele. Glisați de la dreapta la stânga pent
 * **Mănânc**: mănânc în curând, o țintă mai mică pentru ca la masă să existe mai multă insulină activă
 * **Hipo**: o țintă mai mare în timpul tratării unei hipoglicemii
 * **Manual**: o țintă și o durată personalizate
-* **Cancel**: stops the running temporary target
-* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
-* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
+* **Anulați**: oprește ținta temporară în curs
+* **Presetări** {bdg-info}`AAPS 4.0.2+`: deschide [selectorul Țintă temporară](#WearOsSmartwatch-temp-target-picker) cu toate presetările de pe telefon.
+* **Presetările pe care le-ați creat pe telefon** {bdg-info}`AAPS 4.0.2+`: fiecare poate avea un loc pe panou. Locul afișează numele presetării și un creion mov. Dacă ștergeți o presetare de pe telefon, locul ei de pe panou rămâne gol, iar setările panoului afișează **Indisponibil** pentru acel loc.
 
 ### Panoul Asistent Rapid
 

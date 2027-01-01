@@ -135,6 +135,10 @@ Ce paramètre change la quantité maximale d'insuline qui peut être délivrée 
 
 Réglez-le sur une valeur adaptée à vos besoins en insuline.
 
+Les deux maximums sont en unités d'insuline (U), même quand vous utilisez une insuline concentrée comme U200. **AAPS** les convertit pour le patch. La valeur la plus haute que vous pouvez régler dépend du patch et de la concentration : avec de l'insuline U100, un patch Nano 200U accepte jusqu'à 40 U par heure et 180 U par jour.
+
+Si vous utilisez de l'insuline U200 et que vous avez réglé ces valeurs dans **AAPS** 4.0.1 ou une version plus ancienne : le patch s'arrêtait au double de la valeur que vous aviez réglée. Maintenant, il s'arrête à la valeur que vous voyez. Vérifiez que les deux valeurs correspondent toujours à vos besoins.
+
 #### Scanner en cas d'erreur de connexion
 
 ***Par défaut  Désactivé.***
@@ -220,7 +224,7 @@ Quand le patch est détecté et rempli, le bouton **Suivant** apparaît. Appuyez
 
 #### Sélectionner l'insuline
 
-Cette étape apparaît seulement si vous avez configuré plus d'une insuline dans **AAPS**. Choisissez l'insuline avec laquelle vous remplissez le patch. **AAPS** applique un changement de profil avec cette insuline après l'activation.
+Cette étape apparaît seulement si vous avez configuré plus d'une insuline dans **AAPS**. Sélectionnez l'insuline avec laquelle vous remplissez le patch, puis appuyez sur **Suivant**. Si vous avez choisi une autre insuline que celle en cours d'utilisation, **AAPS** passe à cette insuline maintenant, avant l'amorçage. Si **AAPS** ne peut pas faire le changement, l'assistant reste à cette étape et un message vous dit pourquoi.
 
 #### Amorcer le patch
 
@@ -262,6 +266,8 @@ Appuyez sur **Suivant** pour activer le patch.
 ```
 
 Il affiche combien d'unités restent dans le patch. Appuyez sur **OK** pour revenir à l'écran de la pompe.
+
+Si le patch a arrêté de lui-même l'injection d'insuline pendant l'activation, cet écran le dit en rouge, avec la raison, par exemple *suspension max journalier*. Le patch est actif. Cherchez la cause, par exemple un réglage d'insuline maximale trop bas, puis appuyez sur **Réinitialiser les alarmes** sur l'écran de la pompe, voir [Réinitialiser les alarmes](#nano-reset-alarms).
 
 ```{tip}
 Après une nouvelle activation, [exportez vos paramètres](../Maintenance/ExportImportSettings.md). Cela vous permet de récupérer cette session de patch plus tard, par exemple sur un nouveau téléphone.

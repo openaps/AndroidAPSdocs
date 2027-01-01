@@ -522,7 +522,7 @@ Você pode ajudar a desenvolver o **AAPS** enviando relatórios de falhas para o
 
 **Exportação automática de configurações**<br/> Ao ativar este recurso, você permite que o **AAPS** faça exportações de configurações sem a intervenção do usuário. Para isso, a senha mestra é guardada com segurança (só) no seu telefone na próxima exportação manual. A senha guardada será usada por até 4 semanas. Depois de 4 semanas, você será avisado de que a senha está para expirar. Durante um período de tolerância de 1 semana, a senha pode ser renovada exportando as configurações manualmente pelo menu de manutenção.
 
-Depois que o período de tolerância de 1 semana passar, a senha guardada expira e qualquer exportação automática de configurações é cancelada, com uma notificação ao usuário pedindo para digitar a senha de novo. [(**Exportações automáticas de configurações**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) serão registradas nas listas 'CarePortal' e 'Entrada do usuário' do **AAPS**, em Tratamentos.
+Depois que o período de tolerância de 1 semana passar, a senha guardada expira e qualquer exportação automática de configurações é cancelada, com uma notificação ao usuário pedindo para digitar a senha de novo. [(**Exportações automáticas de configurações**)](#automating-preference-settings-export) serão registradas nas listas 'CarePortal' e 'Entrada do usuário' do **AAPS**, em Tratamentos.
 
 Depois de ativar esta opção, faça uma exportação manual das configurações, em que será pedida a sua senha, para que o **AAPS** possa guardá-la.
 

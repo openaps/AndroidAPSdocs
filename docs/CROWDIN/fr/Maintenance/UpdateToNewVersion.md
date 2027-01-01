@@ -11,7 +11,7 @@
 - La nouvelle version est aussi annoncée sur Facebook au moment de sa publication.
 - Après la publication, lisez attentivement les [notes de version](ReleaseNotes.md) et posez vos questions à la communauté sur Facebook ou Discord avant de faire la mise à jour.
 - Vous mettez à jour depuis **AAPS** 3.x ? Lisez d'abord [Ce qui a changé dans AAPS v4](V4Changes.md) : cette page liste les fonctions qui ont été déplacées, renommées ou supprimées.
-- N'oubliez pas d'[exporter vos paramètres](ExportImportSettings.md). Quand vous les importez de nouveau après la mise à jour, vous choisissez si les paramètres de la pompe sont aussi remplacés.
+- N'oubliez pas d'[exporter vos paramètres](ExportImportSettings.md). Si vous devez les importer de nouveau après la mise à jour (par exemple après une réinstallation avec un nouveau keystore), vous choisissez si les paramètres de la pompe sont aussi remplacés.
 
 ## Mettre à jour AAPS avec la compilation dans le navigateur
 
@@ -37,7 +37,7 @@ Ces étapes sont les mêmes pour toutes les méthodes de compilation. Regardez d
 Après avoir installé le nouvel apk :
 
 - vous pouvez vérifier la version d'**AAPS** sur votre téléphone en ouvrant le **menu** (☰) en haut à gauche, puis **À propos** (comme sur la capture d'écran ci-dessous). La version actuelle d'**AAPS** s'affiche ;
-- vérifiez que vous avez importé vos paramètres ; et
+- si vous avez dû d'abord désinstaller **AAPS**, vérifiez que vous avez importé vos paramètres ; et
 - vérifiez vos paramètres d'**AAPS** dans **Paramètres** et assurez-vous qu'ils sont toujours corrects.
 
 ![Fenêtre À propos avec la version d'AAPS installée](../images/update/about_dialog_version.png)

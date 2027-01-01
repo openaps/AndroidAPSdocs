@@ -205,8 +205,8 @@ AAPS stellt die folgenden Komplikationen bereit. „Öffnet“ beschreibt, was e
 
 * **Basalrate** (`SHORT TEXT`, öffnet *Menü*): die aktuelle Basalrate.
 * **BR & IoB** (`SHORT TEXT`, öffnet *Menü*): aktives Insulin in der ersten Zeile, die Basalrate in der zweiten.
-* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **BR & Zielwert** (`SHORT TEXT`, öffnet *Auswahl Temporäres Ziel*): das Ziel in der ersten Zeile, mit der Restzeit, wenn ein temporäres Ziel läuft, und die Basalrate in der zweiten.
+* **Ziel** (`RANGED VALUE` / `SHORT TEXT`, öffnet *Auswahl Temporäres Ziel*): das Ziel in der ersten Zeile und, solange ein temporäres Ziel läuft, dessen Restzeit in der zweiten. {bdg-info}`AAPS 4.0.2+` Als Füllstandsanzeige zeigt sie auch, wie viel Zeit des temporären Ziels noch übrig ist. Die Füllstandsanzeige ist am Anfang voll und am Ende leer. Ohne temporäres Ziel ist sie leer. Siehe [Seitenbalken](#wearos-overview-watchface-side-bars) beim Zifferblatt Übersicht.
 * **BR, COB & IOB** (`SHORT TEXT`, öffnet *Menü*): die Basalrate in der ersten Zeile, aktive Kohlenhydrate und aktives Insulin in der zweiten.
 
 **Loop und Smartphone**
@@ -221,24 +221,24 @@ Die Auswahl **AAPS-Modus**, wie sie über die Komplikation, das Hauptmenü oder 
 
 (WearOsSmartwatch-temp-target-picker)=
 
-### Temp Target picker
+### Auswahl Temporäres Ziel
 
-{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+{bdg-info}`AAPS 4.0.2+` Die Auswahl **Temporäres Ziel** ist eine Liste der temporären Ziele, die Du starten kannst. Ein Tippen auf die Komplikation **BR & Zielwert** oder **Ziel** öffnet sie. Das tun auch **Temporäres Ziel** im Hauptmenü, **Temp. Ziel** auf der Kachel Aktionen und **Voreinstellungen** auf der Kachel Temporäres Ziel. Vor 4.0.2 öffneten sie den Dialog für ein benutzerdefiniertes temporäres Ziel.
 
-| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+| Ein temporäres Ziel läuft                                                                                                               | Vorlagen, die Du auf dem Smartphone angelegt hast                                                                                                     |
+| --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Auswahl Temporäres Ziel mit dem laufenden temporären Ziel, Abbrechen und der ersten Vorlage](../images/wearos/temp_target_picker.png) | ![Auswahl Temporäres Ziel mit zwei Vorlagen des Nutzers und Benutzerdefiniertes temporäres Ziel](../images/wearos/temp_target_picker_own_presets.png) |
 
-* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
-* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
-* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
-* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+* **Ganz oben** steht das Ziel, das jetzt verwendet wird, mit seiner Einheit. Bei einem temporären Ziel mit einem Ende wird auch die Restzeit angezeigt. Ein Szenen-Symbol neben der Zeit bedeutet, dass die aktive [Szene](#scenes-from-watch) das Ziel gesetzt hat.
+* **Abbrechen** stoppt das laufende temporäre Ziel. Es wird nur angezeigt, solange ein temporäres Ziel läuft.
+* **Die Vorlagen des Smartphones**, in derselben Reihenfolge wie auf dem Smartphone. Zuerst kommen **Bald essen**, **Aktivität** und **Hypo**, dann die Vorlagen, die Du selbst angelegt hast, mit einem lila Stift. Jede Vorlage zeigt ihren Zielwert und ihre Dauer. Wie Du eine Vorlage hinzufügst oder änderst, steht unter [Temporäre Ziele setzen und verwalten](#TempTargets-manage-v4).
+* **Benutzerdefiniertes temporäres Ziel** öffnet den Dialog, in dem Du die Dauer und den Zielwert selbst einstellst.
 
-A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+Ein Tippen auf eine Zeile sendet die Anforderung an das Smartphone. Bestätige sie auf der Smartwatch, wie bei jeder anderen Aktion.
 
-While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+Solange eine [Szene](../DailyLifeWithAaps/Scenes.md) läuft, lehnt das Smartphone ein neues temporäres Ziel ab, außer **Hypo**, und die Smartwatch zeigt die Meldung des Smartphones. Siehe [Was Du nicht ändern kannst, solange eine Szene läuft](#scenes-locks).
 
-The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
+Die Smartwatch bekommt die Liste der Vorlagen vom Smartphone. Ein Smartphone mit einem **AAPS**, das älter als 4.0.2 ist, sendet keine Liste. Die Auswahl zeigt dann die drei festen Vorlagen **Essen**, **Aktivität** und **Hypo**, ohne Zielwert und Dauer, und keine der Vorlagen, die Du angelegt hast.
 
 (WearOsSmartwatch-complication-settings)=
 
@@ -304,14 +304,14 @@ Verknüpfungen zu den Dialogen der **AAPS**-Smartwatch-App. Wähle in den Kachel
 * **Insulin**: ein Bolus, in Einheiten eingegeben
 * **Kohlenhydrate**: Kohlenhydrate, auch verzögerte Kohlenhydrate. Ein **negativer** Wert wird bis zu Deinem aktuellen COB angenommen, um früher eingegebene Kohlenhydrate zu korrigieren. Entfernte Kohlenhydrate werden im BZ-Diagramm der Smartwatch angezeigt.
 * **eCarbs**: verzögerte Kohlenhydrate
-* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
+* **Temp. Ziel**: die [Auswahl Temporäres Ziel](#WearOsSmartwatch-temp-target-picker), mit den Vorlagen des Smartphones und einem benutzerdefinierten temporären Ziel. Vor **AAPS** 4.0.2 öffnete es den Dialog für einen eigenen Zielwert und eine eigene Dauer.
 * **Profilwechsel**: ein Profilwechsel mit Prozentsatz, Zeitverschiebung und Dauer
 
 ![Actions tile settings: one entry per place](../images/wearos/tiles/tile_settings_actions.png)
 
 Die Dialoge, die die Schaltflächen öffnen. Wische von rechts nach links, um zur nächsten Seite eines Dialogs zu gelangen, und tippe auf der letzten Seite auf das Häkchen, um die Anforderung an das Smartphone zu senden:
 
-| Behandl                                                                          | Insulin                                                        | Kohlenhydrate                                              | eCarbs                                                       | Custom temp target                                                                    | Profilwechsel                                                                |
+| Behandl                                                                          | Insulin                                                        | Kohlenhydrate                                              | eCarbs                                                       | Benutzerdefiniertes temporäres Ziel                                                   | Profilwechsel                                                                |
 | -------------------------------------------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | ![Treatment dialog, insulin page](../images/wearos/dialogs/dialog_treatment.png) | ![Insulin dialog](../images/wearos/dialogs/dialog_insulin.png) | ![Carbs dialog](../images/wearos/dialogs/dialog_carbs.png) | ![eCarbs dialog](../images/wearos/dialogs/dialog_ecarbs.png) | ![Temp Target dialog, duration page](../images/wearos/dialogs/dialog_temp_target.png) | ![Profile switch dialog](../images/wearos/dialogs/dialog_profile_switch.png) |
 
@@ -329,9 +329,9 @@ Temporäre Ziele aus den Vorlagen des Smartphones. Dauer und Zielwert jeder Vorl
 * **Essen**: Bald essen, ein niedrigeres Ziel, damit zur Mahlzeit mehr aktives Insulin vorhanden ist
 * **Hypo**: ein höheres Ziel während der Behandlung einer Unterzuckerung
 * **Manuell**: ein eigener Zielwert und eine eigene Dauer
-* **Cancel**: stops the running temporary target
-* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
-* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
+* **Abbrechen**: stoppt das laufende temporäre Ziel
+* **Voreinstellungen** {bdg-info}`AAPS 4.0.2+`: öffnet die [Auswahl Temporäres Ziel](#WearOsSmartwatch-temp-target-picker) mit allen Vorlagen des Smartphones.
+* **Die Vorlagen, die Du auf dem Smartphone angelegt hast** {bdg-info}`AAPS 4.0.2+`: Jede kann einen Platz auf der Kachel haben. Der Platz zeigt den Namen der Vorlage und einen lila Stift. Löschst Du eine Vorlage auf dem Smartphone, bleibt ihr Platz auf der Kachel leer, und die Kacheleinstellungen zeigen für diesen Platz **Nicht verfügbar**.
 
 ### Quick Wizard tile
 

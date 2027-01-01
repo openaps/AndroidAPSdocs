@@ -53,7 +53,9 @@ Når den er valgt, viser kortet **Equil** to knapper, **Indstillinger** og **Åb
 * **Alarm for lavt batteri**: advarer dig, når pumpens batteri er lavt.
 * **Alarm for lavt reservoir**: advarer dig, når der er lidt insulin tilbage i reservoiret.
 * **Alarmlyd**: hvordan pumpen advarer dig: **Lydløs**, **Kun vibration**, **Kun lyd** eller **Vibration og lyd**.
-* **Bolushastighed**: hvor hurtigt en bolus gives: **1,5 E/min (standard)**, **3 E/min**, **6 E/min** eller **12 E/min**. En hurtigere bolus kan give flere okklusionsalarmer.
+* **Bolushastighed**: hvor hurtigt en bolus gives: **1,5 E/min (standard)** eller **3 E/min**. En hurtigere bolus kan give flere okklusionsalarmer.
+
+  Fra **AAPS** 4.0.2 tilbydes hastighederne 6 E/min og 12 E/min ikke længere. Test på en rigtig pumpe viste, at pumpen kun giver en del af bolussen ved disse hastigheder. Hvis du havde valgt en af dem, sætter **AAPS** selv hastigheden til **3 E/min**.
 
 ![Valgene for bolushastighed i Equil-indstillingerne](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ Når pumpen er parret, viser pumpeskærmen disse knapper:
 * **Sæt på pause** / **Genoptag insulintilførsel**: stopper eller genstarter insulintilførslen.
 * **Skift reservoir**: fører dig gennem at tage pumpen af, sætte et nyt reservoir i (og om nødvendigt et nyt batteri), klargøre og sætte pumpen på igen. Det første trin spørger *Sætter du også et nyt infusionssæt på (bundplade og kanyle)?*
   * **Ja, nyt infusionssæt**: du vælger indstiksstedet, kanylen bliver klargjort, og **AAPS** registrerer et insulinskift og et kanyleskift.
-  * **Nej, kun reservoir eller batteri**: kanylen bliver ikke klargjort, og **AAPS** registrerer kun et insulinskift.
+  * **Nej, kun reservoir eller batteri**: kanylen bliver ikke klargjort, og **AAPS** registrerer kun et insulinskift. Fra **AAPS** 4.0.2 har guiden et trin **Tøm for luft**, før du sætter pumpen tilbage på bundpladen: pumpens nål er tom efter skiftet. Pumpen må **ikke** sidde på bundpladen. Tryk på **Tøm for luft**, indtil der er en dråbe insulin på nålespidsen, og tryk så på **Næste**. Hvis der allerede er en dråbe efter påfyldningen, så tryk direkte på **Næste**.
 
   Efter et reservoirskift viser batteriniveauet **-**, indtil **AAPS** har læst det fra pumpen igen.
 

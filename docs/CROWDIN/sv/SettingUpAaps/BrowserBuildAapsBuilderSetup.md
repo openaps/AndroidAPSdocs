@@ -77,9 +77,9 @@ Byggstegen uppdateras åt dig: vid varje bygge kör ditt repo den version som AA
 
 Appen måste signeras med din egen nyckel. Använd alltid samma nyckel, annars måste du avinstallera AAPS (och förlora dess inställningar) för att kunna uppdatera. Välj en av de två flikarna.
 
-`````{tab-set}
+```{tab-set}
 
-````{tab-item} I already have a keystore
+:::{tab-item} I already have a keystore
 Till exempel från Android Studio (.jks).
 
 <label class="aapsb-label" for="aapsb-ksFile">Keystore file (keystore-fil)</label>
@@ -102,9 +102,9 @@ Till exempel från Android Studio (.jks).
 </div>
 
 <button class="aapsb-btn" type="button" id="aapsb-haveGo">Check and continue</button> <span class="aapsb-msg" id="aapsb-haveMsg"></span>
-````
+:::  
 
-````{tab-item} Create a new key
+:::{tab-item} Create a new key
 Bygger du AAPS för första gången? En ny nyckel skapas här i din webbläsare. Ingenting skickas någonstans.
 
 <label class="aapsb-label" for="aapsb-newPass">Choose a password (välj ett lösenord: minst 8 tecken, inte å, ä, ö eller andra bokstäver med accent)</label>
@@ -130,29 +130,45 @@ Du behöver alla tre om du någon gång bygger AAPS på ett annat sätt, till ex
 <button class="aapsb-btn" type="button" id="aapsb-downloadKs">Download backup (aaps-keystore.jks)</button>
 
 </div>
-````
+:::  
 
-`````
+```
+
 (aaps-builder-setup-step3)=
+
 ## Steg 3 – Ge nyckeln till ditt repo
+
 <span id="aapsb-s3wait">Gör först klart steg 2.</span>
 
-<div id="aapsb-s3ready" hidden>
-  1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a> Öppnar: <code class="aapsb-repoUrl"></code> Visar GitHub "Page not found" (404)? Kontrollera först att du är inloggad på github.com i den här webbläsaren: GitHub visar 404 för privata repon när du inte är inloggad. Annars stämmer inte ditt användarnamn eller namnet på repot i steg 1 med ditt repo: kontrollera dem på github.com och skriv in dem i steg 1. 2. Tryck på "Copy name" och klistra sedan in det i det lilla fältet "Name": `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button> 3. Tryck på "Copy secret" och klistra sedan in den långa koden i den stora rutan "Secret": <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> Hemligheten är en mycket lång kod (tusentals tecken), INTE ordet KEYSTORE_SET. Kopiera och klistra in namnet först, sedan den långa koden. 4. Tryck på "Add secret". Klart, du behöver aldrig göra detta igen.
-</div>
+1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a>
+
+   Öppnar: <code class="aapsb-repoUrl"></code>
+
+   Visar GitHub "Page not found" (404)? Kontrollera först att du är inloggad på github.com i den här webbläsaren: GitHub visar 404 för privata repon när du inte är inloggad. Annars stämmer inte ditt användarnamn eller namnet på repot i steg 1 med ditt repo: kontrollera dem på github.com och skriv in dem i steg 1.
+2. Tryck på "Copy name" och klistra sedan in det i det lilla fältet "Name": `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button>
+3. Tryck på "Copy secret" och klistra sedan in den långa koden i den stora rutan "Secret": <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span>
+
+   Hemligheten är en mycket lång kod (tusentals tecken), INTE ordet KEYSTORE_SET. Kopiera och klistra in namnet först, sedan den långa koden.
+4. Tryck på "Add secret". Klart, du behöver aldrig göra detta igen.
+
 (aaps-builder-setup-step4)=
+
 ## Steg 4 – Bygg appen
 
 1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">Open the build page</a>
 
    Öppnar: <code class="aapsb-repoUrl"></code>
 
-   Visar GitHub "Page not found" (404)? Kontrollera först att du är inloggad på github.com i den här webbläsaren: GitHub visar 404 för privata repon när du inte är inloggad. Annars stämmer inte ditt användarnamn eller namnet på repot i steg 1 med ditt repo: kontrollera dem på github.com och skriv in dem i steg 1. Öppnades GitHub-appen i stället? Tryck på "RUN WORKFLOW", kontrollera version och variant och tryck på "RUN WORKFLOW" igen. Om appen fortfarande visar "Nothing to see here", dra ned listan för att se ditt bygge.
+   Visar GitHub "Page not found" (404)? Kontrollera först att du är inloggad på github.com i den här webbläsaren: GitHub visar 404 för privata repon när du inte är inloggad. Annars stämmer inte ditt användarnamn eller namnet på repot i steg 1 med ditt repo: kontrollera dem på github.com och skriv in dem i steg 1.
+
+   Öppnades GitHub-appen i stället? Tryck på "RUN WORKFLOW", kontrollera version och variant och tryck på "RUN WORKFLOW" igen. Om appen fortfarande visar "Nothing to see here", dra ned listan för att se ditt bygge.
 2. Om du blir tillfrågad, klicka på den gröna knappen för att aktivera arbetsflöden.
-Listan med arbetsflöden (workflows) visar två poster: använd "Build AAPS". Bry dig inte om "AAPS Builder": den innehåller byggstegen och har ingen knapp "Run workflow".
+
+   Listan med arbetsflöden (workflows) visar två poster: använd "Build AAPS". Bry dig inte om "AAPS Builder": den innehåller byggstegen och har ingen knapp "Run workflow".
 3. Klicka på "Run workflow" och sedan på den gröna knappen "Run workflow". "latest" bygger den senaste AAPS-versionen. ***tips:*** *du kan bygga en annan version genom att skriva namnet på dess [tagg](https://github.com/nightscout/AndroidAPS/tags) i stället för "latest"*
 4. Vänta ungefär 15–30 minuter. En grön bock betyder att bygget är klart.
-Vill du få e-post när bygget är klart? GitHub skickar bara e-post när ett bygge misslyckas. För att också få e-post när det lyckas: öppna din profilbild på github.com → Settings → Notifications → System → Actions och avmarkera "Only notify for failed workflows" (meddela bara om misslyckade arbetsflöden).
+
+   Vill du få e-post när bygget är klart? GitHub skickar bara e-post när ett bygge misslyckas. För att också få e-post när det lyckas: öppna din profilbild på github.com → Settings → Notifications → System → Actions och avmarkera "Only notify for failed workflows" (meddela bara om misslyckade arbetsflöden).
 
 ```{admonition} No "Build AAPS" / "Run workflow" button?
 :class: warning
@@ -398,6 +414,10 @@ Allt på den här sidan körs i din webbläsare. Din nyckel och dina lösenord s
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
+  // Step 3 stays hidden until the key is ready. It is a plain list in the text above.
+  const step3List = $('openSecrets').closest('ol');
+  if (step3List) step3List.hidden = true;
+
   let secretValue = null;
   function setSecret(ksBytes, storePass, alias, keyPass) {
     const raw = [bytesToB64(ksBytes), storePass, alias, keyPass].join('|');
@@ -405,7 +425,7 @@ Allt på den här sidan körs i din webbläsare. Din nyckel och dina lösenord s
     $('secretPreview').textContent = secretValue.slice(0, 16) + '…';
     done(2);
     $('s3wait').hidden = true;
-    $('s3ready').hidden = false;
+    if (step3List) step3List.hidden = false;
   }
 
   // ---------- step 2a: existing keystore ----------

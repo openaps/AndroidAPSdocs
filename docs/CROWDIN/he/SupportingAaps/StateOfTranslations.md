@@ -1,4 +1,6 @@
-# סטטוס התרגום של האפליקציה ושל התיעוד
+(state-of-translation-for-the-app-and-the-documentation)=
+
+# סטטוס התרגום
 
 מצב התרגום מעודכן פעם בשעה ומשקף את מצב התרגום ב-Crowdin.
 

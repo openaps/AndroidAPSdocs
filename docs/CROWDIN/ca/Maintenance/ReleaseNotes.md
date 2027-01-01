@@ -60,7 +60,7 @@ Les versions amb encapçalament són l'última publicació per a cada versió d'
 
 ## Versió 4.0.2
 
-Data de publicació: XX-12-2026
+Data de publicació: 29-12-2026
 
 La 4.0.2 canvia la manera com el telèfon principal fa servir Nightscout. Llegiu [El telèfon principal només envia dades a Nightscout](#v4changes-nightscout-upload-only) abans d'actualitzar.
 
@@ -74,11 +74,11 @@ El telèfon principal ja no agafa els tractaments, els objectius temporals, els 
 **Novetats**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Watchface de resum](#wearos-overview-watchface): un watchface senzill que s'assembla al resum del telèfon
+  - Els watchfaces són targetes amb una vista prèvia a la pantalla **Wear** del telèfon ([el watchface que instal·la AAPS](#wearos-aaps-v4-watchface))
+  - Nova complicació **Reservori** ([Complicacions](#Watchfaces-complications))
+  - La complicació **Objectiu** pot ser una [barra lateral](#wearos-overview-watchface-side-bars) del Watchface de resum, amb el temps que queda d'un objectiu temporal
+- Wear OS: un [selector d'objectiu temporal](#WearOsSmartwatch-temp-target-picker) amb tots els predefinits del telèfon, també els que heu creat vosaltres. El mosaic Objectiu temporal pot mostrar els vostres propis predefinits @olorinmaia
 
 **Canvis**
 
@@ -105,13 +105,21 @@ El telèfon principal ja no agafa els tractaments, els objectius temporals, els 
   - Els [widgets](../DailyLifeWithAaps/Widgets.md) **Widget AAPS** i **Cercle de glucèmia AAPS** s'assemblen al bloc d'estat de la pantalla principal
 - [Configurador](#configuration-v4): una targeta per categoria. Un toc en un plugin l'obre, el botó d'intercanvi el canvia @MilosKozak
 - Configuració: un bàner avisa quan el Mode simple amaga opcions ([Mode simple](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS comprova el número de sèrie i el firmware de la bomba en l'emparellament @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - AAPS comprova el número de sèrie i el firmware de la bomba en l'emparellament
+  - Només s'ofereixen les velocitats del bolus 1,5 U/min i 3 U/min: a una velocitat més ràpida, la bomba només lliura una part del bolus. Una velocitat més ràpida triada abans es canvia a 3 U/min (#5869)
+  - Un canvi de reservori o de pila amb el set d'infusió antic té un pas per purgar l'aire abans de tornar a col·locar la bomba a la placa base (#5854)
+  - Les automatitzacions per nivell baix del reservori ja no s'executen en iniciar l'aplicació, mentre encara no se sap el nivell (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - La insulina màxima per hora i la insulina màxima diària són en unitats d'insulina, també amb una insulina concentrada. Abans, amb U200, el patch s'aturava al doble del valor
+  - L'assistent de canvi de patch canvia a la insulina triada al pas de la insulina, abans de l'encebament
+  - Un patch que atura ell mateix el lliurament d'insulina durant l'activació queda activat, i l'última pantalla diu per què s'ha aturat
 - Exportació de la configuració amb [Automatització](../DailyLifeWithAaps/Automations.md): l'acció espera l'enviament al núvol i falla quan falla un dels llocs triats @MilosKozak
 - Assistent de perfil: una edat superior a 18 anys rep el perfil dels 18 anys (#5689) @MilosKozak
 
 **Col·laboradors**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 Llista completa de canvis: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

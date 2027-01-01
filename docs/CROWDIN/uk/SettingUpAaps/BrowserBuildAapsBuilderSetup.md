@@ -77,9 +77,9 @@
 
 Застосунок має бути підписаний вашим власним ключем. Завжди використовуйте той самий ключ, інакше для оновлення доведеться видалити AAPS (і втратити його налаштування). Виберіть одну з двох вкладок.
 
-`````{tab-set}
+```{tab-set}
 
-````{tab-item} У мене вже є keystore
+:::{tab-item} У мене вже є keystore
 Наприклад, з Android Studio (.jks).
 
 <label class="aapsb-label" for="aapsb-ksFile">Файл keystore</label>
@@ -102,9 +102,9 @@
 </div>
 
 <button class="aapsb-btn" type="button" id="aapsb-haveGo">Перевірити і продовжити</button> <span class="aapsb-msg" id="aapsb-haveMsg"></span>
-````
+:::  
 
-````{tab-item} Створити новий ключ
+:::{tab-item} Створити новий ключ
 Вперше збираєте AAPS? Новий ключ створюється тут, у вашому браузері. Нікуди нічого не надсилається.
 
 <label class="aapsb-label" for="aapsb-newPass">Виберіть пароль (щонайменше 8 символів, лише латинські літери без діакритики, без кирилиці)</label>
@@ -130,29 +130,45 @@
 <button class="aapsb-btn" type="button" id="aapsb-downloadKs">Завантажити резервну копію (aaps-keystore.jks)</button>
 
 </div>
-````
+:::  
 
-`````
+```
+
 (aaps-builder-setup-step3)=
+
 ## Крок 3 – Передайте ключ своєму репозиторію
+
 <span id="aapsb-s3wait">Спочатку завершіть крок 2.</span>
 
-<div id="aapsb-s3ready" hidden>
-  1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Відкрити сторінку секретів</a> Відкриє: <code class="aapsb-repoUrl"></code> Бачите "Page not found" (404, сторінку не знайдено)? Спочатку перевірте, що ви увійшли на github.com у цьому браузері: для приватних репозиторіїв GitHub показує 404, якщо ви не увійшли. Інакше ім'я користувача або назва репозиторію з кроку 1 не збігаються з вашим репозиторієм: перевірте їх на github.com і введіть у кроці 1. 2. Натисніть «Копіювати назву», потім вставте її в маленьке поле «Name»: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Копіювати назву</button> 3. Натисніть «Копіювати секрет», потім вставте довгий код у велике поле «Secret»: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Копіювати секрет</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> Секрет – це дуже довгий код (тисячі символів), а НЕ слово KEYSTORE_SET. Спочатку скопіюйте і вставте назву, потім довгий код. 4. Натисніть «Add secret» (додати секрет). Готово, більше вам ніколи не треба цього робити.
-</div>
+1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Відкрити сторінку секретів</a>
+
+   Відкриє: <code class="aapsb-repoUrl"></code>
+
+   Бачите "Page not found" (404, сторінку не знайдено)? Спочатку перевірте, що ви увійшли на github.com у цьому браузері: для приватних репозиторіїв GitHub показує 404, якщо ви не увійшли. Інакше ім'я користувача або назва репозиторію з кроку 1 не збігаються з вашим репозиторієм: перевірте їх на github.com і введіть у кроці 1.
+2. Натисніть «Копіювати назву», потім вставте її в маленьке поле «Name»: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Копіювати назву</button>
+3. Натисніть «Копіювати секрет», потім вставте довгий код у велике поле «Secret»: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Копіювати секрет</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span>
+
+   Секрет – це дуже довгий код (тисячі символів), а НЕ слово KEYSTORE_SET. Спочатку скопіюйте і вставте назву, потім довгий код.
+4. Натисніть «Add secret» (додати секрет). Готово, більше вам ніколи не треба цього робити.
+
 (aaps-builder-setup-step4)=
+
 ## Крок 4 – Зберіть застосунок
 
 1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">Відкрити сторінку збірки</a>
 
    Відкриє: <code class="aapsb-repoUrl"></code>
 
-   Бачите "Page not found" (404, сторінку не знайдено)? Спочатку перевірте, що ви увійшли на github.com у цьому браузері: для приватних репозиторіїв GitHub показує 404, якщо ви не увійшли. Інакше ім'я користувача або назва репозиторію з кроку 1 не збігаються з вашим репозиторієм: перевірте їх на github.com і введіть у кроці 1. Натомість відкрився застосунок GitHub? Натисніть «RUN WORKFLOW», перевірте версію та варіант і знову натисніть «RUN WORKFLOW». Якщо застосунок і далі показує «Nothing to see here», потягніть список униз, щоб побачити свою збірку.
+   Бачите "Page not found" (404, сторінку не знайдено)? Спочатку перевірте, що ви увійшли на github.com у цьому браузері: для приватних репозиторіїв GitHub показує 404, якщо ви не увійшли. Інакше ім'я користувача або назва репозиторію з кроку 1 не збігаються з вашим репозиторієм: перевірте їх на github.com і введіть у кроці 1.
+
+   Натомість відкрився застосунок GitHub? Натисніть «RUN WORKFLOW», перевірте версію та варіант і знову натисніть «RUN WORKFLOW». Якщо застосунок і далі показує «Nothing to see here», потягніть список униз, щоб побачити свою збірку.
 2. Якщо з’явиться запит, натисніть зелену кнопку, щоб увімкнути робочі процеси.
-У списку робочих процесів є два записи: використовуйте «Build AAPS». Не звертайте уваги на «AAPS Builder»: він містить кроки збірки і не має кнопки «Run workflow».
+
+   У списку робочих процесів є два записи: використовуйте «Build AAPS». Не звертайте уваги на «AAPS Builder»: він містить кроки збірки і не має кнопки «Run workflow».
 3. Натисніть «Run workflow», а потім зелену кнопку «Run workflow». «latest» збирає найновішу версію AAPS. ***порада:*** *ви можете зібрати іншу версію, ввівши назву її [тегу](https://github.com/nightscout/AndroidAPS/tags) замість «latest»*
 4. Зачекайте приблизно 15–30 хвилин. Зелена галочка означає, що збірку завершено.
-Хочете отримати e-mail, коли збірка завершиться? GitHub надсилає e-mail лише тоді, коли збірка не вдалася. Щоб отримувати його й після успішної збірки: на github.com відкрийте своє фото профілю → Settings → Notifications → System → Actions і зніміть позначку «Only notify for failed workflows» (повідомляти лише про невдалі робочі процеси).
+
+   Хочете отримати e-mail, коли збірка завершиться? GitHub надсилає e-mail лише тоді, коли збірка не вдалася. Щоб отримувати його й після успішної збірки: на github.com відкрийте своє фото профілю → Settings → Notifications → System → Actions і зніміть позначку «Only notify for failed workflows» (повідомляти лише про невдалі робочі процеси).
 
 ```{admonition} No "Build AAPS" / "Run workflow" button?
 :class: warning
@@ -398,6 +414,10 @@ APK не видно в розділі «Code» вашого репозиторі
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
+  // Step 3 stays hidden until the key is ready. It is a plain list in the text above.
+  const step3List = $('openSecrets').closest('ol');
+  if (step3List) step3List.hidden = true;
+
   let secretValue = null;
   function setSecret(ksBytes, storePass, alias, keyPass) {
     const raw = [bytesToB64(ksBytes), storePass, alias, keyPass].join('|');
@@ -405,7 +425,7 @@ APK не видно в розділі «Code» вашого репозиторі
     $('secretPreview').textContent = secretValue.slice(0, 16) + '…';
     done(2);
     $('s3wait').hidden = true;
-    $('s3ready').hidden = false;
+    if (step3List) step3List.hidden = false;
   }
 
   // ---------- step 2a: existing keystore ----------

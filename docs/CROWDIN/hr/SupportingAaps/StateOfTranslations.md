@@ -1,4 +1,6 @@
-# Stanje prijevoda aplikacije i dokumentacije
+(state-of-translation-for-the-app-and-the-documentation)=
+
+# Stanje prijevoda
 
 Stanje se ažurira jednom na sat i prikazuje samo stanje u Crowdinu.
 

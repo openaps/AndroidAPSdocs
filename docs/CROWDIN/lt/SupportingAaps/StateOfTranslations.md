@@ -1,4 +1,6 @@
-# Programėlės ir dokumentacijos vertimo būsena
+(state-of-translation-for-the-app-and-the-documentation)=
+
+# Vertimų būsena
 
 Būsena atnaujinama kartą per valandą ir rodo tik Crowdin būseną.
 

@@ -205,8 +205,8 @@ AAPS מספק את רכיבי ה-complications הבאים. "פותח" מציין
 
 * **קצב בזאלי** (`SHORT TEXT`, פותח *תפריט*): הקצב הבזאלי הנוכחי.
 * **BR & IoB** (`SHORT TEXT`, פותח *תפריט*): אינסולין פעיל בשורה הראשונה, הקצב הבזאלי בשורה השנייה.
-* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **BR & יעד** (`SHORT TEXT`, פותח *בורר יעד זמני*): היעד בשורה הראשונה, עם הזמן שנותר כאשר פועל יעד זמני, והקצב הבזאלי בשורה השנייה.
+* **יעד** (`RANGED VALUE` / `SHORT TEXT`, פותח *בורר יעד זמני*): היעד בשורה הראשונה, וכל עוד פועל יעד זמני, הזמן שנותר לו בשורה השנייה. {bdg-info}`AAPS 4.0.2+` כמד, הוא מציג גם כמה מהזמן של היעד הזמני נותר. המד מלא בהתחלה וריק בסוף. בלי יעד זמני הוא ריק. ראו [פסים צדדיים](#wearos-overview-watchface-side-bars) של פני שעון של המסך הראשי.
 * **BR, CoB & IoB** (`SHORT TEXT`, פותח *תפריט*): הקצב הבזאלי בשורה הראשונה, פחמימות פעילות ואינסולין פעיל בשורה השנייה.
 
 **לולאה וטלפון**
@@ -221,24 +221,24 @@ AAPS מספק את רכיבי ה-complications הבאים. "פותח" מציין
 
 (WearOsSmartwatch-temp-target-picker)=
 
-### Temp Target picker
+### בורר יעד זמני
 
-{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+{bdg-info}`AAPS 4.0.2+` **בורר יעד זמני** הוא רשימה של היעדים הזמניים שאפשר להפעיל. הקשה על הרכיב **BR & יעד** או על הרכיב **יעד** פותחת אותו. גם **יעד זמני** בתפריט הראשי, **יעד זמני** באריח פעולות ו**הגדרות מוכנות** באריח יעד זמני פותחים אותו. לפני 4.0.2 הם פתחו את החלון של יעד זמני מותאם אישית.
 
-| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+| יעד זמני פעיל                                                                                               | הגדרות מוכנות שיצרתם בטלפון                                                                                                |
+| ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| ![בורר יעד זמני עם היעד הזמני שפועל, ביטול וההגדרה המוכנה הראשונה](../images/wearos/temp_target_picker.png) | ![בורר יעד זמני עם שתי הגדרות מוכנות של המשתמש ויעד זמני מותאם אישית](../images/wearos/temp_target_picker_own_presets.png) |
 
-* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
-* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
-* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
-* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+* **החלק העליון** מציג את היעד שבשימוש עכשיו, עם היחידה שלו. ביעד זמני שיש לו סיום מוצג גם הזמן שנותר. סמל תרחיש ליד הזמן אומר שה[תרחיש](#scenes-from-watch) הפעיל הגדיר את היעד.
+* **ביטול** עוצר את היעד הזמני שפועל. הוא מוצג רק כל עוד פועל יעד זמני.
+* **ההגדרות המוכנות של הטלפון**, באותו סדר כמו בטלפון. **אכילה בקרוב**, **פעילות** ו**היפוגליקמיה** מופיעות ראשונות, ואחריהן ההגדרות המוכנות שיצרתם בעצמכם, עם עיפרון סגול. כל הגדרה מוכנה מציגה את היעד ואת משך הזמן שלה. כדי להוסיף או לשנות הגדרה מוכנה, ראו [הגדרה וניהול של יעדים זמניים](#TempTargets-manage-v4).
+* **יעד זמני מותאם אישית** פותח את החלון שבו מגדירים בעצמכם את משך הזמן ואת היעד.
 
-A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+הקשה על שורה שולחת את הבקשה לטלפון. יש לאשר אותה בשעון, כמו כל פעולה אחרת.
 
-While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+כל עוד [תרחיש](../DailyLifeWithAaps/Scenes.md) פועל, הטלפון דוחה יעד זמני חדש, חוץ מ**היפוגליקמיה**, והשעון מציג את ההודעה של הטלפון. ראו [מה לא ניתן לשנות כל עוד תרחיש פועל](#scenes-locks).
 
-The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
+השעון מקבל את רשימת ההגדרות המוכנות מהטלפון. טלפון עם גרסת **AAPS** ישנה יותר מ-4.0.2 לא שולח רשימה. במקרה כזה הבורר מציג את שלוש ההגדרות המוכנות הקבועות **אוכל בקרוב**, **פעילות גופנית** ו**היפו**, בלי יעד ובלי משך זמן, ואף אחת מההגדרות המוכנות שיצרתם.
 
 (WearOsSmartwatch-complication-settings)=
 
@@ -304,14 +304,14 @@ The watch gets the list of presets from the phone. A phone with an **AAPS** olde
 * **אינסולין**: בולוס, מוזן ביחידות
 * **פחמימות**: פחמימות, גם פחמימות ממושכות. כמות **שלילית** מתקבלת, עד לערך ה-COB הנוכחי שלכם, כדי לתקן פחמימות שהזנתם קודם. הסרות של פחמימות מוצגות בגרף הסוכר של השעון.
 * **פחמימות ממושכות**: פחמימות ממושכות
-* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
+* **יעד זמני**: [בורר יעד זמני](#WearOsSmartwatch-temp-target-picker), עם ההגדרות המוכנות של הטלפון ויעד זמני מותאם אישית. לפני **AAPS** 4.0.2 הוא פתח את החלון של יעד ומשך זמן מותאמים אישית.
 * **החלפת פרופיל**: החלפת פרופיל עם אחוז, היסט זמן ומשך
 
 ![הגדרות אריח הפעולות: פריט אחד לכל משבצת](../images/wearos/tiles/tile_settings_actions.png)
 
 החלונות שהלחצנים פותחים. יש להחליק את המסך הצידה כדי להגיע לדף הבא של חלון, ולהקיש על סימן הווי בדף האחרון כדי לשלוח את הבקשה לטלפון:
 
-| טיפול                                                                       | אינסולין                                                      | פחמימות                                                    | פחמימות ממושכות                                                       | Custom temp target                                                           | החלפת פרופיל                                                              |
+| טיפול                                                                       | אינסולין                                                      | פחמימות                                                    | פחמימות ממושכות                                                       | יעד זמני מותאם אישית                                                         | החלפת פרופיל                                                              |
 | --------------------------------------------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | ![חלון הטיפול, דף האינסולין](../images/wearos/dialogs/dialog_treatment.png) | ![חלון אינסולין](../images/wearos/dialogs/dialog_insulin.png) | ![חלון פחמימות](../images/wearos/dialogs/dialog_carbs.png) | ![חלון הפחמימות הממושכות](../images/wearos/dialogs/dialog_ecarbs.png) | ![חלון היעד הזמני, דף המשך](../images/wearos/dialogs/dialog_temp_target.png) | ![חלון החלפת הפרופיל](../images/wearos/dialogs/dialog_profile_switch.png) |
 
@@ -329,9 +329,9 @@ The watch gets the list of presets from the phone. A phone with an **AAPS** olde
 * **אוכל בקרוב**: אכילה בקרוב, יעד נמוך יותר כדי שיהיה יותר אינסולין פעיל בזמן הארוחה
 * **היפו**: יעד גבוה יותר בזמן טיפול בהיפו
 * **ידני**: יעד ומשך לבחירתכם
-* **Cancel**: stops the running temporary target
-* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
-* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
+* **ביטול**: עוצר את היעד הזמני שפועל
+* **הגדרות מוכנות** {bdg-info}`AAPS 4.0.2+`: פותח את [בורר יעד זמני](#WearOsSmartwatch-temp-target-picker) עם כל ההגדרות המוכנות של הטלפון.
+* **ההגדרות המוכנות שיצרתם בטלפון** {bdg-info}`AAPS 4.0.2+`: לכל אחת מהן יכולה להיות משבצת באריח. המשבצת מציגה את שם ההגדרה המוכנה ועיפרון סגול. הגדרה מוכנה שמוחקים בטלפון משאירה את המשבצת שלה באריח ריקה, והגדרות האריח מציגות **לא זמין** עבור המשבצת הזאת.
 
 ### אריח אשף מהיר
 

@@ -522,7 +522,7 @@ Du kan hjälpa till att utveckla **AAPS** genom att skicka kraschrapporter till 
 
 **Automatisk export av inställningar**<br/> När du aktiverar den här funktionen tillåter du **AAPS** att exportera inställningar utan att du behöver göra något. För detta sparas huvudlösenordet säkert på din telefon (och bara där) vid nästa manuella export. Det sparade lösenordet används i upp till 4 veckor. Efter 4 veckor får du en avisering om att lösenordet snart går ut. Under en tidsfrist på 1 vecka kan du sedan förnya lösenordet genom att exportera inställningarna manuellt från menyn Underhåll.
 
-När tidsfristen på 1 vecka har gått ut slutar det sparade lösenordet att gälla, och varje automatisk export av inställningar avbryts med en avisering till användaren som ber om att lösenordet anges igen. [(**Automatiska exporter av inställningar**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) loggas i listorna 'Careportal' och 'Angivet av användare' under Behandlingar i **AAPS**.
+När tidsfristen på 1 vecka har gått ut slutar det sparade lösenordet att gälla, och varje automatisk export av inställningar avbryts med en avisering till användaren som ber om att lösenordet anges igen. [(**Automatiska exporter av inställningar**)](#automating-preference-settings-export) loggas i listorna 'Careportal' och 'Angivet av användare' under Behandlingar i **AAPS**.
 
 När du har aktiverat det här alternativet ska du göra en manuell export av inställningarna, där du ombeds ange ditt lösenord, så att **AAPS** kan spara det.
 

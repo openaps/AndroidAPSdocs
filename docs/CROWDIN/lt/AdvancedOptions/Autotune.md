@@ -1,4 +1,6 @@
-# Kaip naudoti Autotune įskiepį
+(how-to-use-autotune-plugin)=
+
+# Autotune
 
 Autotune įskiepis yra OpenAPS autotune algoritmo įgyvendinimas AAPS programėlėje. Jis analizuoja jūsų naujausią AAPS istoriją ir siūlo, kaip pakoreguoti valandinę bazę, JIF ir IA.
 

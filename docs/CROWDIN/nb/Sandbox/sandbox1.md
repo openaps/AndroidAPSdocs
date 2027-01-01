@@ -66,61 +66,21 @@ Lenker med anker:
 
 (sandbox1-version-badges)=
 ## Test av versjonsmerker
-```{versionadded} 4.0
-```
 
-Et merke uten tekst, rett under en overskrift.
+{added}`4.0`
 
-### Merke med tekst
+Tekst etter et merke som står alene under en overskrift.
 
-```{versionchanged} 4.0.2
-Denne setningen sier hva som er endret, og må oversettes.
-```
+### Endret-merke
 
-Tekst etter merket.
+{changed}`4.0.2`
+
+Denne setningen sier hva som er endret. Den er en egen streng.
 
 ### Merker i en liste
 
 - Første punkt, uten merke.
-- Andre punkt, med merke.
-```{versionadded} 3.4
-  ```
+- Andre punkt, med merke på egen linje.
 
-- Tredje punkt, med merke og tekst.
-
-  ```{versionchanged} 4.0.1
-  Denne setningen står inne i et listepunkt.
-  ```
-
-(sandbox1-version-badges-2)=
-## Test av versjonsmerker 2
-
-### Variant A: kolon-gjerde
-
-:::{versionadded} 4.0
-:::
-
-Tekst etter det tomme merket med kolon-gjerde.
-
-:::{versionchanged} 4.0.2
-Variant A: denne setningen sier hva som er endret.
-:::
-
-- Variant A: første punkt, uten merke.
-- Variant A: andre punkt, med merke.
-
-  :::{versionadded} 3.4
-:::
-- Variant A: tredje punkt, uten merke.
-
-### Variant B: innebygd rolle
-
-{added}`4.0`
-
-Tekst etter merket med innebygd rolle.
-
-{changed}`4.0.2` Variant B: denne setningen sier hva som er endret.
-
-- Variant B: første punkt, uten merke.
-- Variant B: andre punkt, med merke. {added}`3.4`
-- Variant B: tredje punkt, uten merke.
+  {added}`3.4`
+- Tredje punkt, uten merke.

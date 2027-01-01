@@ -60,7 +60,7 @@ Wersje z nagłówkiem to najnowsze wydania dla każdej wersji Androida (zobacz t
 
 ## Wersja 4.0.2
 
-Data wydania: XX.12.2026
+Data wydania: 29.12.2026
 
 4.0.2 zmienia sposób, w jaki główny telefon używa Nightscout. Przed aktualizacją przeczytaj [Główny telefon tylko wysyła dane do Nightscout](#v4changes-nightscout-upload-only).
 
@@ -74,11 +74,11 @@ Główny telefon nie przyjmuje już wpisów leczenia, celów tymczasowych, zmian
 **Nowości**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Tarcza z przeglądem](#wearos-overview-watchface): prosta tarcza, która wygląda jak ekran główny na telefonie
+  - Tarcze są kartami z podglądem na ekranie **Wear** w telefonie ([tarcza instalowana przez AAPS](#wearos-aaps-v4-watchface))
+  - Nowa komplikacja **Zbiornik** ([Komplikacje](#Watchfaces-complications))
+  - Komplikacja **Cel** może być [paskiem bocznym](#wearos-overview-watchface-side-bars) Tarczy z przeglądem, z pozostałym czasem celu tymczasowego
+- Wear OS: [okno wyboru celu tymczasowego](#WearOsSmartwatch-temp-target-picker) ze wszystkimi presetami z telefonu, także tymi utworzonymi przez Ciebie. Kafelek Cel tymczasowy może pokazywać Twoje własne presety @olorinmaia
 
 **Zmieniono**
 
@@ -105,13 +105,21 @@ Główny telefon nie przyjmuje już wpisów leczenia, celów tymczasowych, zmian
   - [Widżety](../DailyLifeWithAaps/Widgets.md) **Widżet AAPS** i **Koło glikemii AAPS** wyglądają jak blok stanu ekranu głównego
 - [Konfiguracja](#configuration-v4): jedna karta na kategorię. Dotknięcie wtyczki ją otwiera, przycisk zamiany ją zmienia @MilosKozak
 - Ustawienia: baner informuje, kiedy Tryb uproszczony ukrywa ustawienia ([Tryb uproszczony](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS sprawdza numer seryjny i firmware pompy podczas parowania @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - AAPS sprawdza numer seryjny i firmware pompy podczas parowania
+  - Dostępne są tylko szybkości podawania bolusa 1,5 U/min i 3 U/min: przy większej szybkości pompa podaje tylko część bolusa. Większa szybkość wybrana wcześniej jest ustawiana na 3 U/min (#5869)
+  - Zmiana zbiornika lub baterii ze starym zestawem infuzyjnym ma krok usuwania powietrza, zanim pompa wróci na podstawkę (#5854)
+  - Automatyzacje dla niskiego poziomu zbiornika nie uruchamiają się już przy starcie aplikacji, gdy poziom nie jest jeszcze znany (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - Godzinowe i dzienne maksimum insuliny są w jednostkach insuliny, także przy insulinie o większym stężeniu. Z U200 patch zatrzymywał się wcześniej dopiero przy dwukrotności ustawionej wartości
+  - Kreator zmiany patcha przełącza na wybraną insulinę w kroku wyboru insuliny, przed napełnianiem
+  - Patch, który podczas aktywacji sam zatrzyma podawanie insuliny, zostaje aktywowany, a ostatni ekran informuje, dlaczego je zatrzymał
 - Eksport ustawień przez [Automatyzację](../DailyLifeWithAaps/Automations.md): akcja czeka na wysłanie do chmury i kończy się błędem, gdy wybrane miejsce zawiedzie @MilosKozak
 - Pomocnik profilu: wiek powyżej 18 lat dostaje profil dla wieku 18 lat (#5689) @MilosKozak
 
 **Współtwórcy**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 Pełna lista zmian: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

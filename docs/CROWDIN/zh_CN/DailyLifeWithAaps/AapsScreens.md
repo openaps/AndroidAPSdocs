@@ -84,21 +84,21 @@ BG值的颜色反映其状态与预定义[范围](#Preferences-range-for-visuali
 
 (aaps-screens-smb-triangle)=
 
-{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). 它与图表中表示 SMB 的三角形相同：
+{bdg-info}`AAPS 4.0.2+` 在闭环模式下，血糖圆圈周围箭头的下端有一个小三角形，显示 [SMB](#Open-APS-features-super-micro-bolus-smb) 的状态。它与图表中表示 SMB 的三角形相同：
 
-* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
-* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
-* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+* **实心**三角形：SMB 已开启，并且最近一次闭环运行允许了 SMB。如果闭环因为不需要胰岛素而没有输注 SMB，三角形也是实心的。
+* **空心**三角形：SMB 在您的设置中已开启，但最近一次闭环运行不允许 SMB
+* **没有**三角形：SMB 已关闭，或者算法没有 SMB 功能（AMA）
 
-The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+三角形显示最近一次闭环运行的决定，因此每次运行后都可能改变。以下是闭环运行不允许 SMB 的一些原因示例：
 
-* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
-* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
-* your glucose is low, or the prediction goes too low
-* your glucose rises very fast, by more than 20% of its value in 5 minutes
-* an objective is not reached yet, or the pump cannot give SMBs
+* 临时目标较高，而[启用具有高临时目标的 SMB](#Open-APS-features-enable-smb-with-high-temp-targets) 已关闭
+* 当前没有任何一项**启用 SMB** 设置适用，例如没有活性碳水化合物，而[始终启用 SMB](#Open-APS-features-enable-smb-always) 已关闭
+* 您的血糖偏低，或者预测值过低
+* 您的血糖上升非常快，在 5 分钟内的升幅超过其数值的 20%
+* 尚未达到某个目标（Objectives），或者泵不能输注 SMB
 
-The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
+如果闭环在最近 10 分钟内没有运行，三角形也是空心的。已配对的 **AAPSClient** 和[主界面表盘](#wearos-overview-watchface)显示与主手机相同的三角形。
 
 点击**血糖圆圈**，或配置文件栏开头的运行模式，可打开闭环对话框。对话框的内容取决于当前状态：
 

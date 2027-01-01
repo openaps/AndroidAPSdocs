@@ -112,13 +112,47 @@ Release date: not defined yet
   - A reservoir level that was not read yet is no longer taken as empty: automations on a low reservoir level no longer run at app start, for all pumps (#5768)
 - Wear OS: a phone alarm on the watch has the same answers as its notification on the phone ([Phone alarms on the watch](#WearOsSmartwatch-phone-alarms))
 
+---
+
+(version403)=
+
+## Version 4.0.3
+
+Release date: not defined yet
+
+**AAPS** 4.0.3 is in development and not released yet. This list follows the development version and can still change.
+
+**New**
+
+- Wear OS:
+  - The main menu of the watch has three lists, as the bottom bar of the phone: **Treatments**, **Scenes** and **Manage** ([Treatments list](#WearOsSmartwatch-treatments-list))
+  - [Scene picker](#WearOsSmartwatch-scene-picker): change or end the running scene and start the Ongoing scene from the watch. The Scene tile can show **Ongoing**, **Scenes** and a **Change** button
+  - [Treatments list](#WearOsSmartwatch-treatments-list) with your QuickWizard entries
+  - [Profile picker](#WearOsSmartwatch-profile-picker): switch to another profile from the watch
+  - A tap on the time of the [Overview watchface](#wearos-overview-watchface) opens the scene picker
+
+**Changed**
+
+- Wear OS:
+  - The [Overview watchface](#wearos-aaps-v4-watchface) is the default watchface and the first card on the **Wear** screen. A watchface you chose stays
+  - While a scene runs, a temp target or a profile switch from the watch opens the scene picker
+  - [Loop Status](#WearOsSmartwatch-loop-status) shows the temp basal that runs and the SMB that was given, as the insulin now line does. The Scene card shows **SMB** when the scene changes it. On AAPSClient a percent temp basal no longer shows as U/h (#5937)
+  - A picker opened from the menu stays open after a choice
+  - A QuickWizard entry with valid hours over midnight shows on the Quick Wizard tile
+  - Fixes: no wrong age on complications before the first reading (#5893); the watch vibrates once for each bolus and keeps the progress notification of the next bolus (#5890); the Pump and TDD status screens have no confirm page (#5892); a small negative IOB keeps its minus sign on complications; a reading below 36 mg/dL shows right on the watch; the *time to eat* alarm comes back after a watch restart
+- Main screen:
+  - The arrow of the insulin now chip follows the last loop run only while the loop gives insulin by itself
+  - With Autosens off, the chips stay beside BG on a narrow phone
+
+---
+
 (latestrelease)=
 
 (version402)=
 
 ## Version 4.0.2
 
-Release date: XX-12-2026
+Release date: 29-12-2026
 
 4.0.2 changes how the main phone uses Nightscout. Please read [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only) before you update.
 
@@ -148,6 +182,7 @@ The main phone no longer takes treatments, temp targets, profile changes or runn
   - Full sync takes only the data that an AAPS master wrote. The file `full_sync_all` in `AAPS/extra` makes one Full sync take everything ([Troubleshooting NSClient](#troubleshooting-nsclient-full-sync-nothing))
   - A notification explains the change once after the update, on the main phone and on AAPSClient
   - Nightscout 15.0.9 or newer is necessary. With an older Nightscout, AAPS shows a notice ([Food is shared through Nightscout](#v4changes-food-sync))
+  - AAPSClient says when Nightscout does not accept its token or the token may only read, at PIN pairing and later with a notification. It also says when the main phone no longer knows it, for example after the main phone was replaced ([Troubleshooting](#client-master-control-troubleshooting))
 - Food @MilosKozak:
   - A food that is added or changed in Nightscout comes to AAPS without a Full sync (#5675)
   - The main phone uploads its food changes to Nightscout. A paired AAPSClient with the role Caregiver changes food through the main phone ([Food is shared through Nightscout](#v4changes-food-sync))
@@ -163,11 +198,14 @@ The main phone no longer takes treatments, temp targets, profile changes or runn
   - The [widgets](../DailyLifeWithAaps/Widgets.md) **AAPS widget** and **AAPS glucose circle** look like the status block of the main screen
 - [Configuration](#configuration-v4): one card per category. A tap on a plugin opens it, the swap button changes it @MilosKozak
 - Settings: a banner tells when Simple mode hides settings ([Simple mode](#preferences-simple-mode)) @MilosKozak
+- Settings: a failed save is tried again, and **AAPS** warns when it cannot save its settings and pump data (#5828) ([Troubleshooting](#generaltroubleshooting-aaps-app)) @MilosKozak
+- Wear OS: the watch waits for the answer of the phone after a request and after the confirm, up to 20 seconds, and says when the phone did not answer ([When the phone answers slowly](#WearOsSmartwatch-waiting-for-phone))
 - [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
   - AAPS checks the serial number and firmware of the pump at pairing
   - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
   - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
   - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+  - The pairing and reservoir change wizards no longer skip the **Select Insulin** and **Site Rotation** steps
 - [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
   - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
   - The patch change wizard switches to the chosen insulin at the insulin step, before the prime

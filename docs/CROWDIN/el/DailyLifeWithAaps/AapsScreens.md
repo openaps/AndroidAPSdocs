@@ -84,21 +84,21 @@
 
 (aaps-screens-smb-triangle)=
 
-{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). Είναι το ίδιο τρίγωνο με τα SMB στο γράφημα:
+{bdg-info}`AAPS 4.0.2+` Σε κλειστό κύκλωμα, ένα μικρό τρίγωνο στο κάτω άκρο του βέλους γύρω από τον κύκλο BG δείχνει την κατάσταση των [SMB](#Open-APS-features-super-micro-bolus-smb). Είναι το ίδιο τρίγωνο με τα SMB στο γράφημα:
 
-* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
-* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
-* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+* **γεμάτο** τρίγωνο: το SMB είναι ενεργό και η τελευταία εκτέλεση του κυκλώματος το επέτρεψε. Το τρίγωνο είναι επίσης γεμάτο όταν το κύκλωμα δεν έδωσε SMB επειδή δεν χρειαζόταν ινσουλίνη.
+* τρίγωνο **μόνο με περίγραμμα**: το SMB είναι ενεργό στις ρυθμίσεις σας, αλλά η τελευταία εκτέλεση του κυκλώματος δεν το επέτρεψε
+* **κανένα** τρίγωνο: το SMB είναι ανενεργό ή ο αλγόριθμος δεν έχει SMB (AMA)
 
-The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+Το τρίγωνο δείχνει τι αποφάσισε η τελευταία εκτέλεση του κυκλώματος, οπότε μπορεί να αλλάζει σε κάθε εκτέλεση. Αυτά είναι παραδείγματα για το γιατί μια εκτέλεση του κυκλώματος δεν επιτρέπει SMB:
 
-* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
-* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
-* your glucose is low, or the prediction goes too low
-* your glucose rises very fast, by more than 20% of its value in 5 minutes
-* an objective is not reached yet, or the pump cannot give SMBs
+* υψηλός προσωρινός στόχος, όσο η ρύθμιση [Ενεργοποίηση SMB με υψηλό προσωρινό στόχο](#Open-APS-features-enable-smb-with-high-temp-targets) είναι ανενεργή
+* καμία από τις ρυθμίσεις **Ενεργοποίηση SMB** δεν ισχύει τώρα, για παράδειγμα δεν υπάρχουν ενεργοί υδατάνθρακες όσο η ρύθμιση [Ενεργοποίηση SMB πάντα](#Open-APS-features-enable-smb-always) είναι ανενεργή
+* η γλυκόζη σας είναι χαμηλή ή η πρόβλεψη πέφτει πολύ χαμηλά
+* η γλυκόζη σας ανεβαίνει πολύ γρήγορα, περισσότερο από το 20% της τιμής της σε 5 λεπτά
+* ένα Βήμα δεν έχει ολοκληρωθεί ακόμα ή η αντλία δεν μπορεί να χορηγήσει SMB
 
-The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
+Το τρίγωνο είναι επίσης μόνο περίγραμμα όταν το κύκλωμα δεν εκτελέστηκε τα τελευταία 10 λεπτά. Ένα συζευγμένο **AAPSClient** και το [Watchface Επισκόπησης](#wearos-overview-watchface) δείχνουν το ίδιο τρίγωνο με το κύριο τηλέφωνο.
 
 Πατήστε τον **κύκλο BG**, ή τον τρόπο λειτουργίας στην αρχή της κάψουλας, για να ανοίξετε τον διάλογο κυκλώματος. Το περιεχόμενο του διαλόγου εξαρτάται από την τρέχουσα κατάσταση:
 

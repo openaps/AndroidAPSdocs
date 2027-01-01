@@ -1,4 +1,6 @@
-# Stav překladu aplikace a dokumentace
+(state-of-translation-for-the-app-and-the-documentation)=
+
+# Stav překladů
 
 Stav je aktualizován jednou za hodinu a odráží pouze stav na Crowdinu.
 

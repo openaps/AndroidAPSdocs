@@ -84,21 +84,21 @@
 
 (aaps-screens-smb-triangle)=
 
-{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). Това е същият триъгълник като на SMB в графиката:
+{bdg-info}`AAPS 4.0.2+` При затворен кръг малък триъгълник в долния край на стрелката около кръгчето с КЗ показва състоянието на [SMB](#Open-APS-features-super-micro-bolus-smb). Това е същият триъгълник като на SMB в графиката:
 
-* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
-* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
-* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+* **запълнен** триъгълник: SMB е включен и последното изпълнение на кръга го е позволило. Триъгълникът е запълнен и когато кръгът не е подал SMB, защото не е бил нужен инсулин.
+* триъгълник **само с контур**: SMB е включен в настройките ви, но последното изпълнение на кръга не го е позволило
+* **няма** триъгълник: SMB е изключен или алгоритъмът няма SMB (AMA)
 
-The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+Триъгълникът показва какво е решило последното изпълнение на кръга, затова може да се променя при всяко изпълнение. Ето примери защо изпълнение на кръга не позволява SMB:
 
-* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
-* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
-* your glucose is low, or the prediction goes too low
-* your glucose rises very fast, by more than 20% of its value in 5 minutes
-* an objective is not reached yet, or the pump cannot give SMBs
+* висока временна цел, докато [Използвай SMB с високи цели](#Open-APS-features-enable-smb-with-high-temp-targets) е изключено
+* никоя от настройките **Използвай SMB** не е приложима сега, например няма активни въглехидрати, докато [Винаги използвай SMB](#Open-APS-features-enable-smb-always) е изключено
+* кръвната ви захар е ниска или прогнозата пада твърде ниско
+* кръвната ви захар се покачва много бързо, с повече от 20% от стойността си за 5 минути
+* някоя цел (Objective) още не е изпълнена или помпата не може да подава SMB
 
-The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
+Триъгълникът е само с контур и когато кръгът не се е изпълнявал през последните 10 минути. Сдвоеният **AAPSClient** и [циферблатът с общ преглед](#wearos-overview-watchface) показват същия триъгълник като основния телефон.
 
 Докоснете **кръгчето с КЗ** или текущия режим в началото на полето с профила, за да отворите диалога на кръга. Съдържанието на диалога зависи от текущото състояние:
 

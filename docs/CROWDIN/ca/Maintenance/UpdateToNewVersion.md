@@ -11,7 +11,7 @@
 - La nova versió també s'anunciarà a Facebook quan surti.
 - Quan surti la versió, llegiu amb atenció les [Notes de la versió](ReleaseNotes.md) i aclariu els dubtes amb la comunitat a Facebook o Discord abans de fer l'actualització.
 - Actualitzeu des d'**AAPS** 3.x? Primer llegiu [Què ha canviat a AAPS v4](V4Changes.md): hi trobareu les funcions que s'han mogut, que han canviat de nom o que s'han eliminat.
-- No oblideu [exportar la vostra configuració](ExportImportSettings.md). Quan la torneu a importar després de l'actualització, podeu triar si també se substitueix la configuració de la bomba.
+- No oblideu [exportar la vostra configuració](ExportImportSettings.md). Si l'heu de tornar a importar després de l'actualització (per exemple, després d'una reinstal·lació amb un magatzem de claus nou), podeu triar si també se substitueix la configuració de la bomba.
 
 ## Actualitzar AAPS amb la compilació al navegador
 
@@ -37,7 +37,7 @@ Aquests passos són els mateixos per a tots els mètodes de compilació. Comprov
 Després d'instal·lar el nou apk:
 
 - podeu comprovar la versió d'**AAPS** al telèfon obrint el **menú** (☰) a la part superior esquerra i després **Quant a** (com a la captura de pantalla de sota). Es pot veure la versió actual d'**AAPS**;
-- assegureu-vos que heu importat la vostra configuració; i
+- si primer heu hagut de desinstal·lar **AAPS**, assegureu-vos que heu importat la vostra configuració; i
 - comproveu la configuració d'**AAPS** a **Configuració** i assegureu-vos que continua sent correcta.
 
 ![Diàleg «Quant a» amb la versió d'AAPS instal·lada](../images/update/about_dialog_version.png)

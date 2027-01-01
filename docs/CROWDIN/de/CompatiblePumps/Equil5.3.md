@@ -53,7 +53,9 @@ Die Equil-Einstellungen öffnest Du über **Einstellungen** auf der Karte **Equi
 * **Alarm bei niedrigem Batteriestand**: Warnt Dich, wenn die Pumpenbatterie schwach ist.
 * **Insulin-Reservoir fast leer**: Warnt Dich, wenn das Insulin im Reservoir knapp wird.
 * **Warnton**: Wie die Pumpe Dich warnt: **Stummschalten**, **Nur vibrieren**, **Nur Töne** oder **Vibration und Ton**.
-* **Bolus-Geschwindigkeit**: Wie schnell ein Bolus abgegeben wird: **1.5 U/min (Standard)**, **3 IE/min**, **6 IE/min** oder **12 IE/min**. Ein schnellerer Bolus kann zu mehr Verschlussalarmen führen.
+* **Bolus-Geschwindigkeit**: Wie schnell ein Bolus abgegeben wird: **1.5 IE/min (Standard)** oder **3 IE/min**. Ein schnellerer Bolus kann zu mehr Verschlussalarmen führen.
+
+  Ab **AAPS** 4.0.2 werden die Geschwindigkeiten 6 IE/min und 12 IE/min nicht mehr angeboten. Tests an einer echten Pumpe haben gezeigt, dass die Pumpe bei diesen Geschwindigkeiten nur einen Teil des Bolus abgibt. Wenn Du eine davon gewählt hattest, stellt **AAPS** die Geschwindigkeit von selbst auf **3 IE/min**.
 
 ![The Bolus speed choices in the Equil settings](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ Ist die Pumpe gekoppelt, zeigt der Pumpenbildschirm diese Schaltflächen:
 * **Anhalten** / **Abgabe fortsetzen**: Stoppt die Insulinabgabe oder startet sie wieder.
 * **Reservoir wechseln**: Führt Dich durch das Abnehmen der Pumpe, das Einsetzen eines neuen Reservoirs (und bei Bedarf einer neuen Batterie), das Entlüften und das erneute Anbringen. Der erste Schritt fragt *Legst Du auch ein neues Infusionsset (Basisplatte und Kanüle) an?*
   * **Ja, neues Infusionsset**: Du wählst die Setzstelle, die Kanüle wird befüllt, und **AAPS** erfasst einen Insulin- und einen Kanülenwechsel.
-  * **Nein, nur Reservoir oder Batterie**: Die Kanüle wird nicht befüllt, und **AAPS** erfasst nur einen Insulinwechsel.
+  * **Nein, nur Reservoir oder Batterie**: Die Kanüle wird nicht befüllt, und **AAPS** erfasst nur einen Insulinwechsel. Ab **AAPS** 4.0.2 hat der Assistent den Schritt **Luft entfernen**, bevor Du die Pumpe wieder auf die Basisplatte setzt: Die Nadel der Pumpe ist nach dem Wechsel leer. Die Pumpe darf **nicht** auf ihrer Basisplatte sitzen. Drücke **Luft entfernen**, bis ein Tropfen Insulin an der Nadelspitze zu sehen ist, und drücke dann **Weiter**. Wenn nach dem Füllen schon ein Tropfen zu sehen ist, drücke direkt **Weiter**.
 
   Nach einem Reservoirwechsel zeigt der Batteriestand **-**, bis **AAPS** ihn wieder aus der Pumpe ausliest.
 

@@ -136,7 +136,7 @@ Va trebui în continuare să corectați singur glicemiile mari (manual, cu corec
 
 În cadrul **Obiectivului 6** veți închide bucla și veți activa modul **Suspendare la glicemie scăzută** (LGS), cât timp [IOB maxim](#Open-APS-features-maximum-total-iob-openaps-cant-go-over) este setat la zero. Trebuie să rămâneți în modul LGS timp de 5 zile pentru a îndeplini acest **obiectiv**. Folosiți acest timp pentru a verifica dacă setările **Profilului** dumneavoastră sunt corecte și dacă evenimentele LGS nu se declanșează prea des.
 
-Timpul minim pentru îndeplinirea acestui obiectiv: **5 zile**. Acesta este un timp de așteptare obligatoriu. Nu puteți trece la următorul **Obiectiv** înainte de încheierea acestui interval.
+Timpul minim pentru îndeplinirea acestui obiectiv: **5 zile**. This is a mandatory wait time. Nu puteți trece la următorul **Obiectiv** înainte de încheierea acestui interval.
 
 Este esențial ca **Profilul** dumneavoastră actual (bazală, ISF, IC) să fi fost bine testat înainte de a închide bucla în modul **LGS**. Setările incorecte ale **Profilului** vă pot duce în situații de hipoglicemie, care trebuie tratate manual. Un **Profil** corect va ajuta la reducerea nevoii de tratare a glicemiei scăzute în perioada de 5 zile.
 

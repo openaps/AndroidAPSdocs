@@ -99,10 +99,10 @@ El **Watchface de resum** és un watchface senzill i fàcil de llegir. S'assembl
 
 Què mostra:
 
-- **El cercle de glucèmia** del resum: el valor de glucèmia, la delta, l'antiguitat de la lectura i la tendència. La fletxa del mode de funcionament i la marca d'SMB són a l'anell, com al telèfon. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
+- **El cercle de glucèmia** del resum: el valor de glucèmia, la delta, l'antiguitat de la lectura i la tendència. La fletxa del mode de funcionament i la marca d'SMB són a l'anell, com al telèfon. La marca d'SMB és un petit triangle. És ple quan l'última execució del llaç va permetre SMB. És només un contorn quan l'execució del llaç no va permetre SMB, per exemple amb un objectiu temporal alt. No hi ha cap triangle quan SMB està desactivat. Per saber-ne els motius, vegeu [el triangle d'SMB](#aaps-screens-smb-triangle) de la pantalla principal del telèfon.
 - **IOB** i **COB** sota el cercle. Els carbohidrats que heu introduït per a més tard es mostren al lloc del nom **COB**, per exemple «32 g més tard».
 - **Insulina ara**: una línia amb el que fa el llaç amb la insulina ara. Mostra la basal temporal en % i l'últim SMB. Mentre el llaç no funciona (suspès, desconnectat o desactivat), mostra el temps que queda. Per a un mode sense final, mostra el nom del mode.
-- **Dues barres laterals** a la vora de la pantalla. Per defecte, la barra esquerra mostra la bateria del telèfon amb **AAPS** i la barra dreta mostra la insulina que queda al reservori. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
+- **Dues barres laterals** a la vora de la pantalla. Per defecte, la barra esquerra mostra la bateria del telèfon amb **AAPS** i la barra dreta mostra la insulina que queda al reservori. Podeu canviar què mostra cada barra, per exemple per veure el vostre objectiu, vegeu [Barres laterals](#wearos-overview-watchface-side-bars).
 
 Un toc obre la pantalla corresponent de l'aplicació del rellotge:
 
@@ -120,27 +120,27 @@ Aquests són els tocs quan l'**Acció toc complicació** es deixa a **Per defect
 
 **Barres laterals.** Feu una pulsació llarga sobre el watchface, toqueu **Personalitza** i trieu una font de dades per a **Esquerra del cercle** i **Dreta del cercle**. Només es poden canviar les dues barres laterals. Les altres parts del watchface són fixes.
 
-A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+Una barra lateral té una icona a sobre de la barra i un valor a sota. Aquestes fonts de dades són adequades per a una barra lateral:
 
-- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
-- **Target** of **AAPS**: your target, or the temporary target and its time left.
-- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+- **Bateria uploader/telèfon** i **Reservori** d'**AAPS**. Aquestes són les fonts per defecte.
+- **Objectiu** d'**AAPS**: el vostre objectiu, o l'objectiu temporal i el temps que li queda.
+- Fonts de dades del rellotge i d'altres aplicacions, per exemple la bateria del rellotge, els passos o la freqüència cardíaca.
 
-The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+La barra s'omple quan la font de dades envia un valor amb un interval o una meta, per exemple els passos cap a la vostra meta diària. Una font de dades que només envia un text mostra la seva icona i el seu valor, sense barra. Un toc a una barra lateral obre la pantalla de la seva font de dades. Per a les fonts de dades d'**AAPS**, vegeu [Complicacions](#Watchfaces-complications).
 
-**Target in a side bar.** Pick **Target** to see your target on the watchface.
+**L'objectiu en una barra lateral.** Trieu **Objectiu** per veure el vostre objectiu al watchface.
 
-| No temporary target                                                                                         | A temporary target runs                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+| Cap objectiu temporal                                                                                         | Hi ha un objectiu temporal en marxa                                                                                          |
+| ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| ![Watchface de resum amb l'objectiu a la barra lateral dreta](../images/wearos/overview_watchface_target.png) | ![Watchface de resum amb un objectiu temporal a la barra lateral dreta](../images/wearos/overview_watchface_temp_target.png) |
 
-- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
-- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
-- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+- **Cap objectiu temporal:** la icona de l'objectiu és a sobre de la barra i el vostre objectiu és a sota. La barra és buida.
+- **Hi ha un objectiu temporal en marxa:** el temps que queda és a sobre de la barra, al lloc de la icona. L'objectiu temporal és a sota de la barra. La barra mostra quant de temps queda: és plena al principi i buida al final.
+- **Un objectiu temporal sense final**, per exemple d'una [escena](#scenes) sense durada: la barra és plena i no es mostra cap temps.
 
-In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+A la segona imatge, el triangle d'SMB és només un contorn. L'objectiu temporal és alt i **Activar SMB amb objectiu temporal alt** està desactivat, i per això el llaç no dona cap SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
+Un toc en aquesta barra lateral obre el [selector d'objectiu temporal](#WearOsSmartwatch-temp-target-picker). Mentre **Control des de Wear** està desactivat al telèfon, obre el menú principal.
 
 **Pantalla sempre activa.** La pantalla sempre activa mostra l'hora i el mateix cercle de glucèmia, més atenuat, amb la lectura en blanc. Dos interruptors a l'editor del watchface mostren o amaguen les altres parts: **Sempre activa: IOB i COB** i **Sempre activa: insulina ara**. Tots dos estan activats per defecte. Les barres laterals no es mostren a la pantalla sempre activa. L'antiguitat de la lectura es va comptant sola, també mentre el rellotge dorm.
 

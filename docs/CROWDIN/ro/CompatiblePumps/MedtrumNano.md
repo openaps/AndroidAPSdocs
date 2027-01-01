@@ -135,6 +135,10 @@ Această setare schimbă cantitatea maximă de insulină care poate fi administr
 
 Stabiliți aceasta la o valoare rezonabilă pentru necesarul dumneavoastră de insulină.
 
+Ambele valori maxime sunt în unități de insulină (U), și când folosiți o insulină concentrată, cum este U200. **AAPS** le convertește pentru pompă. Cea mai mare valoare pe care o puteți seta depinde de pompă și de concentrație: cu insulină U100, un plasture Nano 200U acceptă până la 40 U pe oră și 180 U pe zi.
+
+Dacă folosiți insulină U200 și ați setat aceste valori în **AAPS** 4.0.1 sau mai vechi: pompa se oprea la dublul valorii pe care ați setat-o. Acum se oprește la valoarea pe care o vedeți. Verificați dacă ambele valori se potrivesc în continuare nevoilor dumneavoastră.
+
 #### Scanare la eroare de conexiune
 
 ***Implicit: oprit.***
@@ -220,7 +224,7 @@ Când plasturele este detectat și umplut, apare butonul **Următor**. Atingeți
 
 #### Selectați insulina
 
-Acest pas apare doar dacă aveți configurată mai mult de o insulină în **AAPS**. Selectați insulina cu care umpleți plasturele. **AAPS** aplică o schimbare de profil cu această insulină după activare.
+Acest pas apare doar dacă aveți configurată mai mult de o insulină în **AAPS**. Selectați insulina cu care umpleți pompa, apoi atingeți **Următor**. Dacă ați ales altă insulină decât cea în uz, **AAPS** trece la ea acum, înainte de amorsare. Dacă **AAPS** nu poate face schimbarea, asistentul rămâne la acest pas și un mesaj vă spune de ce.
 
 #### Amorsați plasturele
 
@@ -262,6 +266,8 @@ Cu excepția pasului **Găsiți pompa**, capturile de ecran ale activării de ma
 ```
 
 Arată câte unități au rămas în plasture. Atingeți **OK** pentru a reveni la ecranul pompei.
+
+Dacă pompa a oprit singură administrarea de insulină în timpul activării, acest ecran arată acest lucru cu roșu, împreună cu motivul, de exemplu *suspendare la maximul zilnic*. Pompa este activă. Căutați cauza, de exemplu o setare de insulină maximă prea mică, apoi atingeți **Resetare alarme** pe ecranul pompei, vedeți [Resetați alarmele](#nano-reset-alarms).
 
 ```{tip}
 După o activare nouă, [exportați setările](../Maintenance/ExportImportSettings.md). Astfel puteți recupera această sesiune de plasture mai târziu, de exemplu pe un telefon nou.

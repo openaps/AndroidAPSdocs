@@ -53,7 +53,9 @@ Equil ayarlarını **Equil** kartındaki **Ayarlar** düğmesiyle veya pompa ekr
 * **Düşük pil uyarısı**: pompa pili zayıf olduğunda sizi uyarır.
 * **Düşük rezervuar uyarısı**: rezervuardaki insülin azaldığında sizi uyarır.
 * **Uyarı tonu**: pompanın sizi nasıl uyaracağı: **Sessiz**, **Sadece titreşim**, **Sadece ses** veya **Titreşim ve ses**.
-* **Bolus hızı**: bolusun ne kadar hızlı verileceği: **1,5 Ü/dk (standart)**, **3 Ü/dk**, **6 Ü/dk** veya **12 Ü/dk**. Hızlı bolus iletimi, daha fazla tıkanıklık alarmına yol açabilir.
+* **Bolus hızı**: bolusun ne kadar hızlı verileceği: **1,5 Ü/dk (standart)** veya **3 Ü/dk**. Hızlı bolus iletimi, daha fazla tıkanıklık alarmına yol açabilir.
+
+  **AAPS** 4.0.2'den itibaren 6 Ü/dk ve 12 Ü/dk hızları artık sunulmaz. Gerçek bir pompada yapılan testler, pompanın bu hızlarda bolusun yalnızca bir kısmını verdiğini gösterdi. Bunlardan birini seçtiyseniz **AAPS** hızı kendiliğinden **3 Ü/dk** olarak ayarlar.
 
 ![Equil ayarlarındaki Bolus hızı seçenekleri](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ Pompa eşleştirildikten sonra pompa ekranında şu düğmeler görünür:
 * **Askıya al** / **İletime devam et**: insülin iletimini durdurur veya yeniden başlatır.
 * **Rezervuarı Değiştir**: pompayı ayırma, yeni bir rezervuar (ve gerekirse yeni bir pil) takma, hazırlama (prime) ve pompayı yeniden takma adımlarında size yol gösterir. İlk adım şunu sorar: *Ayrıca yeni bir infüzyon seti (pompa tabanı ve kanül) de takacak mısınız?*
   * **Evet, yeni infüzyon seti**: bölgeyi seçersiniz, kanül doldurulur ve **AAPS** bir insülin değişimi ile bir kanül değişimi kaydeder.
-  * **Hayır, yalnızca rezervuar veya pil**: kanül doldurulmaz ve **AAPS** yalnızca bir insülin değişimi kaydeder.
+  * **Hayır, yalnızca rezervuar veya pil**: kanül doldurulmaz ve **AAPS** yalnızca bir insülin değişimi kaydeder. **AAPS** 4.0.2'den itibaren sihirbazda, pompayı tabanına geri takmadan önce bir **Havayı temizleyin** adımı vardır: değişimden sonra pompanın iğnesi boştur. Pompa tabanının üzerinde **olmamalıdır**. İğne ucunda bir damla insülin görünene kadar **Havayı temizleyin** düğmesine basın, ardından **İleri**'ye basın. Doldurmadan sonra zaten bir damla varsa doğrudan **İleri**'ye basın.
 
   Rezervuar değişiminden sonra pil seviyesi, **AAPS** onu pompadan tekrar okuyana kadar **-** olarak görünür.
 

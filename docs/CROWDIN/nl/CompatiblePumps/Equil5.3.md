@@ -53,7 +53,9 @@ Open de Equil-instellingen met **Instellingen** op de kaart **Equil**, of met he
 * **Alarm bij bijna lege batterij**: waarschuwt je als de batterij van de pomp bijna leeg is.
 * **Alarm bij laag reservoirniveau**: waarschuwt je als de insuline in het reservoir bijna op is.
 * **Alarmtoon**: hoe de pomp je waarschuwt: **Dempen**, **Alleen trillen**, **Alleen toon** of **Trillen en geluid**.
-* **Bolussnelheid**: hoe snel een bolus wordt gegeven: **1,5 E/min (standaard)**, **3 E/min**, **6 E/min** of **12 E/min**. Een snellere bolus kan vaker occlusiealarmen geven.
+* **Bolussnelheid**: hoe snel een bolus wordt gegeven: **1,5 E/min (standaard)** of **3 E/min**. Een snellere bolus kan vaker occlusiealarmen geven.
+
+  Vanaf **AAPS** 4.0.2 worden de snelheden 6 E/min en 12 E/min niet meer aangeboden. Tests met een echte pomp hebben laten zien dat de pomp bij deze snelheden maar een deel van de bolus geeft. Als je een van deze snelheden had gekozen, zet **AAPS** de snelheid zelf op **3 E/min**.
 
 ![De keuzes voor Bolussnelheid in de Equil-instellingen](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ Als de pomp gekoppeld is, toont het pompscherm deze knoppen:
 * **Onderbreken** / **Insulinetoediening hervatten**: stopt de insulinetoediening of start die opnieuw.
 * **Vervang reservoir**: leidt je door het losmaken van de pomp, het plaatsen van een nieuw reservoir (en zo nodig een nieuwe batterij), het voorvullen en het opnieuw aanbrengen. De eerste stap vraagt *Plaatst u ook een nieuwe infusieset (basisplaat en canule)?*
   * **Ja, een nieuwe infusieset**: je kiest de plek, de canule wordt gevuld en **AAPS** legt een insulinewissel en een canulewissel vast.
-  * **Nee, alleen een reservoir of batterij**: de canule wordt niet gevuld en **AAPS** legt alleen een insulinewissel vast.
+  * **Nee, alleen een reservoir of batterij**: de canule wordt niet gevuld en **AAPS** legt alleen een insulinewissel vast. Vanaf **AAPS** 4.0.2 heeft de wizard een stap **Verwijder lucht** voordat je de pomp terugzet op de basisplaat: de naald van de pomp is leeg na de wissel. De pomp mag **niet** op de basisplaat zitten. Druk op **Verwijder lucht** tot er een druppel insuline aan de punt van de naald hangt, en druk dan op **Volgende**. Als er na het vullen al een druppel hangt, druk dan direct op **Volgende**.
 
   Na een reservoirwissel toont het batterijniveau **-** tot **AAPS** het opnieuw uit de pomp leest.
 

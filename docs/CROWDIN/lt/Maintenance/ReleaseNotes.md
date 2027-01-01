@@ -60,7 +60,7 @@ Versijos su antrašte yra naujausi kiekvienos Android versijos leidimai (žr. le
 
 ## Versija 4.0.2
 
-Išleidimo data: XX-12-2026
+Išleidimo data: 29-12-2026
 
 4.0.2 keičia tai, kaip pagrindinis telefonas naudoja Nightscout. Prieš atnaujindami perskaitykite [Pagrindinis telefonas į Nightscout tik įkelia](#v4changes-nightscout-upload-only).
 
@@ -74,11 +74,11 @@ Pagrindinis telefonas nebepriima terapijos įrašų, laikinų tikslų, profilio 
 **Naujienos**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Pagrindinio ekrano ciferblatas](#wearos-overview-watchface): paprastas ciferblatas, atrodantis kaip pagrindinis ekranas telefone
+  - Ciferblatai yra kortelės su peržiūra telefono ekrane **Išmanieji laikrodžiai** ([AAPS įdiegiamas ciferblatas](#wearos-aaps-v4-watchface))
+  - Naujas ekrano elementas **Rezervuaras** ([Ekrano elementai](#Watchfaces-complications))
+  - Ekrano elementas **Tikslas** gali būti Pagrindinio ekrano ciferblato [šoninė juosta](#wearos-overview-watchface-side-bars), rodanti laikino tikslo likusį laiką
+- Wear OS: [Pasirinkimų sąrašas Laikinas tikslas](#WearOsSmartwatch-temp-target-picker) su visais telefono ruošiniais, taip pat ir su jūsų pačių sukurtais. Plytelėje Laikinas tikslas gali būti rodomi jūsų pačių ruošiniai @olorinmaia
 
 **Pakeista**
 
@@ -105,13 +105,21 @@ Pagrindinis telefonas nebepriima terapijos įrašų, laikinų tikslų, profilio 
   - [Valdikliai](../DailyLifeWithAaps/Widgets.md) **AAPS valdiklis** ir **AAPS gliukozės apskritimas** atrodo kaip pagrindinio ekrano būsenos blokas
 - [Konfigūracija](#configuration-v4): viena kortelė kiekvienai kategorijai. Bakstelėjus įskiepį, jis atidaromas, o keitimo mygtukas jį pakeičia @MilosKozak
 - Nustatymai: juosta praneša, kai paprastasis režimas slepia nustatymus ([Paprastasis režimas](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): susiejant AAPS tikrina pompos serijos numerį ir programinės įrangos versiją @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - Susiejant AAPS tikrina pompos serijos numerį ir programinės įrangos versiją
+  - Siūlomi tik 1,5 V/min ir 3 V/min boluso greičiai: esant didesniam greičiui pompa suleidžia tik dalį boluso. Anksčiau pasirinktas didesnis greitis pakeičiamas į 3 V/min (#5869)
+  - Keičiant rezervuarą arba bateriją ir paliekant seną infuzijos rinkinį, yra žingsnis orui išleisti prieš dedant pompą atgal ant pagrindo (#5854)
+  - Automatizacijos pagal mažą insulino likutį rezervuare nebevykdomos paleidžiant programėlę, kol likutis dar nežinomas (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - Valandos ir paros insulino limitai nurodomi insulino vienetais, taip pat ir naudojant koncentruotą insuliną. Su U200 pompa anksčiau sustodavo tik pasiekusi dvigubai didesnę reikšmę
+  - Pompos keitimo vedlys perjungia į pasirinktą insuliną insulino žingsnyje, prieš pildymą (prime)
+  - Pompa, kuri aktyvavimo metu pati sustabdo insulino tiekimą, yra aktyvuojama, o paskutiniame ekrane rodoma, kodėl ji sustojo
 - Nustatymų eksportavimas per [automatizaciją](../DailyLifeWithAaps/Automations.md): veiksmas laukia įkėlimo į debesį ir nepavyksta, kai nepavyksta pasirinkta vieta @MilosKozak
 - Profilio pagalbininkas: nurodžius vyresnį nei 18 metų amžių, naudojamas 18 metų profilis (#5689) @MilosKozak
 
 **Prisidėjo**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 Visas pakeitimų sąrašas: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

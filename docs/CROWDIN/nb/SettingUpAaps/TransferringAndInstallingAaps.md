@@ -1,4 +1,6 @@
-# Overføre og installere AAPS på smarttelefonen din
+(transferring-and-installing-aaps-on-your-smartphone)=
+
+# Overføre og installere AAPS
 
 I forrige del, [bygge **AAPS**](../SettingUpAaps/BuildingAaps.md), bygde du **AAPS**-appen (som er en .apk-fil) på en datamaskin.
 

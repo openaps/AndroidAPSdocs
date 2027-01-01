@@ -1,5 +1,7 @@
 (bluetoothtroubleshooting-bluetooth-related-issues)=
 
+(bluetooth-related-issues)=
+
 # Rozwiązywanie problemów z Bluetooth
 
 Niektórzy użytkownicy mają problemy z nieudaną aktywacją Omnipod DASH, z połączeniem z Medtrum Nano oraz inne błędy Podów związane z Bluetooth. Wiele z tych problemów ma jedną z przyczyn opisanych poniżej.

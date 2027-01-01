@@ -60,7 +60,7 @@ Versionen mit eigener Überschrift sind jeweils die letzte Version für eine And
 
 ## Version 4.0.2
 
-Erscheinungsdatum: XX.12.2026
+Erscheinungsdatum: 29.12.2026
 
 4.0.2 ändert, wie das Haupt-Smartphone Nightscout nutzt. Bitte lies [Das Haupt-Smartphone lädt nur noch zu Nightscout hoch](#v4changes-nightscout-upload-only), bevor Du aktualisierst.
 
@@ -68,17 +68,17 @@ Erscheinungsdatum: XX.12.2026
 
 ```{admonition} The main phone only uploads to Nightscout
 :class: important
-Das Haupt-Smartphone übernimmt keine Behandlungen, temporären Ziele, Profiländerungen oder Änderungen des Betriebsmodus mehr, die auf der Nightscout-Website oder in anderen Apps eingegeben wurden. Um Änderungen von einem anderen Smartphone aus vorzunehmen, nutze einen gekoppelten [AAPSClient](../RemoteFeatures/ClientMasterControl.md) und schalte auf dem Haupt-Smartphone **Client-Steuerung erlauben** ein.
+Das Haupt-Smartphone übernimmt keine Behandlungen, temporäre Ziele, Profiländerungen oder Änderungen des AAPS-Modus mehr, die auf der Nightscout-Website oder in anderen Apps eingegeben wurden. Um Änderungen von einem anderen Smartphone aus vorzunehmen, nutze einen gekoppelten [AAPSClient](../RemoteFeatures/ClientMasterControl.md) und schalte auf dem Haupt-Smartphone **Client-Steuerung erlauben** ein.
 ```
 
 **Neu**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Zifferblatt Übersicht](#wearos-overview-watchface): ein einfaches Watchface, das wie die Übersicht auf dem Smartphone aussieht
+  - Die Watchfaces sind Karten mit einer Vorschau auf dem Bildschirm **Wear** des Smartphones ([das Watchface, das AAPS installiert](#wearos-aaps-v4-watchface))
+  - Neue Komplikation **Reservoir** ([Komplikationen](#Watchfaces-complications))
+  - Die Komplikation **Ziel** kann ein [Seitenbalken](#wearos-overview-watchface-side-bars) des Zifferblatts Übersicht sein, mit der Restzeit eines temporären Ziels
+- Wear OS: eine [Auswahl Temporäres Ziel](#WearOsSmartwatch-temp-target-picker) mit allen Vorlagen des Smartphones, auch mit denen, die Du selbst angelegt hast. Die Kachel Temporäres Ziel kann Deine eigenen Vorlagen zeigen @olorinmaia
 
 **Geändert**
 
@@ -105,13 +105,21 @@ Das Haupt-Smartphone übernimmt keine Behandlungen, temporären Ziele, Profilän
   - Die [Widgets](../DailyLifeWithAaps/Widgets.md) **AAPS Widget** und **AAPS Glukoseanzeige (Kreis)** sehen wie der Statusbereich des Startbildschirms aus
 - [Konfiguration](#configuration-v4): eine Karte pro Kategorie. Ein Tippen auf ein Modul öffnet es, der Wechsel-Knopf ändert es @MilosKozak
 - Einstellungen: Ein Hinweis zeigt an, wenn der Einfache Modus Einstellungen ausblendet ([Einfacher Modus](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS prüft beim Koppeln die Seriennummer und die Firmware der Pumpe @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - AAPS prüft beim Koppeln die Seriennummer und die Firmware der Pumpe
+  - Nur die Bolus-Geschwindigkeiten 1,5 IE/min und 3 IE/min werden angeboten: Bei einer höheren Geschwindigkeit gibt die Pumpe nur einen Teil des Bolus ab. Eine höhere Geschwindigkeit, die vorher gewählt war, wird auf 3 IE/min gesetzt (#5869)
+  - Ein Reservoir- oder Batteriewechsel mit dem alten Infusionsset hat einen Schritt zum Entfernen der Luft, bevor die Pumpe wieder auf die Basisplatte kommt (#5854)
+  - Automatisierungen zu einem niedrigen Reservoirstand werden beim Start der App nicht mehr ausgeführt, solange der Stand noch nicht bekannt ist (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - Das stündliche und das tägliche Maximum an Insulin sind in Insulineinheiten angegeben, auch bei einem konzentrierten Insulin. Mit U200 stoppte der Patch vorher erst beim doppelten Wert
+  - Der Assistent für den Patch-Wechsel wechselt beim Insulin-Schritt zum gewählten Insulin, vor dem Entlüften
+  - Ein Patch, der die Insulinabgabe während der Aktivierung von selbst stoppt, wird aktiviert, und der letzte Bildschirm zeigt, warum er gestoppt hat
 - Export der Einstellungen per [Automatisierung](../DailyLifeWithAaps/Automations.md): Die Aktion wartet auf den Cloud-Upload und schlägt fehl, wenn ein gewählter Ort fehlschlägt @MilosKozak
 - Profil-Helfer: Ein Alter über 18 bekommt das Profil für das Alter 18 (#5689) @MilosKozak
 
 **Beitragende**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 Vollständiges Änderungsprotokoll: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
@@ -162,7 +170,7 @@ Erscheinungsdatum: 30.11.2026
 - Zugriffsschutz und Einstellungen @MilosKozak:
   - Eine Abfrage für alle Anfragen, das Master-Passwort funktioniert immer, der Fingerabdruck wird erneut abgefragt, wenn das System ihn gestoppt hat
   - Einstellungsspeicher: sichereres Schreiben und sicherere Keystore-Verwaltung
-  - Beim Umschalten eines Plugins wird das Einstellungs-Passwort abgefragt, auch aus der Suche (siehe [Konfiguration](../SettingUpAaps/ConfigBuilder.md))
+  - Beim Umschalten eines Moduls wird das Einstellungs-Passwort abgefragt, auch aus der Suche (siehe [Konfiguration](../SettingUpAaps/ConfigBuilder.md))
   - Der SMS-Kommunikator bleibt nach einem Upgrade von 3.x aktiviert
   - Import: Das Insulin einer 3.x-Sicherung wird zur Insulinliste hinzugefügt
 - Benachrichtigungen: Der Ton stoppt, wenn ein dringender Alarm ohne Aktionen weggewischt wird @jbr7rr

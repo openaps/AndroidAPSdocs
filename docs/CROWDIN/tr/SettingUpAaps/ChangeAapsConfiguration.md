@@ -1,3 +1,5 @@
+(making-changes-to-your-aaps-configuration)=
+
 # AAPS yapılandırmanızda değişiklik yapma
 
 **[Kurulum Sihirbazı](../SettingUpAaps/SetupWizard.md)**'nı tamamladıktan sonra, **AAPS** yapılandırmanızın yalnızca bazı bölümlerini değiştirmek istiyorsanız sihirbazın tamamını yeniden çalıştırmanız gerekmez.

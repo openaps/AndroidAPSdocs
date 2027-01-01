@@ -1,3 +1,5 @@
+(transferring-and-installing-aaps-on-your-smartphone)=
+
 # AAPS overzetten en installeren
 
 In het vorige deel, [**AAPS** bouwen](../SettingUpAaps/BuildingAaps.md), heb je de **AAPS** app (een .apk-bestand) op een computer gebouwd.

@@ -1,4 +1,6 @@
-# Οδηγίες δημιουργίας από τη γραμμή εντολών
+(build-instructions-for-the-command-line)=
+
+# Δημιουργία από τη γραμμή εντολών
 
 ```{admonition} For users familiar with the command-line and git
 :class: note

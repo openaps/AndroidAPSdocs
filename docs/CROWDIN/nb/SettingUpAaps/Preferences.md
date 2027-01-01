@@ -522,7 +522,7 @@ Du kan hjelpe til med å utvikle **AAPS** videre ved å sende krasjrapporter til
 
 **Uovervåket eksport av innstillinger**<br/> Når du slår på denne funksjonen, lar du **AAPS** eksportere innstillinger uten at du gjør noe. For dette blir hovedpassordet lagret sikkert (bare) på telefonen din ved neste manuelle eksport. Det lagrede passordet brukes i opptil 4 uker. Etter 4 uker får du et varsel om at passordet snart utløper. I en frist på 1 uke kan passordet så fornyes ved å eksportere innstillingene manuelt fra vedlikeholdsmenyen.
 
-Når fristen på 1 uke er over, utløper det lagrede passordet, og all automatisk eksport av innstillinger avbrytes med et varsel til brukeren om å skrive inn passordet på nytt. [(**Automatiske eksporter av innstillinger**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) logges i listene «Helseportal» og «Brukeroppføring» i **AAPS** under Behandlinger.
+Når fristen på 1 uke er over, utløper det lagrede passordet, og all automatisk eksport av innstillinger avbrytes med et varsel til brukeren om å skrive inn passordet på nytt. [(**Automatiske eksporter av innstillinger**)](#automating-preference-settings-export) logges i listene «Helseportal» og «Brukeroppføring» i **AAPS** under Behandlinger.
 
 Når du har slått på dette valget, må du gjøre en manuell eksport av innstillingene, der du blir bedt om passordet ditt, slik at **AAPS** kan lagre det.
 

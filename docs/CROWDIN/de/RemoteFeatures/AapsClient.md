@@ -79,7 +79,7 @@ Beim ersten Start führt **AAPSClient** denselben **Einrichtungsassistenten** au
 
    ![The Set up from the master step with the Scan the QR code button](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Kommunikation** – die Liste bietet nur die Module an, die ein Follower braucht (NSClientV3, xDrip+, Wear, External Companion Apps, Garmin). Wenn Du keinen QR-Code gescannt hast, aktiviere **NSClientV3** und gib **dieselbe Nightscout-URL** wie auf dem Haupt-Smartphone und ein Zugriffstoken ein — genau wie unter [Synchronisierung](#RemoteControl_aapsclient) beschrieben. **AAPSClient** nutzt immer einen Websocket, den die Fernsteuerung braucht.
+4. **Kommunikation** – die Liste bietet nur die Module an, die ein Follower braucht (NSClientV3, xDrip+, Wear, External Companion Apps, Garmin). Wenn Du keinen QR-Code gescannt hast, aktiviere **NSClientV3** und gib **dieselbe Nightscout-URL** wie auf dem Haupt-Smartphone und ein Zugriffstoken ein — genau wie unter [Synchronisierung](#RemoteControl_aapsclient) beschrieben. **AAPSClient** nutzt immer einen Websocket, den die Remote-Steuerung braucht.
 
    ![Communication step on the client](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 

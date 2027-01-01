@@ -11,7 +11,7 @@
 - Nová verzia bude v čase vydania oznámená aj na Facebooku.
 - Po vydaní si pozorne prečítajte [poznámky k vydaniu](ReleaseNotes.md) a ešte pred aktualizáciou si nejasnosti vyjasnite s komunitou na Facebooku alebo Discorde.
 - Aktualizujete z **AAPS** 3.x? Najprv si prečítajte [Čo sa zmenilo v AAPS v4](V4Changes.md): nájdete tam funkcie, ktoré sa presunuli, premenovali alebo odstránili.
-- Nezabudnite [exportovať svoje nastavenia](ExportImportSettings.md). Keď ich po aktualizácii znova importujete, vyberiete si, či sa majú nahradiť aj nastavenia pumpy.
+- Nezabudnite [exportovať svoje nastavenia](ExportImportSettings.md). Ak ich po aktualizácii musíte znova importovať (napríklad po preinštalovaní s novým úložiskom kľúčov), vyberiete si, či sa majú nahradiť aj nastavenia pumpy.
 
 ## Aktualizácia AAPS zostavením v prehliadači
 
@@ -37,7 +37,7 @@ Tieto kroky sú rovnaké pri každom spôsobe zostavenia. V [poznámkach k vydan
 Po nainštalovaní nového APK:
 
 - verziu **AAPS** v telefóne si môžete overiť tak, že otvoríte **ponuku** (☰) vľavo hore a potom **O aplikácii** (ako na snímke obrazovky nižšie). môžete si pozrieť aktuálnu verziu **AAPS**;
-- uistite sa, že ste importovali svoje nastavenia; a
+- ak ste museli **AAPS** najprv odinštalovať, uistite sa, že ste importovali svoje nastavenia; a
 - skontrolujte svoje nastavenia **AAPS** v časti **Nastavenia** a uistite sa, že sú stále správne.
 
 ![Dialóg O aplikácii s nainštalovanou verziou AAPS](../images/update/about_dialog_version.png)

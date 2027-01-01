@@ -135,6 +135,10 @@ Bu ayar, bir günde verilebilecek en yüksek insülin miktarını değiştirir. 
 
 Bunu insülin ihtiyacınıza uygun bir değere ayarlayın.
 
+Her iki maksimum da insülin ünitesi (Ü) cinsindendir; U200 gibi konsantre bir insülin kullandığınızda da böyledir. **AAPS** bunları Patch için dönüştürür. Ayarlayabileceğiniz en yüksek değer Patch'e ve konsantrasyona bağlıdır: U100 insülinle bir Nano 200U Patch, saatte en fazla 40 Ü ve günde en fazla 180 Ü kabul eder.
+
+U200 insülin kullanıyorsanız ve bu değerleri **AAPS** 4.0.1 veya daha eski bir sürümde ayarladıysanız: Patch, ayarladığınız değerin iki katında duruyordu. Artık gördüğünüz değerde durur. Her iki değerin de ihtiyaçlarınıza hâlâ uygun olduğunu kontrol edin.
+
 #### Bağlantı hatasında tara
 
 ***Varsayılan: Kapalı.***
@@ -220,7 +224,7 @@ Patch algılanıp doldurulduğunda **İleri** düğmesi görünür. Bu düğmeye
 
 #### İnsülin seçin
 
-Bu adım yalnızca **AAPS**'te birden fazla insülin ayarladıysanız görünür. Patch'i doldurduğunuz insülini seçin. **AAPS**, etkinleştirmeden sonra bu insülinle bir Profil değişimi uygular.
+Bu adım yalnızca **AAPS**'te birden fazla insülin ayarladıysanız görünür. Patch'i doldurduğunuz insülini seçin, ardından **İleri**'ye dokunun. Kullanılandan farklı bir insülin seçtiyseniz **AAPS** şimdi, hazırlamadan (prime) önce bu insüline geçer. **AAPS** bu geçişi yapamazsa sihirbaz bu adımda kalır ve bir mesaj size nedenini söyler.
 
 #### Patch'i hazırlayın (prime)
 
@@ -262,6 +266,8 @@ Patch'i etkinleştirmek için **İleri**'ye dokunun.
 ```
 
 Ekran, Patch'te kalan insülin miktarını (Ü) gösterir. Pompa ekranına dönmek için **Tamam**'a dokunun.
+
+Patch etkinleştirme sırasında insülin iletimini kendiliğinden durdurduysa bu ekran bunu nedeniyle birlikte kırmızı renkte belirtir, örneğin *Günlük maksimum nedeniyle askıya alındı*. Patch aktiftir. Nedenini bulun, örneğin çok düşük bir maksimum insülin ayarı, ardından pompa ekranında **Alarmları sıfırla** düğmesine dokunun, bkz. [Alarmları sıfırla](#nano-reset-alarms).
 
 ```{tip}
 Yeni bir etkinleştirmeden sonra [ayarlarınızı dışa aktarın](../Maintenance/ExportImportSettings.md). Böylece bu Patch oturumunu daha sonra, örneğin yeni bir telefonda, kurtarabilirsiniz.

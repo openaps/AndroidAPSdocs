@@ -1,4 +1,6 @@
-# Overførsel og installation af AAPS på din telefon
+(transferring-and-installing-aaps-on-your-smartphone)=
+
+# Overførsel og installation af AAPS
 
 I det forrige afsnit, [Byg **AAPS**](../SettingUpAaps/BuildingAaps.md), byggede du **AAPS**-appen (som er en .apk-fil) på en computer.
 

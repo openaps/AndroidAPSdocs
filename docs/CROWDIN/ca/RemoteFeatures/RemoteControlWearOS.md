@@ -205,8 +205,8 @@ AAPS ofereix les complicacions següents. «Obre» és el que fa un toc quan l'*
 
 * **Taxa basal** (`SHORT TEXT`, obre *Menú*): la taxa basal actual.
 * **BR i IoB** (`SHORT TEXT`, obre *Menú*): la insulina a bord a la primera línia, la taxa basal a la segona.
-* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **BR i objectiu** (`SHORT TEXT`, obre *Selector d'objectiu temporal*): l'objectiu a la primera línia, amb el temps que queda quan hi ha un objectiu temporal en marxa, i la taxa basal a la segona.
+* **Objectiu** (`RANGED VALUE` / `SHORT TEXT`, obre *Selector d'objectiu temporal*): l'objectiu a la primera línia i, mentre hi ha un objectiu temporal en marxa, el temps que li queda a la segona. {bdg-info}`AAPS 4.0.2+` Com a indicador, també mostra quant de temps li queda a l'objectiu temporal. L'indicador és ple al principi i buit al final. Sense un objectiu temporal, és buit. Vegeu [Barres laterals](#wearos-overview-watchface-side-bars) del Watchface de resum.
 * **BR, CoB i IoB** (`SHORT TEXT`, obre *Menú*): la taxa basal a la primera línia, els carbohidrats a bord i la insulina a bord a la segona.
 
 **Llaç i telèfon**
@@ -221,24 +221,24 @@ El selector de **Mode de funcionament**, tal com s'obre des de la complicació, 
 
 (WearOsSmartwatch-temp-target-picker)=
 
-### Temp Target picker
+### Selector d'objectiu temporal
 
-{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+{bdg-info}`AAPS 4.0.2+` El selector d'**Objectiu temporal** és una llista dels objectius temporals que podeu iniciar. Un toc a la complicació **BR i objectiu** o a la complicació **Objectiu** l'obre. També l'obren **Objectiu temporal** al menú principal, **TempT** al mosaic Accions i **Predefinits** al mosaic Objectiu temporal. Abans de la 4.0.2, aquests obrien el diàleg d'un objectiu temporal personalitzat.
 
-| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+| Hi ha un objectiu temporal en marxa                                                                                                          | Predefinits que heu creat al telèfon                                                                                                                   |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ![Selector d'objectiu temporal amb l'objectiu temporal en marxa, Cancel·lar i el primer predefinit](../images/wearos/temp_target_picker.png) | ![Selector d'objectiu temporal amb dos predefinits de l'usuari i Objectiu temporal personalitzat](../images/wearos/temp_target_picker_own_presets.png) |
 
-* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
-* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
-* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
-* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+* **La part de dalt** mostra l'objectiu que es fa servir ara, amb la seva unitat. Per a un objectiu temporal amb final, també mostra el temps que queda. Una icona d'escena al costat del temps vol dir que l'[escena](#scenes-from-watch) activa ha definit l'objectiu.
+* **Cancel·lar** atura l'objectiu temporal en marxa. Només es mostra mentre hi ha un objectiu temporal en marxa.
+* **Els predefinits del telèfon**, en el mateix ordre que al telèfon. Primer hi ha **Menjar aviat**, **Activitat (esport)** i **Hipo**, i després els predefinits que heu creat vosaltres, amb un llapis lila. Cada predefinit mostra el seu objectiu i la seva durada. Per afegir o canviar un predefinit, vegeu [Establir i gestionar objectius temporals](#TempTargets-manage-v4).
+* **Objectiu temporal personalitzat** obre el diàleg on definiu vosaltres mateixos la durada i l'objectiu.
 
-A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+Un toc en una fila envia la petició al telèfon. Confirmeu-la al rellotge, com totes les altres accions.
 
-While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+Mentre hi ha una [escena](../DailyLifeWithAaps/Scenes.md) en marxa, el telèfon rebutja un objectiu temporal nou, excepte **Hipo**, i el rellotge mostra el missatge del telèfon. Vegeu [Què no podeu canviar mentre hi ha una escena en marxa](#scenes-locks).
 
-The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
+El rellotge rep la llista de predefinits del telèfon. Un telèfon amb un **AAPS** anterior a la versió 4.0.2 no envia cap llista. Llavors el selector mostra els tres predefinits fixos **Menjar aviat**, **Activitat (esport)** i **Hipo**, sense objectiu ni durada, i cap dels predefinits que heu creat.
 
 (WearOsSmartwatch-complication-settings)=
 
@@ -304,14 +304,14 @@ Dreceres als diàlegs de l'aplicació de rellotge d'**AAPS**. Trieu-ne fins a qu
 * **Insulina**: un bolus, introduït en unitats
 * **Carbs**: carbohidrats, també carbohidrats estesos. S'accepta una quantitat **negativa**, fins al vostre COB actual, per corregir carbohidrats que heu introduït abans. Els carbohidrats retirats es mostren al gràfic de glucèmia del rellotge.
 * **e-carbs**: carbohidrats estesos
-* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
+* **TempT**: el [selector d'objectiu temporal](#WearOsSmartwatch-temp-target-picker), amb els predefinits del telèfon i un objectiu temporal personalitzat. Abans d'**AAPS** 4.0.2 obria el diàleg per a un objectiu i una durada personalitzats.
 * **Canvi de perfil**: un canvi de perfil amb percentatge, desplaçament horari i durada
 
 ![Configuració del mosaic Accions: una entrada per lloc](../images/wearos/tiles/tile_settings_actions.png)
 
 Els diàlegs que obren els botons. Llisqueu de dreta a esquerra per arribar a la pàgina següent d'un diàleg, i toqueu la marca de validació a l'última pàgina per enviar la petició al telèfon:
 
-| Tract                                                                                     | Insulina                                                          | Carbs                                                                | e-carbs                                                         | Custom temp target                                                                               | Canvi de perfil                                                                  |
+| Tract                                                                                     | Insulina                                                          | Carbs                                                                | e-carbs                                                         | Objectiu temporal personalitzat                                                                  | Canvi de perfil                                                                  |
 | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
 | ![Diàleg de tractament, pàgina d'insulina](../images/wearos/dialogs/dialog_treatment.png) | ![Diàleg d'insulina](../images/wearos/dialogs/dialog_insulin.png) | ![Diàleg de carbohidrats](../images/wearos/dialogs/dialog_carbs.png) | ![Diàleg d'e-carbs](../images/wearos/dialogs/dialog_ecarbs.png) | ![Diàleg d'objectiu temporal, pàgina de durada](../images/wearos/dialogs/dialog_temp_target.png) | ![Diàleg de canvi de perfil](../images/wearos/dialogs/dialog_profile_switch.png) |
 
@@ -329,9 +329,9 @@ Objectius temporals dels valors predefinits del telèfon. Configureu la durada i
 * **Menjar aviat**: un objectiu més baix perquè hi hagi més insulina a bord a l'hora de l'àpat
 * **Hipo**: un objectiu més alt durant el tractament d'una hipoglucèmia
 * **Manual**: un objectiu i una durada personalitzats
-* **Cancel**: stops the running temporary target
-* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
-* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
+* **Cancel·lar**: atura l'objectiu temporal en marxa
+* **Predefinits** {bdg-info}`AAPS 4.0.2+`: obre el [selector d'objectiu temporal](#WearOsSmartwatch-temp-target-picker) amb tots els predefinits del telèfon.
+* **Els predefinits que heu creat al telèfon** {bdg-info}`AAPS 4.0.2+`: cadascun pot tenir un lloc al mosaic. El lloc mostra el nom del predefinit i un llapis lila. Si elimineu un predefinit al telèfon, el seu lloc al mosaic queda buit, i la configuració del mosaic mostra **No disponible** per a aquest lloc.
 
 ### Mosaic Assistent ràpid
 

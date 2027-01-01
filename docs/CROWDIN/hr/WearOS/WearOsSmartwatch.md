@@ -99,10 +99,10 @@ Ako je postavljena **Vrsta zaključavanja** pod **Postavke** > **Sigurnost i pri
 
 Što prikazuje:
 
-- **Krug GUK-a** iz Pregleda: vrijednost glukoze, delta, starost očitanja i trend. Strelica načina rada i oznaka SMB-a nalaze se na prstenu, kao na telefonu. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
+- **Krug GUK-a** iz Pregleda: vrijednost glukoze, delta, starost očitanja i trend. Strelica načina rada i oznaka SMB-a nalaze se na prstenu, kao na telefonu. Oznaka SMB-a je mali trokut. Ispunjen je kada je zadnje izvođenje petlje dopustilo SMB. Samo je obris kada izvođenje petlje nije dopustilo SMB, na primjer uz visok privremeni cilj. Kada je SMB isključen, nema trokuta. Za razloge pogledajte [trokut SMB-a](#aaps-screens-smb-triangle) u opisu glavnog zaslona na telefonu.
 - **IOB** i **COB** ispod kruga. Ugljikohidrati koje ste unijeli za kasnije vrijeme prikazuju se na mjestu naziva **COB**, na primjer „32 g kasnije“.
 - **Inzulin sada**: jedan redak za ono što petlja sada radi s inzulinom. Prikazuje privremeni bazal u % i zadnji SMB. Dok petlja ne radi (suspendirana, odspojena ili onemogućena), prikazuje preostalo vrijeme. Za način rada bez završetka prikazuje naziv načina rada.
-- **Dvije bočne trake** na rubu zaslona. Zadano lijeva traka prikazuje bateriju telefona s **AAPS-om**, a desna traka inzulin preostao u spremniku. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
+- **Dvije bočne trake** na rubu zaslona. Zadano lijeva traka prikazuje bateriju telefona s **AAPS-om**, a desna traka inzulin preostao u spremniku. Možete promijeniti što svaka traka prikazuje, na primjer odabrati svoj cilj, pogledajte [Bočne trake](#wearos-overview-watchface-side-bars).
 
 Dodir otvara odgovarajući zaslon aplikacije na satu:
 
@@ -120,27 +120,27 @@ Ovo su dodiri kada je **Radnja pri dodiru komplikacije** ostavljena na **Zadano*
 
 **Bočne trake.** Dugo pritisnite Watchface, dodirnite **Prilagodi** i odaberite izvor podataka za **Lijevo od kruga** i **Desno od kruga**. Mogu se mijenjati samo dvije bočne trake. Ostali dijelovi Watchfacea su nepromjenjivi.
 
-A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+Bočna traka ima ikonu iznad trake i vrijednost ispod nje. Za bočnu traku prikladni su ovi izvori podataka:
 
-- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
-- **Target** of **AAPS**: your target, or the temporary target and its time left.
-- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+- **Baterija uploadera/telefona** i **Spremnik** iz **AAPS-a**. Oni su zadani.
+- **Cilj** iz **AAPS-a**: vaš cilj ili privremeni cilj i njegovo preostalo vrijeme.
+- Izvori podataka sata i drugih aplikacija, na primjer baterija sata, koraci ili otkucaji srca.
 
-The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+Traka se ispunjava kada izvor podataka šalje vrijednost s rasponom ili ciljnom vrijednošću, na primjer korake prema vašem dnevnom cilju. Izvor podataka koji šalje samo tekst prikazuje svoju ikonu i vrijednost, bez trake. Dodir na bočnu traku otvara zaslon njezina izvora podataka. Za izvore podataka iz **AAPS-a** pogledajte [Komplikacije](#Watchfaces-complications).
 
-**Target in a side bar.** Pick **Target** to see your target on the watchface.
+**Cilj u bočnoj traci.** Odaberite **Cilj** da vidite svoj cilj na Watchfaceu.
 
-| No temporary target                                                                                         | A temporary target runs                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+| Nema privremenog cilja                                                                              | Aktivan je privremeni cilj                                                                                           |
+| --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| ![Watchface Pregled s ciljem u desnoj bočnoj traci](../images/wearos/overview_watchface_target.png) | ![Watchface Pregled s privremenim ciljem u desnoj bočnoj traci](../images/wearos/overview_watchface_temp_target.png) |
 
-- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
-- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
-- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+- **Nema privremenog cilja:** ikona cilja je iznad trake, a vaš cilj ispod nje. Traka je prazna.
+- **Aktivan je privremeni cilj:** preostalo vrijeme je iznad trake, na mjestu ikone. Privremeni cilj je ispod trake. Traka prikazuje koliko je vremena preostalo: na početku je puna, a na kraju prazna.
+- **Privremeni cilj bez završetka**, na primjer iz [scene](#scenes) bez trajanja: traka je puna i nema vremena.
 
-In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+Na drugoj slici trokut SMB-a samo je obris. Privremeni cilj je visok, a **Omogući SMB s visokim privremenim ciljem** je isključeno, pa petlja ne daje SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
+Dodir na ovu bočnu traku otvara [izbornik Privremeni cilj](#WearOsSmartwatch-temp-target-picker). Dok je **Upravljanje sa sata** isključeno na telefonu, otvara glavni izbornik.
 
 **Stalno uključen zaslon.** Stalno uključen zaslon prikazuje vrijeme i isti krug GUK-a, prigušen, s očitanjem u bijeloj boji. Dva prekidača u uređivaču Watchfacea prikazuju ili skrivaju ostale dijelove: **Stalno uključen zaslon: IOB i COB** i **Stalno uključen zaslon: inzulin sada**. Oba su zadano uključena. Bočne trake ne prikazuju se na stalno uključenom zaslonu. Starost očitanja povećava se sama, i dok sat spava.
 

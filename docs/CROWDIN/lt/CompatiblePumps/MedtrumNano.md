@@ -135,6 +135,10 @@ Nustatykite reikšmę, tinkamą jūsų insulino poreikiui.
 
 Nustatykite reikšmę, tinkamą jūsų insulino poreikiui.
 
+Abu limitai nurodomi insulino vienetais (V), taip pat ir naudojant koncentruotą insuliną, pvz., U200. **AAPS** juos perskaičiuoja pompai. Didžiausia reikšmė, kurią galite nustatyti, priklauso nuo pompos ir nuo koncentracijos: su U100 insulinu Nano 200U pompa priima iki 40 V per valandą ir 180 V per parą.
+
+Jei naudojate U200 insuliną ir šias reikšmes nustatėte **AAPS** 4.0.1 arba senesnėje versijoje: pompa sustodavo tik pasiekusi dvigubai didesnę reikšmę, nei buvote nustatę. Dabar ji sustoja pasiekusi tą reikšmę, kurią matote. Patikrinkite, ar abi reikšmės vis dar atitinka jūsų poreikius.
+
 #### Skenuoti, jei kyla ryšio klaida
 
 ***Numatyta: išjungta.***
@@ -220,7 +224,7 @@ Kai rezervuaras aptinkamas ir užpildomas, atsiranda mygtukas **Toliau**. Paspau
 
 #### Insulino pasirinkimas
 
-Šis žingsnis rodomas tik tada, jei **AAPS** nustatėte daugiau nei vieną insuliną. Pasirinkite insuliną, kuriuo pildote rezervuarą. Po aktyvavimo **AAPS** su šiuo insulinu atlieka profilio keitimą.
+Šis žingsnis rodomas tik tada, jei **AAPS** nustatėte daugiau nei vieną insuliną. Pasirinkite insuliną, kuriuo pildote rezervuarą, tada spauskite **Toliau**. Jei pasirinkote kitą insuliną nei dabar naudojamas, **AAPS** perjungia į jį dabar, prieš pildymą (prime). Jei **AAPS** negali perjungti insulino, vedlys lieka šiame žingsnyje, o pranešimas paaiškina priežastį.
 
 #### Pompos pildymas (prime)
 
@@ -262,6 +266,8 @@ Išskyrus **Rasti pompą**, aukščiau pateiktos aktyvavimo ekrano kopijos yra i
 ```
 
 Jame rodoma, kiek vienetų insulino liko rezervuare. Spauskite **OK**, kad grįžtumėte į pompos ekraną.
+
+Jei aktyvavimo metu pompa pati sustabdė insulino tiekimą, šiame ekrane tai parašyta raudonai kartu su priežastimi, pavyzdžiui, *sustabdyta dėl paros limito*. Pompa yra aktyvi. Raskite priežastį, pavyzdžiui, per mažą didžiausio insulino kiekio nustatymą, tada pompos ekrane spauskite **Atstatyti aliarmus**, žr. [Atstatyti aliarmus](#nano-reset-alarms).
 
 ```{tip}
 Aktyvavę naują pompą, [eksportuokite nustatymus](../Maintenance/ExportImportSettings.md). Tada vėliau galėsite atkurti šios pompos sesiją, pavyzdžiui, naujame telefone.

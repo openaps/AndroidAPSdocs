@@ -99,10 +99,10 @@ Hvis der er valgt en **Lock type** (låsetype) under **Settings** > **Security a
 
 Hvad den viser:
 
-- **BS-cirklen** fra oversigten: glukoseværdien, delta, målingens alder og tendensen. Pilen for loop-tilstand og SMB-mærket er på ringen, som på telefonen. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
+- **BS-cirklen** fra oversigten: glukoseværdien, delta, målingens alder og tendensen. Pilen for loop-tilstand og SMB-mærket er på ringen, som på telefonen. SMB-mærket er en lille trekant. Det er udfyldt, når den seneste loop-kørsel tillod SMB. Det er kun et omrids, når loop-kørslen ikke tillod SMB, f.eks. ved et højt midlertidigt mål. Der er ingen trekant, når SMB er slået fra. Se årsagerne under [SMB-trekanten](#aaps-screens-smb-triangle) på hovedskærmen på telefonen.
 - **IOB** og **COB** under cirklen. Kulhydrater, du har indtastet til et senere tidspunkt, vises på pladsen for navnet **COB**, f.eks. »32 g senere«.
 - **Insulin nu**: én linje for, hvad loopet gør med insulin nu. Den viser den midlertidige basal i % og den seneste SMB. Mens loopet ikke kører (suspenderet, afbrudt eller deaktiveret), viser den den resterende tid. For en tilstand uden sluttidspunkt viser den tilstandens navn.
-- **To sidebjælker** ved skærmens kant. Som standard viser den venstre bjælke batteriet på telefonen med **AAPS**, og den højre bjælke viser den insulin, der er tilbage i reservoiret. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
+- **To sidebjælker** ved skærmens kant. Som standard viser den venstre bjælke batteriet på telefonen med **AAPS**, og den højre bjælke viser den insulin, der er tilbage i reservoiret. Du kan ændre, hvad hver bjælke viser, f.eks. til din målværdi, se [Sidebjælker](#wearos-overview-watchface-side-bars).
 
 Et tryk åbner den tilhørende skærm i urappen:
 
@@ -120,27 +120,27 @@ Det er de tryk, der gælder, når **Komplikation: handling ved tryk** står på 
 
 **Sidebjælker.** Tryk længe på urskiven, tryk på **Tilpas**, og vælg en datakilde til **Venstre for cirklen** og **Højre for cirklen**. Kun de to sidebjælker kan ændres. De andre dele af urskiven er faste.
 
-A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+En sidebjælke har et ikon over bjælken og en værdi under den. Disse datakilder passer til en sidebjælke:
 
-- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
-- **Target** of **AAPS**: your target, or the temporary target and its time left.
-- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+- **Uploader-/telefonbatteri** og **Reservoir** fra **AAPS**. Det er standardvalgene.
+- **Målværdi** fra **AAPS**: din målværdi, eller det midlertidige mål og dets resterende tid.
+- Datakilder fra uret og fra andre apps, f.eks. urets batteri, skridt eller puls.
 
-The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+Bjælken er udfyldt, når datakilden sender en værdi med et interval eller et mål, f.eks. skridtene mod dit daglige mål. En datakilde, der kun sender en tekst, viser sit ikon og sin værdi, uden en bjælke. Et tryk på en sidebjælke åbner skærmen for dens datakilde. Se [Komplikationer](#Watchfaces-complications) for datakilderne fra **AAPS**.
 
-**Target in a side bar.** Pick **Target** to see your target on the watchface.
+**Målværdi i en sidebjælke.** Vælg **Målværdi** for at se din målværdi på urskiven.
 
-| No temporary target                                                                                         | A temporary target runs                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+| Intet midlertidigt mål                                                                                    | Et midlertidigt mål kører                                                                                               |
+| --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| ![Urskive med oversigt med målværdien i højre sidebjælke](../images/wearos/overview_watchface_target.png) | ![Urskive med oversigt med et midlertidigt mål i højre sidebjælke](../images/wearos/overview_watchface_temp_target.png) |
 
-- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
-- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
-- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+- **Intet midlertidigt mål:** målikonet er over bjælken, og din målværdi er under den. Bjælken er tom.
+- **Et midlertidigt mål kører:** den resterende tid er over bjælken, på ikonets plads. Det midlertidige mål er under bjælken. Bjælken viser, hvor meget af tiden der er tilbage: den er fuld ved starten og tom ved slutningen.
+- **Et midlertidigt mål uden sluttidspunkt**, f.eks. fra en [scene](#scenes) uden varighed: bjælken er fuld, og der vises ingen tid.
 
-In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+På det andet billede er SMB-trekanten kun et omrids. Det midlertidige mål er højt, og **Aktiver SMB ved højt midlertidigt mål** er slået fra, så loopet giver ingen SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
+Et tryk på denne sidebjælke åbner [Vælgeren Midlertidigt mål](#WearOsSmartwatch-temp-target-picker). Mens **Styring fra ur** er slået fra på telefonen, åbner det hovedmenuen.
 
 **Altid tændt-skærm.** Altid tændt-skærmen viser klokkeslættet og den samme BS-cirkel, mere dæmpet, med målingen i hvid. To kontakter i urets editor til urskiver viser eller skjuler de andre dele: **Altid tændt: IOB og COB** og **Altid tændt: insulin nu**. Begge er slået til som standard. Sidebjælkerne vises ikke på altid tændt-skærmen. Målingens alder tæller op af sig selv, også mens uret sover.
 

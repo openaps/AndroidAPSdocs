@@ -60,7 +60,7 @@ UpdateAaps3204.md
 
 ## גרסה 4.0.2
 
-תאריך פרסום: XX-12-2026
+תאריך פרסום: 29-12-2026
 
 4.0.2 משנה את האופן שבו הטלפון הראשי משתמש ב-Nightscout. יש לקרוא את [הטלפון הראשי רק מעלה נתונים ל-Nightscout](#v4changes-nightscout-upload-only) לפני העדכון.
 
@@ -74,11 +74,11 @@ UpdateAaps3204.md
 **חדש**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [פני שעון של המסך הראשי](#wearos-overview-watchface): פני שעון פשוטים שנראים כמו המסך הראשי בטלפון
+  - פני השעון הם כרטיסים עם תצוגה מקדימה במסך **Wear** בטלפון ([פני השעון ש-AAPS מתקין](#wearos-aaps-v4-watchface))
+  - רכיב חדש **מכל** ([רכיבי complications](#Watchfaces-complications))
+  - הרכיב **יעד** יכול להיות [פס צדדי](#wearos-overview-watchface-side-bars) בפני השעון של המסך הראשי, עם הזמן שנותר ליעד זמני
+- Wear OS: [בורר יעד זמני](#WearOsSmartwatch-temp-target-picker) עם כל ההגדרות המוכנות של הטלפון, גם אלה שיצרתם בעצמכם. אריח יעד זמני יכול להציג את ההגדרות המוכנות שלכם @olorinmaia
 
 **שינויים**
 
@@ -105,13 +105,21 @@ UpdateAaps3204.md
   - ה[ווידג'טים](../DailyLifeWithAaps/Widgets.md) **ווידג'ט AAPS** ו**מעגל סוכר AAPS** נראים כמו אזור המצב של המסך הראשי
 - [הגדרות תצורה](#configuration-v4): כרטיס אחד לכל קטגוריה. הקשה על תוסף פותחת אותו, לחצן ההחלפה מחליף אותו @MilosKozak
 - הגדרות: באנר מודיע כאשר המצב הפשוט מסתיר הגדרות ([מצב פשוט](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS בודק את המספר הסידורי ואת הקושחה של המשאבה בזמן הצימוד @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - AAPS בודק את המספר הסידורי ואת הקושחה של המשאבה בזמן הצימוד
+  - מוצעות רק מהירויות הבולוס 1.5 יח'/דקה ו-3 יח'/דקה: במהירות גבוהה יותר המשאבה נותנת רק חלק מהבולוס. מהירות גבוהה יותר שנבחרה בעבר משתנה ל-3 יח'/דקה (#5869)
+  - בהחלפת מכל או סוללה עם סט האינפוזיה הישן יש שלב לניקוז האוויר לפני שהמשאבה חוזרת לבסיס ההדבקה (#5854)
+  - אוטומציות לפי כמות נמוכה במכל כבר לא פועלות בהפעלת האפליקציה, כל עוד הכמות עדיין לא ידועה (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - האינסולין המקסימלי לשעה וליום הוא ביחידות אינסולין, גם עם אינסולין מרוכז. לפני גרסה זו, עם U200 הפאץ' נעצר בערך כפול מזה שהוגדר
+  - אשף החלפת הפאץ' עובר לאינסולין שנבחר בשלב האינסולין, לפני התיחול
+  - פאץ' שעוצר בעצמו את מתן האינסולין במהלך ההפעלה נחשב למופעל, והמסך האחרון מציין למה הוא נעצר
 - ייצוא הגדרות באמצעות [אוטומציה](../DailyLifeWithAaps/Automations.md): הפעולה ממתינה להעלאה לענן ונכשלת כאשר מקום שנבחר נכשל @MilosKozak
 - עוזר הפרופילים: גיל מעל 18 מקבל את הפרופיל של גיל 18 (#5689) @MilosKozak
 
 **תורמים**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 רשימת השינויים המלאה: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

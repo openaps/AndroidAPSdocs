@@ -99,10 +99,10 @@ Wear OS 5 이하를 실행하는 워치가 연결되어 있는 동안에는 **�
 
 표시 내용:
 
-- 개요 화면의 **혈당 원**: 혈당 값, 증분, 측정값의 경과 시간과 추세. 휴대폰에서처럼 실행 모드 화살표와 SMB 표시가 고리 위에 있습니다. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
+- 개요 화면의 **혈당 원**: 혈당 값, 증분, 측정값의 경과 시간과 추세. 휴대폰에서처럼 실행 모드 화살표와 SMB 표시가 고리 위에 있습니다. SMB 표시는 작은 삼각형입니다. 마지막 루프 실행에서 SMB를 허용했으면 채워져 있습니다. 루프 실행에서 SMB를 허용하지 않았으면(예: 임시 목표가 높을 때) 윤곽선만 표시됩니다. SMB가 꺼져 있으면 삼각형이 없습니다. 이유는 휴대폰 메인 화면의 [SMB 삼각형](#aaps-screens-smb-triangle)을 참조하십시오.
 - 원 아래의 **IOB**와 **COB**. 나중 시간으로 입력한 탄수화물은 **COB** 이름 자리에 표시됩니다. 예: "32 g 예정".
 - **현재 인슐린 주입**: 루프가 지금 인슐린으로 무엇을 하는지 알려 주는 한 줄입니다. 임시 기저(%)와 마지막 SMB를 표시합니다. 루프가 실행되지 않는 동안(일시 중지, 연결 해제 또는 비활성화)에는 남은 시간을 표시합니다. 종료 시각이 없는 모드에서는 모드 이름을 표시합니다.
-- 화면 가장자리의 **옆 막대 두 개**. 기본적으로 왼쪽 막대는 **AAPS** 휴대폰의 배터리를, 오른쪽 막대는 레저버에 남은 인슐린을 표시합니다. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
+- 화면 가장자리의 **옆 막대 두 개**. 기본적으로 왼쪽 막대는 **AAPS** 휴대폰의 배터리를, 오른쪽 막대는 레저버에 남은 인슐린을 표시합니다. 각 막대에 표시할 내용을 바꿀 수 있습니다(예: 목표). [옆 막대](#wearos-overview-watchface-side-bars)를 참조하십시오.
 
 탭하면 워치 앱의 관련 화면이 열립니다:
 
@@ -120,27 +120,27 @@ Wear OS 5 이하를 실행하는 워치가 연결되어 있는 동안에는 **�
 
 **옆 막대.** 워치 페이스를 길게 누르고 **Customize**(맞춤설정)를 탭한 다음, **원의 왼쪽**과 **원의 오른쪽**에 사용할 데이터 소스를 고르십시오. 옆 막대 두 개만 바꿀 수 있습니다. 워치 페이스의 다른 부분은 고정되어 있습니다.
 
-A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+옆 막대에는 막대 위에 아이콘이, 막대 아래에 값이 있습니다. 다음 데이터 소스를 옆 막대에 사용할 수 있습니다:
 
-- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
-- **Target** of **AAPS**: your target, or the temporary target and its time left.
-- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+- **AAPS**의 **업로더/휴대폰 배터리**와 **레저버**. 이것이 기본값입니다.
+- **AAPS**의 **목표**: 현재 목표, 또는 임시 목표와 그 남은 시간.
+- 워치와 다른 앱의 데이터 소스(예: 워치 배터리, 걸음 수, 심박수).
 
-The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+데이터 소스가 범위나 목표가 있는 값을 보내면 막대가 채워집니다(예: 하루 목표를 향한 걸음 수). 텍스트만 보내는 데이터 소스는 막대 없이 아이콘과 값만 표시합니다. 옆 막대를 탭하면 해당 데이터 소스의 화면이 열립니다. **AAPS**의 데이터 소스는 [컴플리케이션](#Watchfaces-complications)을 참조하십시오.
 
-**Target in a side bar.** Pick **Target** to see your target on the watchface.
+**옆 막대에 목표 표시.** 워치 페이스에서 목표를 보려면 **목표**를 고르십시오.
 
-| No temporary target                                                                                         | A temporary target runs                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+| 임시 목표 없음                                                                       | 임시 목표 실행 중                                                                             |
+| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| ![오른쪽 옆 막대에 목표가 표시된 개요 워치 페이스](../images/wearos/overview_watchface_target.png) | ![오른쪽 옆 막대에 임시 목표가 표시된 개요 워치 페이스](../images/wearos/overview_watchface_temp_target.png) |
 
-- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
-- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
-- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+- **임시 목표 없음:** 막대 위에 목표 아이콘이 있고 막대 아래에 목표가 있습니다. 막대는 비어 있습니다.
+- **임시 목표 실행 중:** 막대 위의 아이콘 자리에 남은 시간이 표시됩니다. 임시 목표는 막대 아래에 있습니다. 막대는 시간이 얼마나 남았는지 보여 줍니다. 시작할 때 가득 차 있고 끝날 때 비어 있습니다.
+- **종료 시각이 없는 임시 목표**(예: 지속 시간이 없는 [장면](#scenes)에서 시작한 경우): 막대는 가득 차 있고 시간은 표시되지 않습니다.
 
-In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+두 번째 그림에서는 SMB 삼각형이 윤곽선만 표시됩니다. 임시 목표가 높고 **높은 임시 목표에서 SMB 활성화**가 꺼져 있으므로 루프는 SMB를 주입하지 않습니다.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
+이 옆 막대를 탭하면 [임시 목표 선택 화면](#WearOsSmartwatch-temp-target-picker)이 열립니다. 휴대폰에서 **워치 제어**가 꺼져 있는 동안에는 메인 메뉴가 열립니다.
 
 **상시 표시 화면.** 상시 표시 화면에는 시간과 같은 혈당 원이 더 어둡게 표시되며, 측정값은 흰색입니다. 워치 페이스 편집기의 스위치 두 개로 다른 부분을 표시하거나 숨깁니다: **상시 표시: IOB와 COB**와 **상시 표시: 현재 인슐린 주입**. 둘 다 기본적으로 켜져 있습니다. 옆 막대는 상시 표시 화면에 표시되지 않습니다. 측정값의 경과 시간은 워치가 절전 상태일 때도 저절로 올라갑니다.
 

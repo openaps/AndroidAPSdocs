@@ -191,6 +191,8 @@ If the file selected a pump that this version of **AAPS** does not have, **AAPS*
 
 14. Tubeless pumps (Omnipod and Medtrum) users only - if you ticked **Also replace pump settings** and your **Preferences** were not backed up from the same pod you are currently using, you will need to start a new pod to begin insulin delivery.
 
+If the old phone was the master of **AAPSClient** phones: the list of clients is not in the settings file. Add each client again on the new phone and pair it again, see [Master ↔ Client control](#client_master_master_setup).
+
 **Troubleshooting:** if you are unable to get an active profile set from the **AAPS** main screen, open the **menu** (☰) in the top left > **Configuration** > **Pump** > switch to **Virtual Pump** > then switch back to your pump type
 
 (ExportImportSettings-import-from-aaps-3)=

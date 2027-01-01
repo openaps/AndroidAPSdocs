@@ -1,4 +1,6 @@
-# OtoAyar eklentisi nasıl kullanılır?
+(how-to-use-autotune-plugin)=
+
+# OtoAyar
 
 OtoAyar eklentisi, OpenAPS autotune algoritmasının AAPS içindeki bir uygulamasıdır. Son AAPS geçmişinizi inceleyerek bazal oranlarınız, İDF ve karbonhidrat oranınız için düzeltmeler önerir.
 

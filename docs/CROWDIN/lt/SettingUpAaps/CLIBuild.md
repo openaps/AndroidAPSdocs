@@ -1,4 +1,6 @@
-# Kūrimo instrukcijos naudojant komandinę eilutę
+(build-instructions-for-the-command-line)=
+
+# Kūrimas komandine eilute
 
 ```{admonition} For users familiar with the command-line and git
 :class: note

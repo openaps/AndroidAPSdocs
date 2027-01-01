@@ -70,7 +70,7 @@ When the valid time range is shorter than 4 hours, the button is also hidden for
 The **Device Selection** toggles decide where each QuickWizard appears:
 
 - **Show on Phone** — it appears in the **[Treatments](../Maintenance/V4Changes.md) sheet** (with the calculated dose shown right on the button). A QuickWizard shown on the phone can also be **pinned as a quick-action button on the overview**: open *Configure QuickLaunch* (the ⚙ on the [QuickLaunch](QuickLaunch.md) toolbar) and add it from the **Quick Wizard** category.
-- **Show on Watch** — it appears on the **Wear OS QuickWizard tile** (swipe to it in the watch's tile carousel, then tap a button to run it — just like the [Scene tile](#scenes-from-watch)).
+- **Show on Watch** — it appears on the **Wear OS QuickWizard tile** (swipe to it in the watch's tile carousel, then tap a button to run it — just like the [Scene tile](#scenes-from-watch)). From **AAPS** 4.0.3 it is also at the top of the [Treatments list](#WearOsSmartwatch-treatments-list) in the watch's main menu.
 
 ```{admonition} Don't see Device Selection?
 :class: note

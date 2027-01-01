@@ -1,4 +1,6 @@
-# Slik bruker du Autotune-pluginen
+(how-to-use-autotune-plugin)=
+
+# Autotune
 
 Autotune-pluginen er en implementering av OpenAPS-algoritmen Autotune i AAPS. Den analyserer den nylige AAPS-historikken din og foreslår justeringer av basaldosene, ISF og IK.
 

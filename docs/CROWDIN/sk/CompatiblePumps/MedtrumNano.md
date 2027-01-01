@@ -135,6 +135,10 @@ Toto nastavenie mení maximálne množstvo inzulínu, ktoré sa môže podať za
 
 Nastavte rozumnú hodnotu podľa vašej potreby inzulínu.
 
+Obe maximá sú v jednotkách inzulínu (U), aj keď používate koncentrovaný inzulín, napríklad U200. **AAPS** ich pre Patch prepočíta. Najvyššia hodnota, ktorú môžete nastaviť, závisí od Patchu a od koncentrácie: s inzulínom U100 prijme Patch Nano 200U najviac 40 U za hodinu a 180 U za deň.
+
+Ak používate inzulín U200 a tieto hodnoty ste nastavili v **AAPS** 4.0.1 alebo staršom: Patch sa zastavil až pri dvojnásobku hodnoty, ktorú ste nastavili. Teraz sa zastaví pri hodnote, ktorú vidíte. Skontrolujte, či obe hodnoty stále zodpovedajú vašim potrebám.
+
 #### Vykonať skenovanie pri chybách pripojenia
 
 ***Predvolené: Vypnuté.***
@@ -220,7 +224,7 @@ Keď je Patch rozpoznaný a naplnený, zobrazí sa tlačidlo **Ďalej**. Ťuknit
 
 #### Výber inzulínu
 
-Tento krok sa zobrazí iba vtedy, ak máte v **AAPS** nastavený viac ako jeden inzulín. Vyberte inzulín, ktorým plníte Patch. **AAPS** po aktivácii použije prepnutie profilu s týmto inzulínom.
+Tento krok sa zobrazí iba vtedy, ak máte v **AAPS** nastavený viac ako jeden inzulín. Vyberte inzulín, ktorým plníte Patch, a potom ťuknite na **Ďalej**. Ak ste vybrali iný inzulín, než je ten používaný, **AAPS** naň prepne teraz, ešte pred plnením. Ak **AAPS** nemôže prepnutie vykonať, sprievodca zostane na tomto kroku a správa vám povie prečo.
 
 #### Plnenie Patchu (prime)
 
@@ -262,6 +266,8 @@ Okrem kroku **Vyhľadať pumpu** sú snímky obrazovky aktivácie vyššie zo st
 ```
 
 Ukazuje, koľko jednotiek zostáva v Patchi. Ťuknutím na **OK** sa vrátite na obrazovku pumpy.
+
+Ak Patch počas aktivácie sám zastavil podávanie inzulínu, táto obrazovka to oznámi červenou farbou aj s dôvodom, napríklad *pozastavenie z dôvodu denného max.* Patch je aktívny. Nájdite príčinu, napríklad príliš nízke nastavenie maxima inzulínu, a potom ťuknite na **Resetovať alarmy** na obrazovke pumpy, pozrite [Resetovať alarmy](#nano-reset-alarms).
 
 ```{tip}
 Po novej aktivácii [exportujte svoje nastavenia](../Maintenance/ExportImportSettings.md). Vďaka tomu môžete túto reláciu Patchu neskôr obnoviť, napríklad v novom telefóne.

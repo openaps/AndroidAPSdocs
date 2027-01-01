@@ -60,7 +60,7 @@ WearOS 5, API рівня 34 (Android 14) має [обмеження](#BuildingAa
 
 ## Версія 4.0.2
 
-Дата випуску: XX-12-2026
+Дата випуску: 29-12-2026
 
 4.0.2 змінює те, як основний телефон використовує Nightscout. Будь ласка, прочитайте [Основний телефон лише вивантажує дані в Nightscout](#v4changes-nightscout-upload-only), перш ніж оновлюватися.
 
@@ -74,11 +74,11 @@ WearOS 5, API рівня 34 (Android 14) має [обмеження](#BuildingAa
 **Нове**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Циферблат «Огляд»](#wearos-overview-watchface): простий циферблат, схожий на огляд на телефоні
+  - Циферблати показано як картки з попереднім переглядом на екрані **Wear** телефона ([циферблат, який встановлює AAPS](#wearos-aaps-v4-watchface))
+  - Новий віджет **Резервуар** ([Віджети](#Watchfaces-complications))
+  - Віджет **Ціль** може бути [бічною смугою](#wearos-overview-watchface-side-bars) циферблата «Огляд», із часом, що залишився до кінця тимчасової цілі
+- Wear OS: [вибір тимчасової цілі](#WearOsSmartwatch-temp-target-picker) з усіма шаблонами телефона, також із тими, які ви створили самі. Плитка «Тимчасова ціль» може показувати ваші власні шаблони @olorinmaia
 
 **Змінено**
 
@@ -105,13 +105,21 @@ WearOS 5, API рівня 34 (Android 14) має [обмеження](#BuildingAa
   - [Віджети](../DailyLifeWithAaps/Widgets.md) **Віджет AAPS** і **Коло глюкози AAPS** виглядають як блок статусу на головному екрані
 - [Конфігурація](#configuration-v4): одна картка на категорію. Дотик до плагіна відкриває його, кнопка перемикання змінює його @MilosKozak
 - Налаштування: банер повідомляє, коли простий режим приховує налаштування ([Простий режим](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS перевіряє серійний номер і прошивку помпи під час спарювання @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - AAPS перевіряє серійний номер і прошивку помпи під час спарювання
+  - Доступні лише швидкості болюсу 1,5 Од/хв і 3 Од/хв: за вищої швидкості помпа вводить лише частину болюсу. Вищу швидкість, вибрану раніше, буде змінено на 3 Од/хв (#5869)
+  - Заміна резервуара або батареї зі старим інфузійним набором має крок видалення повітря, перш ніж помпу буде повернуто на основу (#5854)
+  - Автоматизації за низьким рівнем резервуара більше не спрацьовують під час запуску застосунку, поки рівень ще невідомий (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - Максимум інсуліну на годину і на добу вказано в одиницях інсуліну, також і для концентрованого інсуліну. З U200 патч раніше зупинявся лише при вдвічі більшому значенні, ніж задане
+  - Майстер заміни патча перемикає на вибраний інсулін на кроці вибору інсуліну, перед підготовкою
+  - Патч, який сам зупинив подачу інсуліну під час активації, активується, а останній екран показує, чому він її зупинив
 - Експорт налаштувань через [автоматизацію](../DailyLifeWithAaps/Automations.md): дія чекає на вивантаження в хмару і завершується помилкою, якщо експорт в одне з вибраних місць не вдався @MilosKozak
 - Помічник профілю: для віку понад 18 років використовується профіль для віку 18 років (#5689) @MilosKozak
 
 **Учасники**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 Повний список змін: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

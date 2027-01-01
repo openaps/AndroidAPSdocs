@@ -1,4 +1,6 @@
-# Μεταφορά και εγκατάσταση του AAPS στο τηλέφωνό σας
+(transferring-and-installing-aaps-on-your-smartphone)=
+
+# Μεταφορά και εγκατάσταση του AAPS
 
 Στην προηγούμενη ενότητα, [Δημιουργία του **AAPS**](../SettingUpAaps/BuildingAaps.md), δημιουργήσατε την εφαρμογή **AAPS** (ένα αρχείο .apk) σε έναν υπολογιστή.
 

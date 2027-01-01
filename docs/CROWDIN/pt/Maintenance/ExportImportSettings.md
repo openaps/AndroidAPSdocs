@@ -107,9 +107,9 @@ Para exportar ou importar definições, abra o **menu** (☰) e selecione **Manu
 (ExportImportSettings-Automating-Settings-Export)=
 ### Automatizar a exportação de definições
 
-Para automatizar as exportações das definições [(**veja Automatização**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export), abra [**Definições** > **Manutenção**](#preferences-maintenance-settings), expanda **Exportação de definições sem intervenção** e ligue **Ativar exportação automática das definições**.
+Para automatizar as exportações das definições [(**veja Automatização**)](#automating-preference-settings-export), abra [**Definições** > **Manutenção**](#preferences-maintenance-settings), expanda **Exportação de definições sem intervenção** e ligue **Ativar exportação automática das definições**.
 
-Agora pode configurar a [Automatização](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) para exportar as definições, com regularidade (_por exemplo_, todas as semanas) ou depois de uma mudança de Pod.
+Agora pode configurar a [Automatização](#automating-preference-settings-export) para exportar as definições, com regularidade (_por exemplo_, todas as semanas) ou depois de uma mudança de Pod.
 
 _**Nota:** ao importar definições, é sempre preciso introduzir a senha mestre do AAPS!_
 
@@ -189,6 +189,20 @@ Se o ficheiro selecionou uma bomba que esta versão do **AAPS** não tem, o **AA
 14. Apenas para utilizadores de bombas sem tubo (Omnipod e Medtrum): se marcou **Substituir também as definições da bomba** e as suas **Preferências** não foram guardadas com o mesmo Pod que está a usar agora, terá de iniciar um novo Pod para começar a administrar insulina.
 
 **Resolução de problemas:** se não conseguir ativar um perfil a partir do ecrã principal do **AAPS**, abra o **menu** (☰) no canto superior esquerdo > **Configuração** > **Bomba** > mude para **Bomba virtual** > depois volte a mudar para o seu tipo de bomba
+
+(ExportImportSettings-import-from-aaps-3)=
+
+### Importar um ficheiro de definições do AAPS 3.x
+
+Pode importar um ficheiro de definições exportado do **AAPS** 3.3 ou 3.4 com os mesmos passos. O ficheiro tem de ser uma exportação encriptada (protegida com a sua senha mestre).
+
+- Na lista de ficheiros, o **AAPS** avisa que o ficheiro vem de uma versão principal diferente. Isto é normal: verifique as suas definições depois da importação.
+- As definições que mudaram de nome no **AAPS** v4 são convertidas quando toca em **OK**. Antes disso, nada é alterado.
+- O número de definições mostrado em **Aplicar as definições importadas?** pode ser inferior ao número de definições que são realmente alteradas.
+- Os seus perfis, os plugins selecionados em **Configuração**, os seus objetivos e o modo do loop são importados. Se usava o plugin **FSI Dinâmico**, o **AAPS** seleciona **SMB** e liga o **FSI Dinâmico**.
+- A sua insulina não é importada. Depois da importação, verifique a insulina marcada como **ATIVO** em **Gerir → Definições de insulina**, veja [A insulina em uso não pode ser editada](#v4changes-active-insulin).
+- Um ficheiro do **AAPS** 3.3 ainda contém o antigo início de sessão do Tidepool. Este é removido, e tem de [iniciar sessão no Tidepool](../SettingUpAaps/Tidepool.md) outra vez.
+- As definições que pertencem a este telefone, como o ponto até onde chegou a sincronização com o Nightscout, o xDrip+ ou o Tidepool, nunca são importadas. As definições que esta versão do **AAPS** não conhece são ignoradas.
 
 ### Nota para utilizadores da Dana RS
 

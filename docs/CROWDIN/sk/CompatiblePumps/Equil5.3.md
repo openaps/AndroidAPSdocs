@@ -53,7 +53,9 @@ Nastavenia Equil otvoríte tlačidlom **Nastavenia** na karte **Equil** alebo ik
 * **Upozornenie na nízky stav batérie**: upozorní vás, keď je batéria pumpy slabá.
 * **Upozornenie na nízky stav zásobníka**: upozorní vás, keď je v zásobníku málo inzulínu.
 * **Tón výstrahy**: ako vás pumpa upozorní: **Stíšiť**, **Iba vibrovať**, **Iba zvuky** alebo **Vibrácie a zvuky**.
-* **Rýchlosť bolusu**: ako rýchlo sa bolus podá: **1,5 J/min (štandard)**, **3 J/min**, **6 J/min** alebo **12 J/min**. Rýchlejšie dávkovanie bolusu môže viesť k častejším alarmom oklúzie.
+* **Rýchlosť bolusu**: ako rýchlo sa bolus podá: **1,5 U/min (štandard)** alebo **3 U/min**. Rýchlejší bolus môže viesť k častejším alarmom oklúzie.
+
+  Od **AAPS** 4.0.2 sa rýchlosti 6 U/min a 12 U/min už neponúkajú. Testy na skutočnej pumpe ukázali, že pri týchto rýchlostiach podá pumpa iba časť bolusu. Ak ste mali niektorú z nich zvolenú, **AAPS** sám nastaví rýchlosť na **3 U/min**.
 
 ![Voľby Rýchlosť bolusu v nastaveniach Equil](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ Keď je pumpa spárovaná, obrazovka pumpy ukazuje tieto tlačidlá:
 * **Pozastaviť** / **Obnoviť podávanie inzulínu**: zastaví alebo znova spustí podávanie inzulínu.
 * **Vymeniť zásobník**: prevedie vás odpojením pumpy, vložením nového zásobníka (a v prípade potreby novej batérie), plnením a opätovným pripojením. Prvý krok sa pýta: *Zavediete aj nový infúzny set (základňu a kanylu)?*
   * **Áno, nový infúzny set**: zvolíte miesto, kanyla sa naplní a **AAPS** zaznamená výmenu inzulínu aj výmenu kanyly.
-  * **Nie, iba zásobník alebo batériu**: kanyla sa nenaplní a **AAPS** zaznamená iba výmenu inzulínu.
+  * **Nie, iba zásobník alebo batériu**: kanyla sa nenaplní a **AAPS** zaznamená iba výmenu inzulínu. Od **AAPS** 4.0.2 má sprievodca krok **Odstrániť vzduch**, skôr než pumpu vrátite na základňu: ihla pumpy je po výmene prázdna. Pumpa **nesmie** byť na svojej základni. Stláčajte **Odstrániť vzduch**, kým sa na hrote ihly neobjaví kvapka inzulínu, a potom stlačte **Ďalej**. Ak je tam kvapka už po naplnení, stlačte rovno **Ďalej**.
 
   Po výmene zásobníka sa ako stav batérie zobrazuje **-**, kým ho **AAPS** znova nenačíta z pumpy.
 

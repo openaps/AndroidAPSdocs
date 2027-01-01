@@ -53,7 +53,9 @@ Ouvrez les paramètres Equil avec **Paramètres** sur la carte **Equil**, ou ave
 * **Alarme batterie faible** : vous avertit quand la pile de la pompe est faible.
 * **Alerte réservoir bas** : vous avertit quand il reste peu d'insuline dans le réservoir.
 * **Son d'alerte** : comment la pompe vous alerte : **Muet**, **Vibreur uniquement**, **Son uniquement** ou **Son et vibreur**.
-* **Vitesse du bolus** : la vitesse à laquelle un bolus est délivré : **1,5 U/min (standard)**, **3 U/min**, **6 U/min** ou **12 U/min**. Un bolus plus rapide peut donner plus d'alarmes d'occlusion.
+* **Vitesse du bolus** : la vitesse à laquelle un bolus est délivré : **1,5 U/min (standard)** ou **3 U/min**. Un bolus plus rapide peut donner plus d'alarmes d'occlusion.
+
+  Depuis **AAPS** 4.0.2, les vitesses 6 U/min et 12 U/min ne sont plus proposées. Des tests sur une vraie pompe ont montré que la pompe ne délivre qu'une partie du bolus à ces vitesses. Si vous aviez choisi l'une d'elles, **AAPS** règle de lui-même la vitesse sur **3 U/min**.
 
 ![Les choix de Vitesse du bolus dans les paramètres Equil](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ Une fois la pompe appairée, l'écran de la pompe affiche ces boutons :
 * **Suspendre** / **Reprendre l'injection** : arrête ou redémarre l'injection d'insuline.
 * **Changer le réservoir** : vous guide pour détacher la pompe, mettre un nouveau réservoir (et, si besoin, une nouvelle pile), amorcer et la rattacher. La première étape demande *Allez-vous également mettre un nouveau set de perfusion (plaque de base et canule) ?*
   * **Oui, un nouvel ensemble de perfusion** : vous choisissez le site, la canule est amorcée, et **AAPS** enregistre un changement d'insuline et un changement de canule.
-  * **Non, uniquement le réservoir ou la batterie** : la canule n'est pas amorcée et **AAPS** enregistre seulement un changement d'insuline.
+  * **Non, uniquement le réservoir ou la batterie** : la canule n'est pas amorcée et **AAPS** enregistre seulement un changement d'insuline. Depuis **AAPS** 4.0.2, l'assistant a une étape **Purger l'air** avant que vous remettiez la pompe sur la plaque de base : l'aiguille de la pompe est vide après le changement. La pompe ne doit **pas** être sur sa plaque de base. Appuyez sur **Purger l'air** jusqu'à ce qu'une goutte d'insuline apparaisse au bout de l'aiguille, puis appuyez sur **Suivant**. S'il y a déjà une goutte après le remplissage, appuyez directement sur **Suivant**.
 
   Après un changement de réservoir, le niveau de pile affiche **-** jusqu'à ce qu'**AAPS** le relise dans la pompe.
 

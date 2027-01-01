@@ -135,6 +135,10 @@ Den här inställningen ändrar den största mängd insulin som kan ges under en
 
 Ställ in ett rimligt värde utifrån ditt insulinbehov.
 
+Båda maxvärdena anges i insulinenheter (U), även när du använder ett koncentrerat insulin som U200. **AAPS** räknar om dem för podden. Det högsta värdet som du kan ställa in beror på podden och på koncentrationen: med U100-insulin tar en Nano 200U-pod emot upp till 40 U per timme och 180 U per dag.
+
+Om du använder U200-insulin och har ställt in dessa värden i **AAPS** 4.0.1 eller äldre: podden stoppade först vid dubbla värdet mot det du hade ställt in. Nu stoppar den vid värdet som du ser. Kontrollera att båda värdena fortfarande passar dina behov.
+
 #### Skanna vid anslutningsfel
 
 ***Standard: Av.***
@@ -220,7 +224,7 @@ När podden har upptäckts och fyllts visas knappen **Nästa**. Tryck på den.
 
 #### Välj insulin
 
-Det här steget visas bara om du har ställt in mer än ett insulin i **AAPS**. Välj det insulin som du fyller podden med. **AAPS** gör ett profilbyte med detta insulin efter aktiveringen.
+Det här steget visas bara om du har ställt in mer än ett insulin i **AAPS**. Välj det insulin som du fyller podden med och tryck sedan på **Nästa**. Om du valde ett annat insulin än det som används byter **AAPS** till det nu, före förfyllningen. Om **AAPS** inte kan göra bytet stannar guiden på det här steget, och ett meddelande talar om varför.
 
 #### Förfyll podden
 
@@ -262,6 +266,8 @@ Förutom **Hitta pumpen** kommer skärmbilderna för aktiveringen ovan från en 
 ```
 
 Den visar hur många enheter som finns kvar i podden. Tryck på **OK** för att återgå till pumpskärmen.
+
+Om podden själv stoppade insulintillförseln under aktiveringen står det i rött på den här skärmen, med orsaken, till exempel *pausad pga max dagsdos*. Podden är aktiv. Hitta orsaken, till exempel en inställning för maximalt insulin som är för låg, och tryck sedan på **Återställ larm** på pumpskärmen, se [Återställ larm](#nano-reset-alarms).
 
 ```{tip}
 Efter en ny aktivering, [exportera dina inställningar](../Maintenance/ExportImportSettings.md). Då kan du återställa den här pod-sessionen senare, till exempel i en ny telefon.

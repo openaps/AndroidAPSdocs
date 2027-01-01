@@ -60,7 +60,7 @@ UpdateAaps3204.md
 
 ## Έκδοση 4.0.2
 
-Ημερομηνία κυκλοφορίας: XX-12-2026
+Ημερομηνία κυκλοφορίας: 29-12-2026
 
 Η 4.0.2 αλλάζει τον τρόπο με τον οποίο το κύριο τηλέφωνο χρησιμοποιεί το Nightscout. Παρακαλούμε διαβάστε το [Το κύριο τηλέφωνο μόνο ανεβάζει στο Nightscout](#v4changes-nightscout-upload-only) πριν ενημερώσετε.
 
@@ -74,11 +74,11 @@ UpdateAaps3204.md
 **Νέα**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Watchface Επισκόπησης](#wearos-overview-watchface): ένα απλό watchface που μοιάζει με την επισκόπηση στο τηλέφωνο
+  - Τα watchface είναι κάρτες με προεπισκόπηση στην οθόνη **Wear** του τηλεφώνου ([το watchface που εγκαθιστά το AAPS](#wearos-aaps-v4-watchface))
+  - Νέα επιπλοκή **Δεξαμενή** ([Επιπλοκές](#Watchfaces-complications))
+  - Η επιπλοκή **Στόχος** μπορεί να είναι [πλευρική μπάρα](#wearos-overview-watchface-side-bars) του Watchface Επισκόπησης, με τον χρόνο που απομένει σε έναν προσωρινό στόχο
+- Wear OS: μια [Επιλογή προσωρινού στόχου](#WearOsSmartwatch-temp-target-picker) με όλες τις προεπιλογές του τηλεφώνου, και με αυτές που δημιουργήσατε εσείς. Το πλακίδιο Προσωρινός στόχος μπορεί να δείχνει τις δικές σας προεπιλογές @olorinmaia
 
 **Τροποποίηση**
 
@@ -105,13 +105,21 @@ UpdateAaps3204.md
   - Τα [widgets](../DailyLifeWithAaps/Widgets.md) **AAPS widget** και **Κύκλος γλυκόζης AAPS** μοιάζουν με την περιοχή κατάστασης της κύριας οθόνης
 - [Διαμόρφωση](#configuration-v4): μία κάρτα ανά κατηγορία. Ένα πάτημα σε ένα πρόσθετο το ανοίγει, το κουμπί εναλλαγής το αλλάζει @MilosKozak
 - Ρυθμίσεις: ένα banner ενημερώνει όταν η Απλή λειτουργία κρύβει ρυθμίσεις ([Απλή λειτουργία](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): το AAPS ελέγχει τον σειριακό αριθμό και το firmware της αντλίας κατά τη σύζευξη @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - Το AAPS ελέγχει τον σειριακό αριθμό και το firmware της αντλίας κατά τη σύζευξη
+  - Προσφέρονται μόνο οι ταχύτητες bolus 1,5 U/min και 3 U/min: σε μεγαλύτερη ταχύτητα η αντλία χορηγεί μόνο ένα μέρος του bolus. Αν είχε επιλεγεί μεγαλύτερη ταχύτητα πριν, ορίζεται σε 3 U/min (#5869)
+  - Η αλλαγή δεξαμενής ή μπαταρίας με το παλιό σετ έγχυσης έχει ένα βήμα εξαέρωσης πριν η αντλία μπει ξανά στη βάση της (#5854)
+  - Οι αυτοματισμοί για χαμηλή στάθμη δεξαμενής δεν εκτελούνται πια στην εκκίνηση της εφαρμογής, όσο η στάθμη δεν είναι ακόμα γνωστή (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - Η ωριαία και η ημερήσια μέγιστη ινσουλίνη είναι σε μονάδες ινσουλίνης, και με συμπυκνωμένη ινσουλίνη. Με U200, πριν από αυτή την έκδοση, το patch σταματούσε στη διπλάσια τιμή
+  - Ο οδηγός αλλαγής patch αλλάζει στην επιλεγμένη ινσουλίνη στο βήμα ινσουλίνης, πριν από την πλήρωση
+  - Ένα patch που σταματά μόνο του τη χορήγηση ινσουλίνης κατά την ενεργοποίηση ενεργοποιείται, και η τελευταία οθόνη λέει γιατί σταμάτησε
 - Εξαγωγή ρυθμίσεων από τον [Αυτοματισμό](../DailyLifeWithAaps/Automations.md): η ενέργεια περιμένει το ανέβασμα στο cloud και αποτυγχάνει όταν αποτύχει μια επιλεγμένη θέση @MilosKozak
 - Βοηθός ρύθμισης προφίλ: μια ηλικία πάνω από 18 παίρνει το προφίλ της ηλικίας 18 (#5689) @MilosKozak
 
 **Συνεισφέροντες**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 Πλήρης λίστα αλλαγών: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

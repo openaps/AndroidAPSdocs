@@ -205,8 +205,8 @@ AAPS leverer komplikationerne nedenfor. »Åbner« er det, et tryk gør, når **
 
 * **Basalrate** (`SHORT TEXT`, åbner *Menu*): den aktuelle basalrate.
 * **BR & IoB** (`SHORT TEXT`, åbner *Menu*): insulin om bord på første linje, basalraten på anden linje.
-* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **BR & mål** (`SHORT TEXT`, åbner *Vælgeren Midlertidigt mål*): målværdien på første linje, med den resterende tid, når et midlertidigt mål kører, og basalraten på anden linje.
+* **Målværdi** (`RANGED VALUE` / `SHORT TEXT`, åbner *Vælgeren Midlertidigt mål*): målværdien på første linje og, mens et midlertidigt mål kører, dets resterende tid på anden linje. {bdg-info}`AAPS 4.0.2+` Som måler viser den også, hvor meget tid der er tilbage af det midlertidige mål. Måleren er fuld ved starten og tom ved slutningen. Uden et midlertidigt mål er den tom. Se [Sidebjælker](#wearos-overview-watchface-side-bars) for Urskive med oversigt.
 * **BR, CoB & IoB** (`SHORT TEXT`, åbner *Menu*): basalraten på første linje, kulhydrater om bord og insulin om bord på anden linje.
 
 **Loop og telefon**
@@ -221,24 +221,24 @@ Vælgeren **Loop-tilstand**, som den åbnes fra komplikationen, hovedmenuen elle
 
 (WearOsSmartwatch-temp-target-picker)=
 
-### Temp Target picker
+### Vælgeren Midlertidigt mål
 
-{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+{bdg-info}`AAPS 4.0.2+` Vælgeren **Midlertidigt mål** er en liste over de midlertidige mål, du kan starte. Et tryk på komplikationen **BR & mål** eller **Målværdi** åbner den. Det gør **Midlertidigt mål** i hovedmenuen, **Midl. mål** i feltet Handlinger og **Forvalg** i feltet Midlertidigt mål også. Før 4.0.2 åbnede de dialogen for et brugerdefineret midlertidigt mål.
 
-| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+| Et midlertidigt mål kører                                                                                                              | Forvalg, du har lavet på telefonen                                                                                                                |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Vælgeren Midlertidigt mål med det kørende midlertidige mål, Annuller og det første forvalg](../images/wearos/temp_target_picker.png) | ![Vælgeren Midlertidigt mål med to af brugerens forvalg og Brugerdefineret midlertidigt mål](../images/wearos/temp_target_picker_own_presets.png) |
 
-* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
-* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
-* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
-* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+* **Øverst** vises den målværdi, der bruges nu, med dens enhed. For et midlertidigt mål med en sluttid vises den resterende tid også. Et sceneikon ved siden af tiden betyder, at den aktive [scene](#scenes-from-watch) har sat målværdien.
+* **Annuller** stopper det kørende midlertidige mål. Den vises kun, mens et midlertidigt mål kører.
+* **Telefonens forvalg**, i samme rækkefølge som på telefonen. **Spiser snart**, **Aktivitet** og **Hypo** kommer først, derefter de forvalg, du selv har lavet, med en lilla blyant. Hvert forvalg viser sin målværdi og sin varighed. Hvis du vil tilføje eller ændre et forvalg, så se [Indstilling og styring af midlertidige mål](#TempTargets-manage-v4).
+* **Brugerdefineret midlertidigt mål** åbner dialogen, hvor du selv indstiller varigheden og målværdien.
 
-A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+Et tryk på en række sender anmodningen til telefonen. Bekræft den på uret, som ved alle andre handlinger.
 
-While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+Mens en [scene](../DailyLifeWithAaps/Scenes.md) kører, afviser telefonen et nyt midlertidigt mål, undtagen **Hypo**, og uret viser telefonens besked. Se [Det kan du ikke ændre, mens en scene kører](#scenes-locks).
 
-The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
+Uret får listen over forvalg fra telefonen. En telefon med en **AAPS**, der er ældre end 4.0.2, sender ingen liste. Vælgeren viser så de tre faste forvalg **Spiser**, **Aktivitet** og **Hypo**, uden målværdi og varighed, og ingen af de forvalg, du selv har lavet.
 
 (WearOsSmartwatch-complication-settings)=
 
@@ -304,14 +304,14 @@ Genveje til dialogerne i **AAPS**-ur-appen. Vælg op til fire af disse i feltets
 * **Insulin**: en bolus, indtastet i enheder
 * **Kulhydrater**: kulhydrater, også forlængede kulhydrater. En **negativ** mængde accepteres, ned til dine aktuelle COB, for at rette kulhydrater, du har indtastet tidligere. Fjernede kulhydrater vises på urets BS-graf.
 * **Forlængede kulhydrater**: forlængede kulhydrater
-* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
+* **Midl. mål**: [Vælgeren Midlertidigt mål](#WearOsSmartwatch-temp-target-picker), med telefonens forvalg og et brugerdefineret midlertidigt mål. Før **AAPS** 4.0.2 åbnede den dialogen for en selvvalgt målværdi og varighed.
 * **Profilskift**: et profilskift med procent, tidsforskydning og varighed
 
 ![Indstillinger for feltet Handlinger: én post pr. plads](../images/wearos/tiles/tile_settings_actions.png)
 
 Dialogerne, som knapperne åbner. Stryg fra højre mod venstre for at komme til næste side i en dialog, og tryk på fluebenet på sidste side for at sende anmodningen til telefonen:
 
-| Behandl                                                                              | Insulin                                                       | Kulhydrater                                                   | Forlængede kulhydrater                                                         | Custom temp target                                                                            | Profilskift                                                                 |
+| Behandl                                                                              | Insulin                                                       | Kulhydrater                                                   | Forlængede kulhydrater                                                         | Brugerdefineret midlertidigt mål                                                              | Profilskift                                                                 |
 | ------------------------------------------------------------------------------------ | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | ![Dialogen Behandling, siden insulin](../images/wearos/dialogs/dialog_treatment.png) | ![Insulindialog](../images/wearos/dialogs/dialog_insulin.png) | ![Kulhydratdialog](../images/wearos/dialogs/dialog_carbs.png) | ![Dialogen Forlængede kulhydrater](../images/wearos/dialogs/dialog_ecarbs.png) | ![Dialogen Midlertidigt mål, siden varighed](../images/wearos/dialogs/dialog_temp_target.png) | ![Dialogen Profilskift](../images/wearos/dialogs/dialog_profile_switch.png) |
 
@@ -329,9 +329,9 @@ Midlertidige mål fra telefonens forvalg. Indstil varighed og målværdi for hve
 * **Spiser**: spiser snart, en lavere målværdi, så der er mere insulin om bord ved måltidet
 * **Hypo**: en højere målværdi under behandling af en hypo
 * **Manuel**: en selvvalgt målværdi og varighed
-* **Cancel**: stops the running temporary target
-* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
-* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
+* **Annuller**: stopper det kørende midlertidige mål
+* **Forvalg** {bdg-info}`AAPS 4.0.2+`: åbner [Vælgeren Midlertidigt mål](#WearOsSmartwatch-temp-target-picker) med alle telefonens forvalg.
+* **De forvalg, du har lavet på telefonen** {bdg-info}`AAPS 4.0.2+`: hvert af dem kan få en plads i feltet. Pladsen viser forvalgets navn og en lilla blyant. Når du sletter et forvalg på telefonen, bliver dets plads i feltet tom, og feltets indstillinger viser **Ikke tilgængelig** for den plads.
 
 ### Feltet Hurtigbolus
 

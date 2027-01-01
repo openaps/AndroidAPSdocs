@@ -99,10 +99,10 @@ Om ett **Lock type** (låstyp) är inställt under **Settings** (Inställningar)
 
 Vad den visar:
 
-- **BG-cirkeln** från huvudskärmen: glukosvärdet, delta, värdets ålder och trenden. Pilen för körläget och SMB-märket finns på ringen, som på telefonen. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
+- **BG-cirkeln** från huvudskärmen: glukosvärdet, delta, värdets ålder och trenden. Pilen för körläget och SMB-märket finns på ringen, som på telefonen. SMB-märket är en liten triangel. Det är fyllt när den senaste loopkörningen tillät SMB. Det har bara kontur när loopkörningen inte tillät SMB, till exempel vid ett högt tillfälligt målvärde. Det finns ingen triangel när SMB är av. Orsakerna står under [SMB-triangeln](#aaps-screens-smb-triangle) för huvudskärmen på telefonen.
 - **IOB** och **COB** under cirkeln. Kolhydrater som du har angett för en senare tid visas på platsen för namnet **COB**, till exempel ”32 g senare”.
 - **Insulin nu**: en rad för vad loopen gör med insulin just nu. Den visar den tillfälliga basalen i % och den senaste SMB:n. Medan loopen inte körs (pausad, frånkopplad eller inaktiverad) visar den tiden som är kvar. För ett läge utan slut visar den lägets namn.
-- **Två sidofält** vid skärmens kant. Som standard visar det vänstra fältet batteriet i telefonen med **AAPS** och det högra fältet insulinet som är kvar i reservoaren. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
+- **Två sidofält** vid skärmens kant. Som standard visar det vänstra fältet batteriet i telefonen med **AAPS** och det högra fältet insulinet som är kvar i reservoaren. Du kan ändra vad varje fält visar, till exempel till ditt målvärde, se [Sidofält](#wearos-overview-watchface-side-bars).
 
 Ett tryck öppnar den skärm i klockappen som hör till:
 
@@ -120,27 +120,27 @@ Det här är trycken när **Tryckåtgärd för komplikation** är kvar på **Sta
 
 **Sidofält.** Tryck länge på urtavlan, tryck på **Anpassa** och välj en datakälla för **Vänster om cirkeln** och **Höger om cirkeln**. Bara de två sidofälten kan ändras. De andra delarna av urtavlan är fasta.
 
-A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+Ett sidofält har en ikon ovanför fältet och ett värde under det. De här datakällorna passar för ett sidofält:
 
-- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
-- **Target** of **AAPS**: your target, or the temporary target and its time left.
-- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+- **Uppladdare/telefonbatteri** och **Reservoar** från **AAPS**. De är standard.
+- **Mål** från **AAPS**: ditt målvärde, eller det tillfälliga målvärdet och dess återstående tid.
+- Datakällor från klockan och från andra appar, till exempel klockans batteri, steg eller puls.
 
-The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+Fältet är fyllt när datakällan skickar ett värde med ett intervall eller ett mål, till exempel stegen mot ditt dagliga mål. En datakälla som bara skickar en text visar sin ikon och sitt värde, utan fält. Ett tryck på ett sidofält öppnar skärmen för dess datakälla. För datakällorna från **AAPS**, se [Komplikationer](#Watchfaces-complications).
 
-**Target in a side bar.** Pick **Target** to see your target on the watchface.
+**Målvärdet i ett sidofält.** Välj **Mål** för att se ditt målvärde på urtavlan.
 
-| No temporary target                                                                                         | A temporary target runs                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+| Inget tillfälligt målvärde                                                                             | Ett tillfälligt målvärde är aktivt                                                                                         |
+| ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| ![Urtavla med översikt med målvärdet i höger sidofält](../images/wearos/overview_watchface_target.png) | ![Urtavla med översikt med ett tillfälligt målvärde i höger sidofält](../images/wearos/overview_watchface_temp_target.png) |
 
-- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
-- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
-- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+- **Inget tillfälligt målvärde:** målikonen är ovanför fältet och ditt målvärde är under det. Fältet är tomt.
+- **Ett tillfälligt målvärde är aktivt:** återstående tid står ovanför fältet, på ikonens plats. Det tillfälliga målvärdet står under fältet. Fältet visar hur mycket av tiden som är kvar: det är fullt i början och tomt i slutet.
+- **Ett tillfälligt målvärde utan slut**, till exempel från en [scen](#scenes) utan varaktighet: fältet är fullt och ingen tid visas.
 
-In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+På den andra bilden har SMB-triangeln bara kontur. Det tillfälliga målvärdet är högt och **Aktivera SMB vid högt tillfälligt målvärde** är av, så loopen ger ingen SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
+Ett tryck på det här sidofältet öppnar [Väljaren Tillfälligt målvärde](#WearOsSmartwatch-temp-target-picker). Medan **Kontrollera från Wear-klocka** är av på telefonen öppnar det huvudmenyn.
 
 **Alltid på-skärm.** Alltid på-skärmen visar tiden och samma BG-cirkel, nedtonad, med värdet i vitt. Två reglage i redigeraren för urtavlor visar eller döljer de andra delarna: **Alltid på: IOB och COB** och **Alltid på: insulin nu**. Båda är på som standard. Sidofälten visas inte på Alltid på-skärmen. Värdets ålder räknar upp av sig själv, även medan klockan sover.
 

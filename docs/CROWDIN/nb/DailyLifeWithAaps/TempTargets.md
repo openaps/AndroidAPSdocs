@@ -140,7 +140,7 @@ Du kan også sette et midlertidig mål uten å åpne denne skjermen:
 
 - med **bryterne for midlertidig mål i Karbo-dialogen** — se [nedenfor](#TempTargets-carbs-dialog),
 - med en **knapp for en forhåndsinnstilling på [Hurtigstart-verktøylinjen](QuickLaunch.md)** — kategorien *Forhåndsinnstilte midlertidig mål* i *Konfigurer Hurtigstart* gir en ett-trykks-knapp for hver av forhåndsinnstillingene dine,
-- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
+- fra en **Wear OS-klokke**: [Velger for midlertidig mål](#WearOsSmartwatch-temp-target-picker) viser alle forhåndsinnstillingene dine, og [Midlertidig mål-flisen](#WearOsSmartwatch-wear-os-tiles) har knapper for dem du bruker mest,
 - fra en paret **klient** — se [Hovedenhet ↔ klientstyring](../RemoteFeatures/ClientMasterControl.md),
 - som en del av en **[scene](Scenes.md)** (handlingen *Midlertidig mål*), eller
 - fra en **Automasjon**-regel (*Start midlertidig mål* / *Avbryt midlertidig mål*).

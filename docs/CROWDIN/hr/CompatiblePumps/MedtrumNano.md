@@ -135,6 +135,10 @@ Ova postavka mijenja najveću količinu inzulina koja se može isporučiti u jed
 
 Postavite razumnu vrijednost prema svojim potrebama za inzulinom.
 
+Oba su maksimuma u jedinicama inzulina (J), i kada koristite koncentrirani inzulin kao što je U200. **AAPS** ih preračunava za pumpu. Najveća vrijednost koju možete postaviti ovisi o pumpi i o koncentraciji: s inzulinom U100 pumpa Nano 200U prihvaća do 40 J na sat i 180 J na dan.
+
+Ako koristite inzulin U200 i ove ste vrijednosti postavili u **AAPS-u** 4.0.1 ili starijem: pumpa se zaustavljala tek na dvostruko većoj vrijednosti od one koju ste postavili. Sada se zaustavlja na vrijednosti koju vidite. Provjerite odgovaraju li obje vrijednosti i dalje vašim potrebama.
+
 #### Skeniraj pri pogrešci veze
 
 ***Zadano: isključeno.***
@@ -220,7 +224,7 @@ Kada je patch prepoznat i napunjen, pojavljuje se gumb **Sljedeći**. Dodirnite 
 
 #### Odaberi inzulin
 
-Ovaj se korak pojavljuje samo ako u **AAPS-u** imate postavljeno više od jednog inzulina. Odaberite inzulin kojim punite pumpu. **AAPS** nakon aktivacije primjenjuje zamjenu profila s ovim inzulinom.
+Ovaj se korak pojavljuje samo ako u **AAPS-u** imate postavljeno više od jednog inzulina. Odaberite inzulin kojim punite pumpu, a zatim dodirnite **Sljedeći**. Ako ste odabrali drugi inzulin, a ne onaj koji se koristi, **AAPS** sada prebacuje na njega, prije punjenja igle. Ako **AAPS** ne može izvršiti prebacivanje, čarobnjak ostaje na ovom koraku, a poruka objašnjava zašto.
 
 #### Punjenje igle
 
@@ -262,6 +266,8 @@ Osim koraka **Pronađi pumpu**, gornje snimke zaslona aktivacije su iz starije v
 ```
 
 Prikazuje koliko je jedinica ostalo u pumpi. Dodirnite **U redu** za povratak na zaslon pumpe.
+
+Ako je pumpa tijekom aktivacije sama zaustavila isporuku inzulina, ovaj zaslon to prikazuje crvenom bojom, s razlogom, na primjer *suspendirano zbog dnevnog maksimuma*. Pumpa je aktivna. Pronađite uzrok, na primjer prenisku postavku maksimalnog inzulina, a zatim dodirnite **Resetiraj alarme** na zaslonu pumpe, pogledajte [Resetiraj alarme](#nano-reset-alarms).
 
 ```{tip}
 Nakon nove aktivacije [izvezite svoje postavke](../Maintenance/ExportImportSettings.md). Tako kasnije možete vratiti ovu sesiju pumpe, na primjer na novom telefonu.

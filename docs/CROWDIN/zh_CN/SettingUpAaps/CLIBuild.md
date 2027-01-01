@@ -1,4 +1,6 @@
-# 命令行构建说明
+(build-instructions-for-the-command-line)=
+
+# 命令行构建
 
 ```{admonition} For users familiar with the command-line and git
 :class: note

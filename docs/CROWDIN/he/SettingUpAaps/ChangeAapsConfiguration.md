@@ -1,3 +1,5 @@
+(making-changes-to-your-aaps-configuration)=
+
 # ביצוע שינויים בתצורת AAPS שלכם
 
 לאחר השלמת **[אשף ההתקנה](../SettingUpAaps/SetupWizard.md)**, אין צורך להפעיל שוב את כל האשף אם רוצים לשנות רק חלקים מתצורת **AAPS**.

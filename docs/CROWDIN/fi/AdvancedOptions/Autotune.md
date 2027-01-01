@@ -1,4 +1,6 @@
-# Autotune-lisäosan käyttö
+(how-to-use-autotune-plugin)=
+
+# Autotune
 
 Autotune-lisäosa on OpenAPS:n autotune-algoritmin toteutus AAPS:ssä. Se analysoi viimeaikaisen AAPS-historiasi ja ehdottaa muutoksia basaalitasoihisi, ISF-arvoosi ja hiilihydraattisuhteeseesi.
 

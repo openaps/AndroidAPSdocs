@@ -53,7 +53,9 @@ När den är vald visar kortet **Equil** två knappar, **Inställningar** och **
 * **Larm för lågt batteri**: varnar dig när pumpens batteri är lågt.
 * **Larm för låg reservoar**: varnar dig när det finns lite insulin kvar i reservoaren.
 * **Varningsljud**: hur pumpen varnar dig: **Stäng av ljudet**, **Vibrera endast**, **Endast tonen** eller **Vibration och pip**.
-* **Bolushastighet**: hur snabbt en bolus ges: **1,5 U/min (standard)**, **3 U/min**, **6 U/min** eller **12 U/min**. En snabbare bolus kan ge fler ocklusionslarm.
+* **Bolushastighet**: hur snabbt en bolus ges: **1,5 U/min (standard)** eller **3 U/min**. En snabbare bolus kan ge fler ocklusionslarm.
+
+  Från och med **AAPS** 4.0.2 erbjuds inte längre hastigheterna 6 U/min och 12 U/min. Tester på en riktig pump visade att pumpen bara ger en del av bolusen vid dessa hastigheter. Om du hade valt en av dem ändrar **AAPS** själv hastigheten till **3 U/min**.
 
 ![Valen för bolushastighet i inställningarna för Equil](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ När pumpen är parkopplad visar pumpskärmen de här knapparna:
 * **Pausa** / **Återuppta insulintillförsel**: stoppar eller startar insulinleveransen igen.
 * **Byt reservoar**: leder dig genom att ta loss pumpen, sätta i en ny reservoar (och vid behov ett nytt batteri), förfylla och sätta fast den igen. Det första steget frågar *Sätter du också på ett nytt infusionsset (bottenplatta och kanyl)?*
   * **Ja, nytt infusionsset**: du väljer plats, kanylen förfylls och **AAPS** registrerar ett insulinbyte och ett kanylbyte.
-  * **Nej, bara reservoar eller batteri**: kanylen förfylls inte och **AAPS** registrerar bara ett insulinbyte.
+  * **Nej, bara reservoar eller batteri**: kanylen förfylls inte och **AAPS** registrerar bara ett insulinbyte. Från och med **AAPS** 4.0.2 har guiden steget **Rensa luft** innan du sätter tillbaka pumpen på bottenplattan: pumpens nål är tom efter bytet. Pumpen får **inte** sitta på bottenplattan. Tryck på **Rensa luft** tills det finns en droppe insulin på nålspetsen, och tryck sedan på **Nästa**. Om det redan finns en droppe efter fyllningen trycker du direkt på **Nästa**.
 
   Efter ett reservoarbyte visar batterinivån **-** tills **AAPS** läser den från pumpen igen.
 

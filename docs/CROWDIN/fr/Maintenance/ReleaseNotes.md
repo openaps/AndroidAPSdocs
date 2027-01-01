@@ -60,7 +60,7 @@ Les versions avec un titre sont la dernière version publiée pour chaque versio
 
 ## Version 4.0.2
 
-Date de sortie : XX-12-2026
+Date de sortie : 29-12-2026
 
 La 4.0.2 change la façon dont le téléphone principal utilise Nightscout. Veuillez lire [Le téléphone principal envoie seulement vers Nightscout](#v4changes-nightscout-upload-only) avant de faire la mise à jour.
 
@@ -73,12 +73,12 @@ Le téléphone principal ne prend plus les traitements, les cibles temporaires, 
 
 **Nouveautés**
 
-- Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+- Wear OS 6 @olorinmaia @t1dude :
+  - [Cadran Aperçu](#wearos-overview-watchface) : un cadran simple qui ressemble à l'écran principal du téléphone
+  - Les cadrans sont des cartes avec un aperçu sur l'écran **Montre** du téléphone ([le cadran installé par AAPS](#wearos-aaps-v4-watchface))
+  - Nouvelle complication **Réservoir** ([Complications](#Watchfaces-complications))
+  - La complication **Cible** peut être une [barre latérale](#wearos-overview-watchface-side-bars) du Cadran Aperçu, avec le temps restant d'une cible temporaire
+- Wear OS : un [sélecteur de Cible Temp](#WearOsSmartwatch-temp-target-picker) avec tous les préréglages du téléphone, y compris ceux que vous avez créés vous-même. La tuile Cible Temp peut afficher vos propres préréglages @olorinmaia
 
 **Modifié**
 
@@ -105,13 +105,21 @@ Le téléphone principal ne prend plus les traitements, les cibles temporaires, 
   - Les [widgets](../DailyLifeWithAaps/Widgets.md) **Widget AAPS** et **Cercle de glycémie AAPS** ressemblent au bloc d'état de l'écran principal
 - [Configuration](#configuration-v4) : une carte par catégorie. Un appui sur un plugin l'ouvre, le bouton d'échange le change @MilosKozak
 - Paramètres : une bannière indique quand le mode simple masque des paramètres ([Mode simple](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md) : AAPS vérifie le numéro de série et le firmware de la pompe à l'appairage @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak :
+  - AAPS vérifie le numéro de série et le firmware de la pompe à l'appairage
+  - Seules les vitesses du bolus 1,5 U/min et 3 U/min sont proposées : à une vitesse plus rapide, la pompe ne délivre qu'une partie du bolus. Une vitesse plus rapide choisie auparavant est réglée sur 3 U/min (#5869)
+  - Un changement de réservoir ou de pile avec l'ancien set de perfusion a une étape pour purger l'air avant de remettre la pompe sur la plaque de base (#5854)
+  - Les automatisations sur un niveau bas du réservoir ne s'exécutent plus au démarrage de l'application, tant que le niveau n'est pas encore connu (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul :
+  - L'insuline maximale horaire et l'insuline maximale quotidienne sont en unités d'insuline, même avec une insuline concentrée. Avant, avec U200, le patch s'arrêtait au double de la valeur
+  - L'assistant de changement de patch passe à l'insuline choisie à l'étape de l'insuline, avant l'amorçage
+  - Un patch qui arrête de lui-même l'injection d'insuline pendant l'activation est activé, et le dernier écran dit pourquoi il s'est arrêté
 - Export des paramètres par [Automatisation](../DailyLifeWithAaps/Automations.md) : l'action attend l'envoi vers le cloud et échoue quand un emplacement choisi échoue @MilosKozak
 - Assistant Profil : un âge supérieur à 18 ans reçoit le profil de 18 ans (#5689) @MilosKozak
 
 **Contributeurs**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 Liste complète des changements : <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

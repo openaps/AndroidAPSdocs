@@ -53,7 +53,9 @@ Apri le impostazioni di Equil con **Impostazioni** sulla scheda **Equil**, oppur
 * **Allarme batteria bassa**: ti avvisa quando la batteria del micro è bassa.
 * **Allarme livello basso insulina**: ti avvisa quando l'insulina nel serbatoio è bassa.
 * **Tono di allerta**: come ti avvisa il micro: **Muto**, **Solo vibrazione**, **Solo suoneria** o **Vibrazione e suoneria**.
-* **Velocità bolo**: quanto velocemente viene erogato un bolo: **1,5 U/min (standard)**, **3 U/min**, **6 U/min** o **12 U/min**. Un bolo più veloce può causare più allarmi di occlusione.
+* **Velocità del bolo**: quanto velocemente viene erogato un bolo: **1,5 U/min (standard)** o **3 U/min**. Un bolo più veloce può causare più allarmi di occlusione.
+
+  Da **AAPS** 4.0.2 le velocità 6 U/min e 12 U/min non vengono più offerte. I test su un micro reale hanno mostrato che a queste velocità il micro eroga solo una parte del bolo. Se avevi scelto una di queste, **AAPS** imposta da solo la velocità su **3 U/min**.
 
 ![Le opzioni di Velocità bolo nelle impostazioni Equil](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ Dopo l'accoppiamento, la schermata del micro mostra questi pulsanti:
 * **Sospendi** / **Riprendi erogazione**: ferma o riavvia l'erogazione di insulina.
 * **Cambia Serbatoio**: ti guida a staccare il micro, montare un nuovo serbatoio (e, se serve, una nuova batteria), riempirlo e riattaccare il micro. Il primo passo chiede *Metterai anche un nuovo set di infusione (base e cannula)?*
   * **Sì, nuovo set di infusione**: scegli il sito, la cannula viene riempita e **AAPS** registra un cambio insulina e un cambio cannula.
-  * **No, solo serbatoio o batteria**: la cannula non viene riempita e **AAPS** registra solo un cambio insulina.
+  * **No, solo serbatoio o batteria**: la cannula non viene riempita e **AAPS** registra solo un cambio insulina. Da **AAPS** 4.0.2 la procedura guidata ha un passo **Spurga l'aria** prima che tu rimetta il micro sulla base: l'ago del micro è vuoto dopo il cambio. Il micro **non** deve essere sulla sua base. Premi **Spurga l'aria** finché non compare una goccia di insulina sulla punta dell'ago, poi premi **Avanti**. Se dopo il riempimento c'è già una goccia, premi direttamente **Avanti**.
 
   Dopo un cambio serbatoio il livello della batteria mostra **-** finché **AAPS** non lo rilegge dal micro.
 
