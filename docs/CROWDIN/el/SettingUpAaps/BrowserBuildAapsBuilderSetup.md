@@ -77,9 +77,9 @@ Your repository:<code class="aapsb-repoUrl"></code>
 
 Η εφαρμογή πρέπει να υπογραφεί με το δικό σας κλειδί. Χρησιμοποιείτε πάντα το ίδιο κλειδί. Αλλιώς, για να ενημερώσετε, πρέπει να απεγκαταστήσετε το AAPS (και να χάσετε τις ρυθμίσεις του). Επιλέξτε μία από τις δύο καρτέλες.
 
-`````{tab-set}
+```{tab-set}
 
-````{tab-item} I already have a keystore (έχω ήδη keystore)
+:::{tab-item} I already have a keystore (έχω ήδη keystore)
 Για παράδειγμα από το Android Studio (.jks).
 
 <label class="aapsb-label" for="aapsb-ksFile">Keystore file</label>
@@ -102,9 +102,9 @@ Your repository:<code class="aapsb-repoUrl"></code>
 </div>
 
 <button class="aapsb-btn" type="button" id="aapsb-haveGo">Check and continue</button> <span class="aapsb-msg" id="aapsb-haveMsg"></span>
-````
+:::  
 
-````{tab-item} Create a new key (δημιουργία νέου κλειδιού)
+:::{tab-item} Create a new key (δημιουργία νέου κλειδιού)
 Δημιουργείτε το AAPS για πρώτη φορά; Ένα νέο κλειδί δημιουργείται εδώ, στον browser σας. Δεν στέλνεται τίποτα πουθενά.
 
 <label class="aapsb-label" for="aapsb-newPass">Choose a password (at least 8 characters, no accented letters) – επιλέξτε κωδικό (τουλάχιστον 8 χαρακτήρες, χωρίς γράμματα με τόνους)</label>
@@ -130,39 +130,45 @@ Your repository:<code class="aapsb-repoUrl"></code>
 <button class="aapsb-btn" type="button" id="aapsb-downloadKs">Download backup (aaps-keystore.jks)</button>
 
 </div>
-````
+:::  
 
-`````
+```
+
 (aaps-builder-setup-step3)=
+
 ## Βήμα 3 – Δώστε το κλειδί στο αποθετήριό σας
-<span id="aapsb-s3wait">Finish step 2 first.</span>
+
+<span id="aapsb-s3wait">Ολοκληρώστε πρώτα το βήμα 2.</span>
 
 1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a>
 
-   Opens: <code class="aapsb-repoUrl"></code>
+   Ανοίγει: <code class="aapsb-repoUrl"></code>
 
-   Getting "Page not found" (404)? Ελέγξτε πρώτα ότι είστε συνδεδεμένοι στο github.com σε αυτόν τον browser: το GitHub δείχνει 404 για ιδιωτικά αποθετήρια όταν δεν είστε συνδεδεμένοι. Αλλιώς, το όνομα χρήστη ή το όνομα αποθετηρίου στο βήμα 1 δεν ταιριάζει με το αποθετήριό σας: ελέγξτε τα στο github.com και γράψτε τα στο βήμα 1.
-2. Tap "Copy name", then paste it into the small "Name" field: `KEYSTORE_SET`
+   Βλέπετε "Page not found" (404); Ελέγξτε πρώτα ότι είστε συνδεδεμένοι στο github.com σε αυτόν τον browser: το GitHub δείχνει 404 για ιδιωτικά αποθετήρια όταν δεν είστε συνδεδεμένοι. Αλλιώς, το όνομα χρήστη ή το όνομα αποθετηρίου στο βήμα 1 δεν ταιριάζει με το αποθετήριό σας: ελέγξτε τα στο github.com και γράψτε τα στο βήμα 1.
+2. Πατήστε "Copy name" και μετά επικολλήστε το στο μικρό πεδίο "Name": `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button>
+3. Πατήστε "Copy secret" και μετά επικολλήστε τον μακρύ κώδικα στο μεγάλο πλαίσιο "Secret": <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span>
 
-<button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button>
-3. Tap "Copy secret", then paste the long code into the big "Secret" box: <code id="aapsb-secretPreview"></code>
+   Το secret είναι ένας πολύ μακρύς κώδικας (χιλιάδες χαρακτήρες), ΟΧΙ η λέξη KEYSTORE_SET. Αντιγράψτε και επικολλήστε πρώτα το όνομα και μετά τον μακρύ κώδικα.
+4. Πατήστε "Add secret". Έτοιμο. Δεν χρειάζεται να το κάνετε ποτέ ξανά.
 
-<button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button>
-<span class="aapsb-msg" id="aapsb-copyMsg"></span>
-The secret is a very long code (thousands of characters), NOT the word KEYSTORE_SET. Αντιγράψτε και επικολλήστε πρώτα το όνομα και μετά τον μακρύ κώδικα. 4. Πατήστε "Add secret". Έτοιμο. Δεν χρειάζεται να το κάνετε ποτέ ξανά.
 (aaps-builder-setup-step4)=
+
 ## Βήμα 4 – Δημιουργήστε την εφαρμογή
 
 1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">Open the build page</a>
 
    Ανοίγει: <code class="aapsb-repoUrl"></code>
 
-   Βλέπετε "Page not found" (404); Ελέγξτε πρώτα ότι είστε συνδεδεμένοι στο github.com σε αυτόν τον browser: το GitHub δείχνει 404 για ιδιωτικά αποθετήρια όταν δεν είστε συνδεδεμένοι. Αλλιώς, το όνομα χρήστη ή το όνομα αποθετηρίου στο βήμα 1 δεν ταιριάζει με το αποθετήριό σας: ελέγξτε τα στο github.com και γράψτε τα στο βήμα 1. Άνοιξε αντί γι' αυτό η εφαρμογή GitHub; Πατήστε "RUN WORKFLOW", ελέγξτε την έκδοση και την παραλλαγή (variant) και πατήστε ξανά "RUN WORKFLOW". Αν η εφαρμογή δείχνει ακόμα "Nothing to see here", τραβήξτε τη λίστα προς τα κάτω για να δείτε το build σας.
+   Βλέπετε "Page not found" (404); Ελέγξτε πρώτα ότι είστε συνδεδεμένοι στο github.com σε αυτόν τον browser: το GitHub δείχνει 404 για ιδιωτικά αποθετήρια όταν δεν είστε συνδεδεμένοι. Αλλιώς, το όνομα χρήστη ή το όνομα αποθετηρίου στο βήμα 1 δεν ταιριάζει με το αποθετήριό σας: ελέγξτε τα στο github.com και γράψτε τα στο βήμα 1.
+
+   Άνοιξε αντί γι' αυτό η εφαρμογή GitHub; Πατήστε "RUN WORKFLOW", ελέγξτε την έκδοση και την παραλλαγή (variant) και πατήστε ξανά "RUN WORKFLOW". Αν η εφαρμογή δείχνει ακόμα "Nothing to see here", τραβήξτε τη λίστα προς τα κάτω για να δείτε το build σας.
 2. Αν σας ζητηθεί, πατήστε το πράσινο κουμπί για να ενεργοποιήσετε τα workflows.
-Η λίστα των workflows δείχνει δύο εγγραφές: χρησιμοποιήστε το "Build AAPS". Αγνοήστε το "AAPS Builder": περιέχει τα βήματα του build και δεν έχει κουμπί "Run workflow".
+
+   Η λίστα των workflows δείχνει δύο εγγραφές: χρησιμοποιήστε το "Build AAPS". Αγνοήστε το "AAPS Builder": περιέχει τα βήματα του build και δεν έχει κουμπί "Run workflow".
 3. Πατήστε "Run workflow" και μετά το πράσινο κουμπί "Run workflow". Το "latest" δημιουργεί την πιο νέα έκδοση του AAPS. ***συμβουλή:*** *μπορείτε να δημιουργήσετε άλλη έκδοση γράφοντας το όνομα του [tag](https://github.com/nightscout/AndroidAPS/tags) της αντί για "latest"*
 4. Περιμένετε περίπου 15–30 λεπτά. Ένα πράσινο τικ σημαίνει ότι τελείωσε.
-Θέλετε ένα email όταν τελειώσει το build; Το GitHub σας στέλνει email μόνο όταν ένα build αποτύχει. Για να παίρνετε email και όταν πετύχει: στο github.com, ανοίξτε την εικόνα του προφίλ σας → Settings → Notifications → System → Actions και αποεπιλέξτε το "Only notify for failed workflows".
+
+   Θέλετε ένα email όταν τελειώσει το build; Το GitHub σας στέλνει email μόνο όταν ένα build αποτύχει. Για να παίρνετε email και όταν πετύχει: στο github.com, ανοίξτε την εικόνα του προφίλ σας → Settings → Notifications → System → Actions και αποεπιλέξτε το "Only notify for failed workflows".
 
 ```{admonition} No "Build AAPS" / "Run workflow" button?
 :class: warning
@@ -408,8 +414,7 @@ The secret is a very long code (thousands of characters), NOT the word KEYSTORE_
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
-  // Step 3 stays hidden until the key is ready. It is a plain list, not a <div>: Crowdin breaks a list
-  // in a <div> that stands directly after a heading.
+  // Step 3 stays hidden until the key is ready. It is a plain list in the text above.
   const step3List = $('openSecrets').closest('ol');
   if (step3List) step3List.hidden = true;
 
