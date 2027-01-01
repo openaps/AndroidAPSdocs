@@ -640,6 +640,8 @@ On the DASH pump screen, the **Pod Status** field shows **ALARM**, the **Errors*
 
 A failed pod cannot be used again. Check your blood glucose, then [deactivate the pod](#omnipod-dash-deactivate-pod) and activate a new one.
 
+If the pod failed during a bolus, it sometimes cannot tell **AAPS** how much insulin it gave. **AAPS** then counts the whole bolus and shows *The Pod stopped with a fault. AAPS counts the whole bolus, but the Pod may have given less. Carbs entered with this bolus are not saved.* Your **IOB** can then be higher than the insulin you really got: check your blood glucose more often. If you ate the carbs, enter them again.
+
 ---
 ### Preventing error 49 pod failures
 

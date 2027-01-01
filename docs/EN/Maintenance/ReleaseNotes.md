@@ -71,7 +71,7 @@ Release date: not defined yet
 - [Alerts and alarms](#alerts):
   - **AAPS** has its own BG alarms: urgent low, low, high, persistent high, falling fast, rising fast, predicted low and missed readings
   - In **Alert kinds** you choose, for each phone, how each alert rings. Alerts that affect insulin delivery always ring
-  - The alarm screen has **Silence for** and **Dismiss**. BG alarms can be paused
+  - The alarm screen has **Silence this phone for** and **Dismiss**. A BG alarm that is dismissed on every paired phone says **Dismiss on every phone**. BG alarms can be paused
   - **Test** plays an alert as it will ring. The test of an alarm also shows on the phone and on the watch
   - Every phone rings its own BG alarms, with the same rules on the master and on its clients ([Alarms on the master and on clients](#client-master-control-alarms))
   - **Alarm screen over other apps** is a new recommended permission ([Setup wizard](#setup-wizard-alarm-screen-over-other-apps))
@@ -93,11 +93,23 @@ Release date: not defined yet
   - A profile value outside the safety limits shows a card instead of an alarm ([Hard limit cards](#key-aaps-features-hard-limit-cards))
 - Settings: the section **Local alerts** is now called **Alerts**. The settings **Alert on carbs required**, **Alert if no BG data is received** and **NS alarms** are gone: these are now alert kinds ([Preferences](#preferences-alerts))
 - Pumps:
-  - Pump alarms of Omnipod, Dana, Diaconn G8, Equil and CareLevo are **AAPS** alerts
+  - Pump alarms of Omnipod, Dana, Diaconn G8, Equil, CareLevo, Accu-Chek Combo and Medtrum are **AAPS** alerts
+  - [Medtrum](#medtrum-pump-alarms): the setting **Notification on pump warning** is gone. The warnings of the patch are alerts, and a low battery of the patch rings as an alarm. The alert **Pump is suspended** has a **Reset alarms** button
+  - Medtrum: the patch wizard tells what happened and what to do, in place of "Unexpected state" ([The wizard shows an error](#medtrum-wizard-errors)). When a bolus end is not known, **AAPS** counts the whole bolus until it can read the patch
+  - Medtrum: after **Unpair**, the temp basal and the last bolus of the old pump base no longer stay in **AAPS**
+  - [Accu-Chek Combo](#combov2-alerts): a wrong basal profile on the pump, an unknown temp basal and an unknown bolus are alerts too
+  - Accu-Chek Combo: **Unpair** also works with Bluetooth off, tells what it does, and is refused while a bolus runs ([pump screen](#combov2-tab-contents))
+  - Accu-Chek Combo: a message tells when another app keeps the Bluetooth of the phone busy (#5767)
+  - Accu-Chek Combo: pairing also works on phones that need an authenticated Bluetooth connection (#5496)
+  - Accu-Chek Combo fixes: Stop before the bolus starts gives no insulin (#5812); a high temp basal is never above the rate asked for (#5725); the temp basal in **AAPS** agrees with the pump (#5833, #5813, #5798); **AAPS** uses the basal profile that the pump runs (#5832); a bolus asked for 5 minutes or more after an unknown bolus was found is delivered (#5632); a connection lost after a button press on the pump no longer blocks the next command (#5767); the **Pump is suspended** card goes away when the pump runs again; the pairing PIN is no longer written to the log
+  - Omnipod DASH and Omnipod 5: when a pod fails during a bolus and cannot report the amount, **AAPS** counts the whole bolus and tells you ([Pod Failures](#omnipod-dash-pod-failures))
+  - Equil: **Reset Databases** also clears the pump history
   - Omnipod DASH and Omnipod 5: **AAPS** updates the pod time by itself after a time zone or DST change ([Time zone and DST changes](#omnipod-dash-time-change))
   - Omnipod DASH: the **Bluetooth bonding** setting is removed
   - The search for a pump in a pairing wizard stops after 30 seconds and offers **Scan again**
   - The setup wizard can finish without an active patch or pod
+  - With Bluetooth off on the phone, a pump command fails after 10 seconds and a card asks you to turn Bluetooth on ([Bluetooth is off on the phone](#bluetoothtroubleshooting-bluetooth-off))
+  - A reservoir level that was not read yet is no longer taken as empty: automations on a low reservoir level no longer run at app start, for all pumps (#5768)
 - Wear OS: a phone alarm on the watch has the same answers as its notification on the phone ([Phone alarms on the watch](#WearOsSmartwatch-phone-alarms))
 
 (latestrelease)=

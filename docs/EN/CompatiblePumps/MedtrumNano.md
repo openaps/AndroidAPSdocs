@@ -96,19 +96,11 @@ This setting changes the way that the pump alerts you when there is a warning or
 - **Beep**: the patch beeps on alarms and warnings.
 - **Silent**: the patch does not alert you on alarms and warnings.
 
-Note: In silent mode **AAPS** still sounds the alarm, depending on your phone's volume settings. If you do not respond to the alarm, the patch eventually beeps.
+Note: In silent mode **AAPS** still rings its own alert on the phone, see [Pump alarms](#medtrum-pump-alarms). If you do not respond to the alarm, the patch eventually beeps.
 
-#### Notification on pump warning
-
-***Default: Enabled.***
-
-This setting changes the way **AAPS** shows notifications for non-critical pump warnings.
-When enabled, a notification is shown on the phone when a pump warning occurs, including:
-- Low battery
-- Low reservoir (20 units)
-- Patch expires soon
-
-We recommend leaving this enabled when the pump alarms are set to **Silent**. In either case these warnings are also shown on the Medtrum pump screen under [Active alarms](#medtrum-active-alarms).
+```{note}
+**AAPS** 4.1 has no **Notification on pump warning** setting any more. The warnings of the patch are **AAPS** alerts, see [Pump alarms](#medtrum-pump-alarms).
+```
 
 (medtrum-patch-expiration)=
 #### Patch Expiration
@@ -123,7 +115,7 @@ If this setting is disabled, the patch does not warn you before it stops. With r
 
 ***Default: 72 hours.***
 
-This setting changes the time of the expiration warning. When [Patch Expiration](#medtrum-patch-expiration) is enabled, **AAPS** shows a notification this many hours after activation.
+This setting changes the time of the expiration warning. When [Patch Expiration](#medtrum-patch-expiration) is enabled, **AAPS** raises the alert **Patch Expiration** this many hours after activation. The alert stays until the patch gives its own expiry warning.
 
 #### Hourly Maximum Insulin [Units]
 
@@ -331,7 +323,7 @@ The driver reads the activation status from the pump. If this works, the wizard 
 
 ## Pump screen
 
-The Medtrum pump screen (**Manage → Pump**) shows the current status of the Medtrum patch. It also has buttons to change the patch, reset alarms and refresh the status. A banner at the top shows important states, for example **Patch not activated** or **Pump is suspended**.
+The Medtrum pump screen (**Manage → Pump**) shows the current status of the Medtrum patch. It also has buttons to change the patch, reset alarms and refresh the status. A banner at the top shows important states, for example **Patch not activated** or **Pump is suspended**. If a patch has stopped for good and is still on the pump base, the banner names the fault, for example **Patch fault**. Tap **Change Patch** to replace it.
 
 ![Medtrum pump screen with an active patch](../images/v4/Pumps/medtrum_pump_screen_active.png)
 
@@ -356,7 +348,7 @@ The screen can show these rows. Some rows only appear when they have a value.
 (medtrum-active-alarms)=
 ### Active alarms
 
-This row shows any alarms that are active right now, for example a low reservoir or an expiring patch.
+This row shows any alarms that are active right now, for example a low reservoir or an expiring patch. Each of them is also an **AAPS** alert, see [Pump alarms](#medtrum-pump-alarms).
 
 ### Refresh
 
@@ -383,6 +375,26 @@ The **Reset alarms** button only appears on the pump screen when the patch has s
 :class: note
 The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the pump screen looks different, but the **Reset alarms** button works the same way.
 ```
+
+(medtrum-pump-alarms)=
+## Pump alarms
+
+{changed}`4.1`
+
+In **AAPS** 4.1 the alarms of the patch are **AAPS** alerts. Under **Settings** > **Alerts** > **Alert kinds** you can choose **Ring** or **Vibrate** for them on this phone. All Medtrum alerts affect insulin delivery, so they cannot be set to **Silent** or **Off**. See [Alerts and alarms](#alerts-alert-kinds).
+
+* **Reservoir**: *Pump low reservoir* plays one sound. *Reservoir empty* rings until you answer: the patch gives no insulin.
+* **Battery**: rings until you answer. With a low battery the alert says *The battery of the patch is low. The patch can stop or refuse a bolus. Its basal goes on. Change the patch.*
+* **Patch Expiration**: *Pump expires soon* plays one sound. *Expired* rings until you answer: the patch gives no insulin.
+* **Occlusion**, **Patch fault** and **Base fault**: *The patch has stopped and gives no insulin. Remove it and start a new one.*
+* **Pump is suspended**: the patch stopped insulin delivery by itself, for example *Pump is suspended due to hourly max insulin exceeded*. The alert has a **Reset alarms** button. It does the same as the button on the pump screen, see [Reset alarms](#nano-reset-alarms).
+* **Patch restarted**: the patch restarted by itself and cannot deliver insulin any more. Remove the patch and start a new one.
+* **Record of the patch skipped**: **AAPS** could not read one record of the patch. Check in the treatments that your last bolus is there. If the alert keeps coming back, change the patch or the pump base.
+* **Time zone of the patch not set**: **AAPS** could not set the time zone of the patch, so the basal profile can run at the wrong hours. Tap **Refresh** on the pump screen.
+
+Most of these alerts last as long as the patch reports the problem. They have no **Dismiss** button: silence the alert, then solve the problem or change the patch. See [The alarm screen](#alerts-alarm-screen).
+
+A patch that has a fault before it is activated does not ring. The wizard tells you what to do, see [The wizard shows an error](#medtrum-wizard-errors).
 
 ## Switching phone, export/import settings
 
@@ -412,6 +424,20 @@ For known issues with Bluetooth connections, dropouts of pump/pods, or activatio
 ### Activation interrupted
 
 If the activation is interrupted, for example by an empty phone battery or a phone crash, you can resume it. Tap **Change Patch** on the pump screen and follow the steps in [Resume interrupted activation](#nano-resume-interrupted-activation).
+
+(medtrum-wizard-errors)=
+### The wizard shows an error
+
+In **AAPS** 4.1 the patch wizard tells you what happened and what to do:
+
+- *This patch cannot be activated. Take the pump base off it and start a new patch.* The title names the problem, for example **Patch fault**. Use a new patch.
+- *AAPS could not connect to the pump base. Keep the phone close to it and try again.*
+- *The patch did not do this step. Try again. If it fails again, start a new patch.*
+- **Patch restarted**: the patch restarted by itself and cannot deliver insulin any more. Remove the patch and start a new one.
+
+### The patch does not answer during a bolus
+
+If the connection is lost during a bolus, **AAPS** may not know how much insulin the patch gave. From **AAPS** 4.1 it then shows *The patch does not answer. AAPS counts the whole bolus until it can read the patch. Do not give the bolus again before that.* Bring the phone close to the patch and tap **Refresh** on the pump screen. **AAPS** then reads the real amount from the patch.
 
 ### Preventing patch faults
 

@@ -8,6 +8,16 @@ Some users have been running into issues with Omnipod DASH activation failures, 
 
 Some of these issues likely apply to other Bluetooth Insulin pumps too, the Medtrum Nano has known issues with nearby device permission as well as the Omnipod DASH. 
 
+(bluetoothtroubleshooting-bluetooth-off)=
+
+## Bluetooth is off on the phone
+
+{changed}`4.1`
+
+When Bluetooth is off on the phone, **AAPS** cannot reach the pump. After about 10 seconds, a command to the pump (for example a bolus or a **TBR**) fails with the reason *Bluetooth is off on the phone*. **AAPS** also adds a card to the [notification list](#aaps-screens-notifications): *Bluetooth is off on the phone. Turn it on: AAPS cannot reach the pump.*
+
+Turn Bluetooth on. **AAPS** connects to the pump again with the next command.
+
 ---
 
 (bluetoothtroubleshooting-cannot-start-omnipod-with-android-16)=

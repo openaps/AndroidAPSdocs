@@ -37,7 +37,7 @@ Be aware of the following limitations:
 * Extended bolus and multiwave bolus are currently not supported (you can use [Extended Carbs](../DailyLifeWithAaps/ExtendedCarbs.md) instead).
 * Only one basal profile (the first one) is supported.
 * The lowest basal rate in your **Profile** is 0.05 U/h. **AAPS** refuses a **Profile** with a lower rate. The Combo rounds basal rates to its own steps (0.01 U/h below 1 U/h, 0.05 U/h up to 10 U/h, 0.1 U/h above). **AAPS** uses the rates the pump really gives.
-* Temporary basal rates are limited to 500% of the current basal rate. **AAPS** takes this limit into account.
+* Temporary basal rates are limited to 500% of the current basal rate. **AAPS** takes this limit into account. The Combo takes temporary basal rates in steps of 10%. For a rate above 100%, **AAPS** uses the step below, so the pump never gives more than the rate asked for.
 * The loop is disabled if the currently active profile on the pump isn't profile no. 1. This continues until profile no. 1 is made the active one; when that is done, the next time AAPS connects (either on its own after a while or because you tap **Refresh** on the Accu-Chek Combo pump screen), it will notice that profile no. 1 is the current one, and enable the loop again.
 * If the loop requests a running TBR to be cancelled, the Combo will set a TBR of 90% or 110% for 15 minutes instead. This is because actually cancelling a TBR causes an alert on the pump which causes a lot of vibrations, and these vibrations cannot be disabled.
 * Bluetooth connection stability varies with different phones, causing "pump unreachable" alerts, where no connection to the pump is established anymore. If that error occurs, make sure Bluetooth is enabled, tap **Refresh** on the pump screen (**Manage** > **Pump**) to see if this was caused by an intermittent issue and if still no connection is established, reboot the phone which should usually fix this.
@@ -189,6 +189,9 @@ At the bottom, there are these buttons:
 
 - **Refresh**: Triggers an immediate pump status update. It is also used to let AAPS know that a previously discovered error is now fixed and that AAPS can check again that everything is OK (more on that below in [the section about alerts](#combov2-alerts)). You can only tap it when the driver is disconnected, suspended or in the error state.
 - **Unpair**: Unpairs the paired Combo from **AAPS** and Android, after you confirm **Do you really want to unpair the pump?**. When no pump is paired, this button is replaced by **Pairing**.
+  - **AAPS** forgets the pump and stops counting its insulin. The pump does not notice this: it keeps giving its basal insulin, and a temporary basal rate that is running. Disconnect the pump from your body if you no longer use it.
+  - In **AAPS** 4.1, **Unpair** also works when the Bluetooth of the phone is off or the pump is not in range.
+  - You cannot unpair while a bolus is running. **AAPS** shows *A bolus is running. Stop it or wait until it ends, then unpair the pump.*
 
 (combov2-preferences)=
 ## Settings
@@ -214,15 +217,26 @@ These autodetections can be turned off in the driver [settings](#combov2-prefere
 (combov2-alerts)=
 ## Alerts (warnings and errors) and how they are handled
 
+{changed}`4.1`
+
+In **AAPS** 4.1 the alarms of the Combo are **AAPS** alerts. Under **Settings** > **Alerts** > **Alert kinds** you choose how each kind of alert rings on this phone: **Ring**, **Vibrate**, **Silent** or **Off**. An alert that affects insulin delivery cannot be set to **Silent** or **Off**. See [Alerts and alarms](#alerts-alert-kinds).
+
+* These alerts ring until you answer them: **Reservoir empty**, **Battery empty**, **Occlusion**, **Combo error** and **Wrong basal profile is active**. The Combo stops insulin delivery at every error. Some errors have their own name, for example **Mechanical error** or **Electronic error**.
+* These alerts play one sound: **Pump reservoir level is low**, **Pump battery is low**, **Combo warning**, **Unknown temp basal stopped** and **Unknown bolus in the pump history**.
+* **AAPS** cannot confirm an error on the pump. The alert shows the code from the pump display, for example *The pump shows E4. Confirm it on the pump.* Answer the alert in **AAPS**, and confirm the alarm on the pump too.
+* **Wrong basal profile is active**: the pump runs another basal profile than profile 1, and the loop is off. Make profile 1 the active profile on the pump. The alert ends when **AAPS** connects again and finds profile 1.
+* **Unknown temp basal stopped**: the pump ran a temporary basal rate that **AAPS** did not start. **AAPS** stopped it. The alert shows its percentage and the time that was left.
+* **Unknown bolus in the pump history**: the pump gave a bolus that **AAPS** did not know about. It is recorded now. Check your IOB before the next bolus. This is the only Combo alert that you can set to **Silent** or **Off**.
+
 The Combo shows alerts as remote-terminal screens. Warnings are shown with a "Wx" code (x is a digit), along with a short description. One example is "W7", "TBR OVER". Errors are similar, but show up with an "Ex" code instead.
 
 Certain warnings are automatically dismissed by the driver. These are:
 
-- W1 "reservoir low" : the driver turns this into a "low reservoir" warning that is shown on the AAPS main screen
-- W2 "battery low" : the driver turns this into a "low battery" warning that is shown on the AAPS main screen
+- W1 "reservoir low" : the driver turns this into the **AAPS** alert **Pump reservoir level is low**
+- W2 "battery low" : the driver turns this into the **AAPS** alert **Pump battery is low**
 - W3, W6, W7, W8 : these are all purely informational for the user, so it is safe for the driver to auto-dismiss them
 
-Other warnings are _not_ automatically dismissed. Also, errors are _never_ automatically dismissed. Both of these are handled the same way: They cause the driver to produce an alert dialog on top of the AAPS UI, and also cause it to abort any ongoing command execution. The driver then switches to the "error" state (see [the Accu-Chek Combo pump screen contents above](#combov2-tab-contents)). This state does not allow for any command execution. The user has to handle the error on the pump; for example, an occlusion error may require replacing the cannula. Once the user took care of the error, normal operation can be resumed by tapping **Refresh** on the Accu-Chek Combo pump screen. The driver then connects to the Combo and updates its status, checking for whether an error is still shown on screen etc. Also, the driver auto-refreshes the pump status after a while, so manually pressing that button is not mandatory.
+Other warnings are _not_ automatically dismissed. Also, errors are _never_ automatically dismissed. Both of these are handled the same way: They raise an **AAPS** alert (see the list above), and they stop the command that is running. The driver then switches to the "error" state (see [the Accu-Chek Combo pump screen contents above](#combov2-tab-contents)). This state does not allow for any command execution. The user has to handle the error on the pump; for example, an occlusion error may require replacing the cannula. Once the user took care of the error, normal operation can be resumed by tapping **Refresh** on the Accu-Chek Combo pump screen. The driver then connects to the Combo and updates its status, checking for whether an error is still shown on screen etc. Also, the driver auto-refreshes the pump status after a while, so manually pressing that button is not mandatory.
 
 Bolusing is a special case. It is done in the Combo's command mode, which does not report mid-bolus that an alert appeared. As a consequence, the driver cannot automatically dismiss warnings _during_ a bolus. This means that unfortunately, the pump will be beeping until the bolus is finished. The most common mid-bolus alert typically is W1 "reservoir low". **Don't** dismiss Combo warnings on the pump itself manually during a bolus. You risk interrupting the bolus. The driver will take care of the warning once the bolus is over.
 
@@ -246,6 +260,7 @@ The driver does its best to connect to the Combo, and uses a couple of tricks to
 2. Restart the phone. This may be needed if there is an issue with the phone's Bluetooth stack itself.
 3. If the Combo's battery cap is old, consider replacing it. Old battery caps can cause issues with the Combo's power supply, which affect Bluetooth.
 4. If connection attempts still keep failing, consider unpairing and then re-pairing the pump.
+5. If **AAPS** shows *AAPS cannot connect to the pump, because the Bluetooth of the phone seems to be busy*, another app is using the Bluetooth of the phone, for example an app for headphones or for a watch. Close or uninstall that app, or restart the phone. The message goes away at the next connection. The pairing can show the same message.
 
 (combov2-tips-for-basic-usage)=
 ## Tips for basic usage
@@ -324,8 +339,8 @@ The OpenAPS algorithm does not support a parallel extended bolus or multiwave bo
 
 ### Alarms at bolus delivery
 * After each bolus, the driver reads the pump's bolus history. This is a safety mechanism to correctly calculate insulin on board (IOB), even when a bolus is delivered directly from the pump.
-* Before a bolus, if the pump history has a bolus that **AAPS** did not know about (for example, a bolus given directly on the pump), the requested bolus is **not given**, because it was calculated without that insulin. **AAPS** shows **The pump history has a bolus that AAPS did not know about. The requested bolus was not given...** Check the bolus history on the pump and your IOB. If a bolus is still needed, calculate it again. This also applies when the unknown bolus is found on a new connection.
-* If the bolus was given but the pump history also had other boluses that **AAPS** did not know about, they are recorded now and **AAPS** asks you to check IOB before the next bolus.
+* Before a bolus, if the pump history has a bolus that **AAPS** did not know about (for example, a bolus given directly on the pump), the requested bolus is **not given**, because it was calculated without that insulin. **AAPS** shows **The pump history has a bolus that AAPS did not know about. The requested bolus was not given...** Check the bolus history on the pump and your IOB. If a bolus is still needed, calculate it again. This also applies when the unknown bolus is found on a new connection. In **AAPS** 4.1, this refusal lasts 5 minutes: a bolus that you ask for 5 minutes or more after **AAPS** found the unknown bolus is given, because that insulin is then in your IOB.
+* If the bolus was given but the pump history also had other boluses that **AAPS** did not know about, they are recorded now. **AAPS** shows the alert **Unknown bolus in the pump history** and asks you to check IOB before the next bolus.
 * If the connection to the pump is lost **during** a bolus, **AAPS** does not record 0 U: it shows how much the pump had given by then and warns that the pump may still give the rest. **Do not bolus again.** **AAPS** reads the real amount from the pump history at the next connection.
 * If the connection is lost while **AAPS** sends the bolus, it is not known whether the pump got it. Check the bolus history on the pump before the next bolus.
 * If **AAPS** cannot confirm that a bolus was delivered, it shows **Bolus delivery failed. It appears no bolus was delivered. To be sure, please check the pump to avoid a double bolus and then bolus again.** Boluses are never retried automatically.

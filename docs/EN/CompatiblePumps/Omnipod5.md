@@ -270,6 +270,8 @@ When a pod fails, it stops delivering insulin and beeps. **AAPS** rings an alarm
 
 Check your blood glucose, then [deactivate the pod](#omnipod-dash-deactivate-pod) and activate a new one. A failed pod cannot be used again.
 
+If the pod failed during a bolus, **AAPS** may count the whole bolus even when the pod gave less: see [Pod Failures](#omnipod-dash-pod-failures).
+
 (omnipod5-help)=
 ## Where to get help
 

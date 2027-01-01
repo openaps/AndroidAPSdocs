@@ -147,14 +147,14 @@ An alarm opens the alarm screen. It shows the name of the alarm, its text and th
 
 | Button | What it does |
 |---|---|
-| **Silence for** 15 min, 30 min, 1 h | One tap stops the sound **on this phone** for that time and closes the screen. The card stays in the notification list and says **Silenced until** with the time. If the problem is still there after that time, the alarm rings again. A protected alert offers only 15 min and 30 min. |
-| **Dismiss** | The alarm is answered and its card goes away. For a BG alarm, **Dismiss** also stops the alarm **on every paired phone**: see [Master and clients](#alerts-master-and-clients). If your glucose is still out of range later, the alarm rings again (after 15 minutes for an urgent low, 30 minutes for a low, 1 hour for a high). |
+| **Silence this phone for** 15 min, 30 min, 1 h | One tap stops the sound **on this phone** for that time and closes the screen. The card stays in the notification list and says **Silenced until** with the time. If the problem is still there after that time, the alarm rings again. A protected alert offers only 15 min and 30 min. |
+| **Dismiss** | The alarm is answered and its card goes away. For a BG alarm, **Dismiss** also stops the alarm **on every paired phone**, and the button then says **Dismiss on every phone**: see [Master and clients](#alerts-master-and-clients). If your glucose is still out of range later, the alarm rings again (after 15 minutes for an urgent low, 30 minutes for a low, 1 hour for a high). |
 | **Pause all BG alarms for 1 h** | Only on a BG alarm. See [Pause the BG alarms](#alerts-pausing). |
 | A button of the alert itself | Some pump alerts have their own button, for the action that solves the problem. |
 
 What you see depends on the alarm:
 
-- A **BG alarm** has **Dismiss**, the **Silence for** buttons and **Pause all BG alarms for 1 h**.
+- A **BG alarm** has **Dismiss** (or **Dismiss on every phone**), the **Silence this phone for** buttons and **Pause all BG alarms for 1 h**.
 - A **pump or CGM fault that lasts** has no **Dismiss**. Silence it, or solve the problem: the alarm ends when the fault ends.
 - A **one-time alarm** (for example **Bolus failed** or an **Automation alarm**) has **Dismiss** and a silence of 5 minutes.
 
@@ -278,9 +278,10 @@ If you use **AAPSClient** phones with [Master/Client control](#client-master-con
 - **Who can change the rules**: the master phone, or a client with the [Admin role](#client-master-control-roles) while the master can be reached. On other clients the rules are shown but cannot be changed. How the client rings can always be changed.
 - **Each phone rings by itself.** Every phone checks the readings it receives against the same rules. A parent's phone can ring while the child's phone is set to **Silent**, or the other way round.
 - **Silence** is for this phone only. The other phones ring on.
-- **Dismiss** of a BG alarm is for every paired phone, the master included. The **Dismiss** button then shows a small phone picture. This needs Master/Client control and a client role of **Meals** or higher. Without it, **Dismiss** is for this phone only.
+- **Dismiss** of a BG alarm is for every paired phone, the master included. On the alarm screen the button then says **Dismiss on every phone**. On the card in the notification list, **Dismiss** shows a small phone picture. This needs Master/Client control and a client role of **Meals** or higher. Without it, **Dismiss** is for this phone only.
 - If a phone has no network when you tap **Dismiss**, it stops ringing at once. The other phones stop when the network is back.
-- If the alarm on another phone is already worse than the one you dismissed, that phone rings on.
+- If the alarm on another phone is already worse than the one you dismissed, that phone rings on. For example, a low or an urgent low still rings there.
+- There are two exceptions. **Dismiss** of a falling fast alarm also answers a predicted low on the other phones. **Dismiss** of a rising fast alarm also answers a high on the other phones, when the high makes no sound on your phone (**Silent**, **Off** or paused). Both phones need the same version of **AAPS** for this.
 
 Pump alerts ring on the master. A client does not get the pump's alarm screen. It can get a **Nightscout announcement** for it: see below.
 

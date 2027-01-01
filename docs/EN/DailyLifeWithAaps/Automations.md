@@ -193,7 +193,7 @@ Several conditions can be linked with
 
 Note that for all age related triggers the equal comparison is unlikely to trigger, so in that case two triggers are required to create a range
 
-* Reservoir level trigger: Available for all pumps, comparison "NOT\_AVAILABLE" is not working for this trigger as the value is always filled in **AAPS**
+* Reservoir level trigger: Available for all pumps. The comparison "NOT\_AVAILABLE" does not work for this trigger. While **AAPS** does not know the reservoir level yet (for example just after it starts, before it has read the pump), the rule does not run.
 * Pump battery level trigger: Available for supported pumps, comparison "NOT\_AVAILABLE" is not working for this trigger as the value is always filled in **AAPS**
 
 (automations-automation-action)=

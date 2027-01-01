@@ -248,7 +248,7 @@ With **Direct to watch**, your Wear OS watch also reads the sensor itself, next 
 
 **What the watch does while the phone is away**
 
-- The watch face shows the readings the watch took itself. IOB, COB and basal are blank when the phone has sent nothing for 15 minutes.
+- The watch face shows the readings the watch took itself. IOB, COB, basal and the insulin now line of the Overview watchface are blank when the phone has sent nothing for 15 minutes.
 - The watch can raise its own **Low glucose** and **Urgent low glucose** alarm when it has no reading from the phone for 15 minutes. You silence it on the watch.
 - The readings of the watch stay on the watch. The loop does not use them, unless you turn on the setting below.
 

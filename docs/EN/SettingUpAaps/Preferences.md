@@ -514,7 +514,7 @@ The **Urgent low** alarm always rings, also in Do Not Disturb and with this sett
 
 **Display over other apps**: opens the Android page of the same name for **AAPS**. Allow it, and the alarm screen opens also while another app is on the screen. Without it you get the notification, and the alarm screen when you open **AAPS**. See [Permissions and phone settings](#alerts-permissions).
 
-When an alarm rings, the alarm screen offers **Dismiss** and **Silence for** 15 min, 30 min or 1 h. See [Answer an alarm](#alerts-answering).
+When an alarm rings, the alarm screen offers **Dismiss** and **Silence this phone for** 15 min, 30 min or 1 h. See [Answer an alarm](#alerts-answering).
 
 (preferences-alarm-sound-volume-vibration)=
 ### Alarm sound, volume and vibration
