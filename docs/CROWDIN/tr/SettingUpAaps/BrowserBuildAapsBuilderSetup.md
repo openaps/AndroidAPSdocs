@@ -77,9 +77,9 @@ Derleme adımları sizin için güncellenir: her derlemede deponuz, AAPS gelişt
 
 Uygulama kendi anahtarınızla imzalanmalıdır. Her zaman aynı anahtarı kullanın, aksi halde güncellemek için AAPS'i kaldırmanız gerekir (ve ayarlarını kaybedersiniz). İki sekmeden birini seçin.
 
-`````{tab-set}
+```{tab-set}
 
-````{tab-item} I already have a keystore (Zaten bir anahtar deposum var)
+:::{tab-item} I already have a keystore (Zaten bir anahtar deposum var)
 Örneğin Android Studio'dan (.jks).
 
 <label class="aapsb-label" for="aapsb-ksFile">Keystore file (Anahtar deposu dosyası)</label>
@@ -102,9 +102,9 @@ Uygulama kendi anahtarınızla imzalanmalıdır. Her zaman aynı anahtarı kulla
 </div>
 
 <button class="aapsb-btn" type="button" id="aapsb-haveGo">Check and continue (Kontrol et ve devam et)</button> <span class="aapsb-msg" id="aapsb-haveMsg"></span>
-````
+:::  
 
-````{tab-item} Create a new key (Yeni bir anahtar oluştur)
+:::{tab-item} Create a new key (Yeni bir anahtar oluştur)
 AAPS'i ilk kez mi oluşturuyorsunuz? Yeni bir anahtar burada, tarayıcınızda oluşturulur. Hiçbir yere bir şey gönderilmez.
 
 <label class="aapsb-label" for="aapsb-newPass">Choose a password (at least 8 characters, no accented letters) (Bir parola seçin: en az 8 karakter, aksanlı harf yok)</label>
@@ -130,39 +130,45 @@ AAPS'i bir gün başka bir yolla, örneğin Android Studio ile oluşturursanız 
 <button class="aapsb-btn" type="button" id="aapsb-downloadKs">Download backup (aaps-keystore.jks) (Yedeği indir)</button>
 
 </div>
-````
+:::  
 
-`````
+```
+
 (aaps-builder-setup-step3)=
+
 ## Adım 3 – Anahtarı deponuza verin
-<span id="aapsb-s3wait">Finish step 2 first.</span>
 
-1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a>
+<span id="aapsb-s3wait">Önce 2. adımı bitirin.</span>
 
-   Opens: <code class="aapsb-repoUrl"></code>
+1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page (Secrets sayfasını aç)</a>
 
-   Getting "Page not found" (404)? Önce bu tarayıcıda github.com'da oturum açtığınızı kontrol edin: oturum açmadığınızda GitHub, özel depolar için 404 gösterir. Aksi halde 1. adımdaki kullanıcı adınız veya depo adınız deponuzla eşleşmiyordur: bunları github.com'da kontrol edin ve 1. adıma yazın.
-2. Tap "Copy name", then paste it into the small "Name" field: `KEYSTORE_SET`
+   Açılacak adres: <code class="aapsb-repoUrl"></code>
 
-<button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button>
-3. Tap "Copy secret", then paste the long code into the big "Secret" box: <code id="aapsb-secretPreview"></code>
+   "Page not found" (Sayfa bulunamadı, 404) hatası mı alıyorsunuz? Önce bu tarayıcıda github.com'da oturum açtığınızı kontrol edin: oturum açmadığınızda GitHub, özel depolar için 404 gösterir. Aksi halde 1. adımdaki kullanıcı adınız veya depo adınız deponuzla eşleşmiyordur: bunları github.com'da kontrol edin ve 1. adıma yazın.
+2. "Copy name" (Adı kopyala) düğmesine dokunun, sonra adı küçük "Name" (Ad) alanına yapıştırın: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name (Adı kopyala)</button>
+3. "Copy secret" (Secret'ı kopyala) düğmesine dokunun, sonra uzun kodu büyük "Secret" kutusuna yapıştırın: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret (Secret'ı kopyala)</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span>
 
-<button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button>
-<span class="aapsb-msg" id="aapsb-copyMsg"></span>
-The secret is a very long code (thousands of characters), NOT the word KEYSTORE_SET. Önce adı, sonra uzun kodu kopyalayıp yapıştırın. 4. "Add secret" (Secret ekle) düğmesine dokunun. Bitti, bunu bir daha yapmanız gerekmez.
+   Secret çok uzun bir koddur (binlerce karakter), KEYSTORE_SET kelimesi DEĞİLDİR. Önce adı, sonra uzun kodu kopyalayıp yapıştırın.
+4. "Add secret" (Secret ekle) düğmesine dokunun. Bitti, bunu bir daha yapmanız gerekmez.
+
 (aaps-builder-setup-step4)=
+
 ## Adım 4 – Uygulamayı oluşturun
 
 1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">Open the build page (Oluşturma sayfasını aç)</a>
 
    Açılacak adres: <code class="aapsb-repoUrl"></code>
 
-   "Page not found" (Sayfa bulunamadı, 404) hatası mı alıyorsunuz? Önce bu tarayıcıda github.com'da oturum açtığınızı kontrol edin: oturum açmadığınızda GitHub, özel depolar için 404 gösterir. Aksi halde 1. adımdaki kullanıcı adınız veya depo adınız deponuzla eşleşmiyordur: bunları github.com'da kontrol edin ve 1. adıma yazın. Onun yerine GitHub uygulaması mı açıldı? "RUN WORKFLOW" düğmesine dokunun, sürümü ve varyantı kontrol edin ve yeniden "RUN WORKFLOW" düğmesine dokunun. Uygulama hâlâ "Nothing to see here" (burada görülecek bir şey yok) gösteriyorsa, oluşturmanızı görmek için listeyi aşağı çekin.
+   "Page not found" (Sayfa bulunamadı, 404) hatası mı alıyorsunuz? Önce bu tarayıcıda github.com'da oturum açtığınızı kontrol edin: oturum açmadığınızda GitHub, özel depolar için 404 gösterir. Aksi halde 1. adımdaki kullanıcı adınız veya depo adınız deponuzla eşleşmiyordur: bunları github.com'da kontrol edin ve 1. adıma yazın.
+
+   Onun yerine GitHub uygulaması mı açıldı? "RUN WORKFLOW" düğmesine dokunun, sürümü ve varyantı kontrol edin ve yeniden "RUN WORKFLOW" düğmesine dokunun. Uygulama hâlâ "Nothing to see here" (burada görülecek bir şey yok) gösteriyorsa, oluşturmanızı görmek için listeyi aşağı çekin.
 2. İstenirse, iş akışlarını etkinleştirmek için yeşil düğmeye tıklayın.
-İş akışları listesinde iki öğe vardır: "Build AAPS" öğesini kullanın. "AAPS Builder" öğesini dikkate almayın: oluşturma adımlarını içerir ve "Run workflow" düğmesi yoktur.
+
+   İş akışları listesinde iki öğe vardır: "Build AAPS" öğesini kullanın. "AAPS Builder" öğesini dikkate almayın: oluşturma adımlarını içerir ve "Run workflow" düğmesi yoktur.
 3. "Run workflow" seçeneğine, ardından yeşil "Run workflow" düğmesine tıklayın. "latest" en yeni AAPS sürümünü oluşturur. ***ipucu:*** *"latest" yerine başka bir sürümün [etiket (tag)](https://github.com/nightscout/AndroidAPS/tags) adını yazarak o sürümü oluşturabilirsiniz*
 4. Yaklaşık 15–30 dakika bekleyin. Yeşil onay işareti, oluşturmanın bittiği anlamına gelir.
-Oluşturma bitince e-posta almak ister misiniz? GitHub size yalnızca bir oluşturma başarısız olduğunda e-posta gönderir. Başarılı olduğunda da e-posta almak için: github.com'da profil resminizi açın → Settings → Notifications → System → Actions ve "Only notify for failed workflows" (yalnızca başarısız iş akışları için bildir) işaretini kaldırın.
+
+   Oluşturma bitince e-posta almak ister misiniz? GitHub size yalnızca bir oluşturma başarısız olduğunda e-posta gönderir. Başarılı olduğunda da e-posta almak için: github.com'da profil resminizi açın → Settings → Notifications → System → Actions ve "Only notify for failed workflows" (yalnızca başarısız iş akışları için bildir) işaretini kaldırın.
 
 ```{admonition} No "Build AAPS" / "Run workflow" button?
 :class: warning
@@ -408,8 +414,7 @@ Bu sayfadaki her şey tarayıcınızda çalışır. Anahtarınız ve parolaları
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
-  // Step 3 stays hidden until the key is ready. It is a plain list, not a <div>: Crowdin breaks a list
-  // in a <div> that stands directly after a heading.
+  // Step 3 stays hidden until the key is ready. It is a plain list in the text above.
   const step3List = $('openSecrets').closest('ol');
   if (step3List) step3List.hidden = true;
 
