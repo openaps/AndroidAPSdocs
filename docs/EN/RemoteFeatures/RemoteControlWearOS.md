@@ -59,7 +59,7 @@ To open the main menu of **AAPS**, use one of these:
 
 * **Treatments**: a list with **Calculator**, **eCarbs** and **Treatment**.
 * **Scenes**: the [Scene picker](#WearOsSmartwatch-scene-picker).
-* **Manage**: a list with **Temp Target**, **Profile switch** and **Running mode**. **Prime/Fill** is in this list when it is turned on in the watch settings.
+* **Manage**: a list with **Temp Target**, **Profile switch** and **Running mode**. **Profile switch** opens the [Profile picker](#WearOsSmartwatch-profile-picker). **Prime/Fill** is in this list when it is turned on in the watch settings.
 * **Loop status**, **BG Graph**, **Status** and **Settings**.
 
 | Treatments | Manage |
@@ -72,7 +72,7 @@ The **Treatments** list starts with your [QuickWizard](#quickwizards) entries th
 
 **AAPS** 4.0.2 and older have no **Scenes** entry, and show the entries of **Treatments** and **Manage** as rows of the main menu.
 
-{bdg-info}`AAPS 4.0.3+` A picker that you open from the menu (**Scenes**, **Temp Target** or **Running mode**) stays open after your choice, and its top shows the new state. A picker that a complication or a tile opened closes after your choice.
+{bdg-info}`AAPS 4.0.3+` A picker that you open from the menu (**Scenes**, **Temp Target**, **Profile switch** or **Running mode**) stays open after your choice, and its top shows the new state. A picker that a complication or a tile opened closes after your choice.
 
 (WearOsSmartwatch-confirm)=
 
@@ -246,6 +246,26 @@ The steps and the limits are the same as on the scene card of the phone, see [Ch
 
 The phone must have **AAPS** 4.0.3 or newer. With an older phone the watch shows no **Change** and no **Ongoing**, and a temporary target or a profile switch goes to the phone as before.
 
+(WearOsSmartwatch-profile-picker)=
+
+## Profile picker
+
+{bdg-info}`AAPS 4.0.3+` The **Profile picker** is the list of the profiles of the phone. **Manage** > **Profile switch** in the main menu opens it, and so does **Profile switch** on the [Actions tile](#WearOsSmartwatch-wear-os-tiles). Before 4.0.3 the watch could only change the percentage, the timeshift and the duration of the profile that runs.
+
+| The profile that runs | A temporary profile switch | The dialog |
+| --- | --- | --- |
+| ![Profile picker with the active profile as the first row](../images/wearos/profile_picker.png) | ![Profile picker with a temporary profile switch: percentage, timeshift, time left and the profile it returns to](../images/wearos/profile_picker_temporary_switch.png) | ![Profile switch dialog, percentage page, with the name of the profile at the top](../images/wearos/profile_picker_dialog.png) |
+
+* **The first row** is the profile that runs, with the text **Active** and its own colour. The other profiles follow in the same order as on the phone.
+* **The top** shows more lines only while the profile runs with a change: a percentage, a timeshift or a temporary profile switch. It then shows the name of the profile, its percentage and timeshift, how long the switch still runs, and the profile it **Returns to** when it ends. These are the lines of the **Profile** card of the [Loop Status screen](#WearOsSmartwatch-loop-status).
+* **A tap on a row** opens the profile switch dialog for that profile, with its name at the top. Set the timeshift, the percentage and the duration, and tap the check mark on the last page. A tap on the **Active** row changes the profile that runs.
+
+The dialog sends the request to the phone. Confirm it on the watch, see [Confirming an action on the watch](#WearOsSmartwatch-confirm). The picker shows the new profile when the pump has it, which can take some seconds.
+
+While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the Profile picker does not open. The scene owns the profile, so the watch opens the [Scene picker](#WearOsSmartwatch-scene-picker).
+
+With only one profile on the phone, the dialog opens directly. A phone with an **AAPS** older than 4.0.3 sends no list of profiles, and the dialog opens directly too, for the profile that runs.
+
 (Watchfaces-complications)=
 
 ## Complications
@@ -398,7 +418,7 @@ Shortcuts to the dialogs of the **AAPS** watch app. Pick up to four of these in 
 * **Carbs**: carbs, also extended carbs. A **negative** amount is accepted, down to your current COB, to correct carbs you entered earlier. Carb removals are shown on the watch's BG graph.
 * **eCarbs**: extended carbs
 * **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
-* **Profile switch**: a profile switch with percentage, time shift and duration. {bdg-info}`AAPS 4.0.3+` While a scene runs, it opens the [Scene picker](#WearOsSmartwatch-scene-picker), because the scene owns the profile.
+* **Profile switch**: {bdg-info}`AAPS 4.0.3+` the [Profile picker](#WearOsSmartwatch-profile-picker), with the profiles of the phone. Before **AAPS** 4.0.3 it opened the dialog for the percentage, the timeshift and the duration of the profile that runs. While a scene runs, it opens the [Scene picker](#WearOsSmartwatch-scene-picker), because the scene owns the profile.
 
 ![Actions tile settings: one entry per place](../images/wearos/tiles/tile_settings_actions.png)
 

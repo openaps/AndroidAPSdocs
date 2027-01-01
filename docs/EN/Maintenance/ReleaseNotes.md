@@ -69,6 +69,7 @@ Release date: not defined yet
   - The running scene can be changed from the watch, and the Ongoing scene can be started ([Changing the running scene and starting the Ongoing scene](#WearOsSmartwatch-scene-change))
   - The [Scene tile](#WearOsSmartwatch-scene-tile) has a **Change** button for the running scene, and a place can be **Ongoing** or the Scene picker
   - The **Treatments** list of the watch starts with the QuickWizard entries that are valid now ([Accessing main menu of AAPS](#WearOsSmartwatch-main-menu))
+  - [Profile picker](#WearOsSmartwatch-profile-picker): **Profile switch** on the watch opens a list of the profiles of the phone, so you can switch to another profile
 
 **Changed**
 
