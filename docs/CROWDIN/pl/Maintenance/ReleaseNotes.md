@@ -60,7 +60,7 @@ Wersje z nagłówkiem to najnowsze wydania dla każdej wersji Androida (zobacz t
 
 ## Wersja 4.0.2
 
-Release date: 29-12-2026
+Data wydania: 29.12.2026
 
 4.0.2 zmienia sposób, w jaki główny telefon używa Nightscout. Przed aktualizacją przeczytaj [Główny telefon tylko wysyła dane do Nightscout](#v4changes-nightscout-upload-only).
 
