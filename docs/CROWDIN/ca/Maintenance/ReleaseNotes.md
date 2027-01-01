@@ -60,7 +60,7 @@ Les versions amb encapçalament són l'última publicació per a cada versió d'
 
 ## Versió 4.0.2
 
-Release date: 29-12-2026
+Data de publicació: 29-12-2026
 
 La 4.0.2 canvia la manera com el telèfon principal fa servir Nightscout. Llegiu [El telèfon principal només envia dades a Nightscout](#v4changes-nightscout-upload-only) abans d'actualitzar.
 
