@@ -77,9 +77,9 @@ Koraci izrade ažuriraju se umjesto vas: pri svakoj izradi vaš repozitorij pokr
 
 Aplikacija mora biti potpisana vašim vlastitim ključem. Uvijek koristite isti ključ, inače za ažuriranje morate deinstalirati AAPS (i izgubiti njegove postavke). Odaberite jednu od dvije kartice.
 
-`````{tab-set}
+```{tab-set}
 
-````{tab-item} Već imam spremište ključeva
+:::{tab-item} Već imam spremište ključeva
 Na primjer iz Android Studija (.jks).
 
 <label class="aapsb-label" for="aapsb-ksFile">Datoteka spremišta ključeva</label>
@@ -102,9 +102,9 @@ Na primjer iz Android Studija (.jks).
 </div>
 
 <button class="aapsb-btn" type="button" id="aapsb-haveGo">Provjeri i nastavi</button> <span class="aapsb-msg" id="aapsb-haveMsg"></span>
-````
+:::  
 
-````{tab-item} Izradi novi ključ
+:::{tab-item} Izradi novi ključ
 Prvi put izrađujete AAPS? Novi ključ izrađuje se ovdje, u vašem pregledniku. Ništa se nikamo ne šalje.
 
 <label class="aapsb-label" for="aapsb-newPass">Odaberite lozinku (najmanje 8 znakova, bez slova s dijakritičkim znakovima)</label>
@@ -130,39 +130,45 @@ Sve tri trebat će vam ako ikada budete izrađivali AAPS na drugi način, npr. s
 <button class="aapsb-btn" type="button" id="aapsb-downloadKs">Preuzmi sigurnosnu kopiju (aaps-keystore.jks)</button>
 
 </div>
-````
+:::  
 
-`````
+```
+
 (aaps-builder-setup-step3)=
+
 ## Korak 3 – Dajte ključ svom repozitoriju
-<span id="aapsb-s3wait">Finish step 2 first.</span>
 
-1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a>
+<span id="aapsb-s3wait">Najprije završite korak 2.</span>
 
-   Opens: <code class="aapsb-repoUrl"></code>
+1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Otvori stranicu s tajnama</a>
 
-   Getting "Page not found" (404)? Najprije provjerite jeste li u ovom pregledniku prijavljeni na github.com: GitHub prikazuje 404 za privatne repozitorije kada niste prijavljeni. Inače se vaše korisničko ime ili naziv repozitorija iz koraka 1 ne podudaraju s vašim repozitorijem: provjerite ih na github.com i upišite ih u koraku 1.
-2. Tap "Copy name", then paste it into the small "Name" field: `KEYSTORE_SET`
+   Otvara: <code class="aapsb-repoUrl"></code>
 
-<button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button>
-3. Tap "Copy secret", then paste the long code into the big "Secret" box: <code id="aapsb-secretPreview"></code>
+   Dobivate „Page not found“ (404)? Najprije provjerite jeste li u ovom pregledniku prijavljeni na github.com: GitHub prikazuje 404 za privatne repozitorije kada niste prijavljeni. Inače se vaše korisničko ime ili naziv repozitorija iz koraka 1 ne podudaraju s vašim repozitorijem: provjerite ih na github.com i upišite ih u koraku 1.
+2. Dodirnite „Kopiraj naziv“, a zatim ga zalijepite u malo polje „Name“: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Kopiraj naziv</button>
+3. Dodirnite „Kopiraj tajnu“, a zatim zalijepite dugi kod u veliko polje „Secret“: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Kopiraj tajnu</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span>
 
-<button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button>
-<span class="aapsb-msg" id="aapsb-copyMsg"></span>
-The secret is a very long code (thousands of characters), NOT the word KEYSTORE_SET. Najprije kopirajte i zalijepite naziv, a zatim dugi kod. 4. Dodirnite „Add secret“. Gotovo, ovo više nikada ne morate raditi.
+   Tajna je vrlo dugi kod (tisuće znakova), a NE riječ KEYSTORE_SET. Najprije kopirajte i zalijepite naziv, a zatim dugi kod.
+4. Dodirnite „Add secret“. Gotovo, ovo više nikada ne morate raditi.
+
 (aaps-builder-setup-step4)=
+
 ## Korak 4 – Izradite aplikaciju
 
 1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">Otvori stranicu za izradu</a>
 
    Otvara: <code class="aapsb-repoUrl"></code>
 
-   Dobivate „Page not found“ (404)? Najprije provjerite jeste li u ovom pregledniku prijavljeni na github.com: GitHub prikazuje 404 za privatne repozitorije kada niste prijavljeni. Inače se vaše korisničko ime ili naziv repozitorija iz koraka 1 ne podudaraju s vašim repozitorijem: provjerite ih na github.com i upišite ih u koraku 1. Umjesto toga otvorila se aplikacija GitHub? Dodirnite „RUN WORKFLOW“, provjerite verziju i varijantu i ponovno dodirnite „RUN WORKFLOW“. Ako aplikacija i dalje prikazuje „Nothing to see here“, povucite popis prema dolje da vidite svoju izradu.
+   Dobivate „Page not found“ (404)? Najprije provjerite jeste li u ovom pregledniku prijavljeni na github.com: GitHub prikazuje 404 za privatne repozitorije kada niste prijavljeni. Inače se vaše korisničko ime ili naziv repozitorija iz koraka 1 ne podudaraju s vašim repozitorijem: provjerite ih na github.com i upišite ih u koraku 1.
+
+   Umjesto toga otvorila se aplikacija GitHub? Dodirnite „RUN WORKFLOW“, provjerite verziju i varijantu i ponovno dodirnite „RUN WORKFLOW“. Ako aplikacija i dalje prikazuje „Nothing to see here“, povucite popis prema dolje da vidite svoju izradu.
 2. Ako se zatraži, kliknite zeleni gumb da omogućite workflowe.
-Popis workflowa prikazuje dva unosa: koristite „Build AAPS“. Zanemarite „AAPS Builder“: on sadrži korake izrade i nema gumb „Run workflow“.
+
+   Popis workflowa prikazuje dva unosa: koristite „Build AAPS“. Zanemarite „AAPS Builder“: on sadrži korake izrade i nema gumb „Run workflow“.
 3. Kliknite „Run workflow“, a zatim zeleni gumb „Run workflow“. „latest“ izrađuje najnoviju verziju AAPS-a. ***savjet:*** *drugu verziju možete izraditi tako da umjesto „latest“ upišete naziv njezine [oznake (tag)](https://github.com/nightscout/AndroidAPS/tags)*
 4. Pričekajte oko 15–30 minuta. Zelena kvačica znači da je izrada gotova.
-Želite li e-mail kada je izrada gotova? GitHub vam šalje e-mail samo kada izrada ne uspije. Da biste ga dobili i kada uspije: na github.com otvorite svoju profilnu sliku → Settings → Notifications → System → Actions i uklonite kvačicu s „Only notify for failed workflows“.
+
+   Želite li e-mail kada je izrada gotova? GitHub vam šalje e-mail samo kada izrada ne uspije. Da biste ga dobili i kada uspije: na github.com otvorite svoju profilnu sliku → Settings → Notifications → System → Actions i uklonite kvačicu s „Only notify for failed workflows“.
 
 ```{admonition} No "Build AAPS" / "Run workflow" button?
 :class: warning
@@ -408,8 +414,7 @@ Sve na ovoj stranici radi u vašem pregledniku. Vaš ključ i lozinke nikada se 
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
-  // Step 3 stays hidden until the key is ready. It is a plain list, not a <div>: Crowdin breaks a list
-  // in a <div> that stands directly after a heading.
+  // Step 3 stays hidden until the key is ready. It is a plain list in the text above.
   const step3List = $('openSecrets').closest('ol');
   if (step3List) step3List.hidden = true;
 
