@@ -60,7 +60,7 @@ Verzije s naslovom su najnovije izdanje za svaku verziju Androida (pogledajte ta
 
 ## Verzija 4.0.2
 
-Release date: 29-12-2026
+Datum izdanja: 29-12-2026
 
 4.0.2 mijenja način na koji glavni telefon koristi Nightscout. Prije ažuriranja pročitajte [Glavni telefon samo šalje podatke u Nightscout](#v4changes-nightscout-upload-only).
 
