@@ -77,9 +77,9 @@ Pașii de construire sunt actualizați pentru dumneavoastră: la fiecare constru
 
 Aplicația trebuie semnată cu propria cheie. Folosiți întotdeauna aceeași cheie, altfel trebuie să dezinstalați AAPS (și să pierdeți setările acesteia) pentru a actualiza. Alegeți una dintre cele două file.
 
-`````{tab-set}
+```{tab-set}
 
-````{tab-item} Am deja un keystore
+:::{tab-item} Am deja un keystore
 De exemplu din Android Studio (.jks).
 
 <label class="aapsb-label" for="aapsb-ksFile">Fișier keystore</label>
@@ -102,9 +102,9 @@ De exemplu din Android Studio (.jks).
 </div>
 
 <button class="aapsb-btn" type="button" id="aapsb-haveGo">Verificați și continuați</button> <span class="aapsb-msg" id="aapsb-haveMsg"></span>
-````
+:::  
 
-````{tab-item} Creez o cheie nouă
+:::{tab-item} Creez o cheie nouă
 Construiți AAPS pentru prima dată? O cheie nouă este creată aici, în browserul dumneavoastră. Nimic nu este trimis nicăieri.
 
 <label class="aapsb-label" for="aapsb-newPass">Alegeți o parolă (cel puțin 8 caractere, fără litere cu diacritice)</label>
@@ -130,32 +130,45 @@ Veți avea nevoie de toate trei dacă construiți vreodată AAPS în alt mod, de
 <button class="aapsb-btn" type="button" id="aapsb-downloadKs">Descărcați copia de rezervă (aaps-keystore.jks)</button>
 
 </div>
-````
+:::  
 
-`````
+```
+
 (aaps-builder-setup-step3)=
+
 ## Pasul 3 – Dați cheia depozitului dumneavoastră
 
-<div id="aapsb-s3wait">
-  Mai întâi terminați pasul 2.
-</div>
+<span id="aapsb-s3wait">Mai întâi terminați pasul 2.</span>
 
-<div id="aapsb-s3ready" hidden>
-  1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Deschideți pagina de secrete</a> Se deschide: <code class="aapsb-repoUrl"></code> Apare „Page not found” (pagina nu a fost găsită) (404)? Mai întâi verificați dacă v-ați conectat la github.com în acest browser: GitHub afișează 404 pentru depozitele private atunci când nu v-ați conectat. Altfel, numele de utilizator sau numele depozitului din pasul 1 nu corespunde depozitului dumneavoastră: verificați-le pe github.com și introduceți-le în pasul 1. 2. Apăsați „Copiați numele”, apoi lipiți-l în câmpul mic „Name” (nume): `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copiați numele</button> 3. Apăsați „Copiați secretul”, apoi lipiți codul lung în caseta mare „Secret”: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copiați secretul</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> Secretul este un cod foarte lung (mii de caractere), NU cuvântul KEYSTORE_SET. Copiați și lipiți mai întâi numele, apoi codul lung. 4. Apăsați „Add secret” (adăugare secret). Gata, nu mai trebuie să faceți asta niciodată.
-</div>
+1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Deschideți pagina de secrete</a>
+
+   Se deschide: <code class="aapsb-repoUrl"></code>
+
+   Apare „Page not found” (pagina nu a fost găsită) (404)? Mai întâi verificați dacă v-ați conectat la github.com în acest browser: GitHub afișează 404 pentru depozitele private atunci când nu v-ați conectat. Altfel, numele de utilizator sau numele depozitului din pasul 1 nu corespunde depozitului dumneavoastră: verificați-le pe github.com și introduceți-le în pasul 1.
+2. Apăsați „Copiați numele”, apoi lipiți-l în câmpul mic „Name” (nume): `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copiați numele</button>
+3. Apăsați „Copiați secretul”, apoi lipiți codul lung în caseta mare „Secret”: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copiați secretul</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span>
+
+   Secretul este un cod foarte lung (mii de caractere), NU cuvântul KEYSTORE_SET. Copiați și lipiți mai întâi numele, apoi codul lung.
+4. Apăsați „Add secret” (adăugare secret). Gata, nu mai trebuie să faceți asta niciodată.
+
 (aaps-builder-setup-step4)=
+
 ## Pasul 4 – Construirea aplicației
 
 1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">Deschideți pagina de construire</a>
 
    Se deschide: <code class="aapsb-repoUrl"></code>
 
-   Apare „Page not found” (pagina nu a fost găsită) (404)? Mai întâi verificați dacă v-ați conectat la github.com în acest browser: GitHub afișează 404 pentru depozitele private atunci când nu v-ați conectat. Altfel, numele de utilizator sau numele depozitului din pasul 1 nu corespunde depozitului dumneavoastră: verificați-le pe github.com și introduceți-le în pasul 1. S-a deschis în schimb aplicația GitHub? Apăsați „RUN WORKFLOW” (rulare workflow), verificați versiunea și varianta, apoi apăsați din nou „RUN WORKFLOW”. Dacă aplicația afișează în continuare „Nothing to see here” (nimic de văzut aici), trageți lista în jos pentru a vedea construirea dumneavoastră.
+   Apare „Page not found” (pagina nu a fost găsită) (404)? Mai întâi verificați dacă v-ați conectat la github.com în acest browser: GitHub afișează 404 pentru depozitele private atunci când nu v-ați conectat. Altfel, numele de utilizator sau numele depozitului din pasul 1 nu corespunde depozitului dumneavoastră: verificați-le pe github.com și introduceți-le în pasul 1.
+
+   S-a deschis în schimb aplicația GitHub? Apăsați „RUN WORKFLOW” (rulare workflow), verificați versiunea și varianta, apoi apăsați din nou „RUN WORKFLOW”. Dacă aplicația afișează în continuare „Nothing to see here” (nimic de văzut aici), trageți lista în jos pentru a vedea construirea dumneavoastră.
 2. Dacă vi se cere, faceți clic pe butonul verde pentru a activa workflow-urile.
-Lista de workflow-uri arată două intrări: folosiți „Build AAPS”. Ignorați „AAPS Builder”: conține pașii de construire și nu are buton „Run workflow”.
+
+   Lista de workflow-uri arată două intrări: folosiți „Build AAPS”. Ignorați „AAPS Builder”: conține pașii de construire și nu are buton „Run workflow”.
 3. Faceți clic pe „Run workflow” (rulare workflow), apoi pe butonul verde „Run workflow”. „latest” construiește cea mai nouă versiune AAPS. ***sfat:*** *puteți construi o altă versiune scriind numele [tag](https://github.com/nightscout/AndroidAPS/tags)-ului în loc de „latest”*
 4. Așteptați aproximativ 15–30 de minute. O bifă verde înseamnă că s-a terminat.
-Doriți un e-mail când construirea s-a terminat? GitHub vă trimite un e-mail doar când o construire eșuează. Pentru a primi unul și când construirea reușește: pe github.com, deschideți poza de profil → Settings (setări) → Notifications (notificări) → System (sistem) → Actions (acțiuni) și debifați „Only notify for failed workflows” (notifică doar pentru workflow-urile eșuate).
+
+   Doriți un e-mail când construirea s-a terminat? GitHub vă trimite un e-mail doar când o construire eșuează. Pentru a primi unul și când construirea reușește: pe github.com, deschideți poza de profil → Settings (setări) → Notifications (notificări) → System (sistem) → Actions (acțiuni) și debifați „Only notify for failed workflows” (notifică doar pentru workflow-urile eșuate).
 
 ```{admonition} No "Build AAPS" / "Run workflow" button?
 :class: warning
@@ -401,6 +414,10 @@ Tot ce se află pe această pagină rulează în browserul dumneavoastră. Cheia
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
+  // Step 3 stays hidden until the key is ready. It is a plain list in the text above.
+  const step3List = $('openSecrets').closest('ol');
+  if (step3List) step3List.hidden = true;
+
   let secretValue = null;
   function setSecret(ksBytes, storePass, alias, keyPass) {
     const raw = [bytesToB64(ksBytes), storePass, alias, keyPass].join('|');
@@ -408,7 +425,7 @@ Tot ce se află pe această pagină rulează în browserul dumneavoastră. Cheia
     $('secretPreview').textContent = secretValue.slice(0, 16) + '…';
     done(2);
     $('s3wait').hidden = true;
-    $('s3ready').hidden = false;
+    if (step3List) step3List.hidden = false;
   }
 
   // ---------- step 2a: existing keystore ----------

@@ -77,9 +77,9 @@ Your repository (내 저장소): <code class="aapsb-repoUrl"></code>
 
 앱은 반드시 자신의 키로 서명해야 합니다. 항상 같은 키를 사용하십시오. 다른 키를 사용하면 업데이트하기 위해 AAPS를 삭제해야 하고, AAPS의 설정도 잃게 됩니다. 두 탭 중 하나를 선택하십시오.
 
-`````{tab-set}
+```{tab-set}
 
-````{tab-item} I already have a keystore (이미 키 저장소가 있음)
+:::{tab-item} I already have a keystore (이미 키 저장소가 있음)
 예: Android Studio에서 만든 키 저장소(.jks).
 
 <label class="aapsb-label" for="aapsb-ksFile">Keystore file (키 저장소 파일)</label>
@@ -102,9 +102,9 @@ Your repository (내 저장소): <code class="aapsb-repoUrl"></code>
 </div>
 
 <button class="aapsb-btn" type="button" id="aapsb-haveGo">Check and continue (확인 후 계속)</button> <span class="aapsb-msg" id="aapsb-haveMsg"></span>
-````
+:::  
 
-````{tab-item} Create a new key (새 키 만들기)
+:::{tab-item} Create a new key (새 키 만들기)
 AAPS를 처음 빌드합니까? 새 키는 여기 브라우저 안에서 만들어집니다. 어디로도 아무것도 보내지지 않습니다.
 
 <label class="aapsb-label" for="aapsb-newPass">Choose a password (비밀번호 정하기: 8자 이상, 악센트가 있는 문자 사용 불가)</label>
@@ -130,32 +130,45 @@ AAPS를 처음 빌드합니까? 새 키는 여기 브라우저 안에서 만들�
 <button class="aapsb-btn" type="button" id="aapsb-downloadKs">Download backup (백업 다운로드, aaps-keystore.jks)</button>
 
 </div>
-````
+:::  
 
-`````
+```
+
 (aaps-builder-setup-step3)=
+
 ## 3단계 – 저장소에 키 넘겨주기
 
-<div id="aapsb-s3wait">
-  먼저 2단계를 마치십시오.
-</div>
+<span id="aapsb-s3wait">먼저 2단계를 마치십시오.</span>
 
-<div id="aapsb-s3ready" hidden>
-  1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page (secret 페이지 열기)</a> 열리는 주소: <code class="aapsb-repoUrl"></code> "Page not found"(404)가 표시됩니까? 먼저 이 브라우저에서 github.com에 로그인되어 있는지 확인하십시오: 로그인하지 않으면 GitHub는 비공개 저장소에 대해 404를 표시합니다. 그렇지 않다면 1단계의 사용자 이름 또는 저장소 이름이 실제 저장소와 맞지 않습니다: github.com에서 확인하고 1단계에 입력하십시오. 2. "Copy name"(이름 복사)을 누른 다음, 작은 "Name"(이름) 필드에 붙여 넣으십시오: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name (이름 복사)</button> 3. "Copy secret"(secret 복사)을 누른 다음, 긴 코드를 큰 "Secret" 상자에 붙여 넣으십시오: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret (secret 복사)</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> secret은 매우 긴 코드(수천 자)이며, KEYSTORE_SET이라는 단어가 아닙니다. 먼저 이름을 복사하여 붙여 넣고, 그다음 긴 코드를 복사하여 붙여 넣으십시오. 4. "Add secret"(secret 추가)을 누르십시오. 완료되었습니다. 이 작업은 다시 할 필요가 없습니다.
-</div>
+1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page (secret 페이지 열기)</a>
+
+   열리는 주소: <code class="aapsb-repoUrl"></code>
+
+   "Page not found"(404)가 표시됩니까? 먼저 이 브라우저에서 github.com에 로그인되어 있는지 확인하십시오: 로그인하지 않으면 GitHub는 비공개 저장소에 대해 404를 표시합니다. 그렇지 않다면 1단계의 사용자 이름 또는 저장소 이름이 실제 저장소와 맞지 않습니다: github.com에서 확인하고 1단계에 입력하십시오.
+2. "Copy name"(이름 복사)을 누른 다음, 작은 "Name"(이름) 필드에 붙여 넣으십시오: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name (이름 복사)</button>
+3. "Copy secret"(secret 복사)을 누른 다음, 긴 코드를 큰 "Secret" 상자에 붙여 넣으십시오: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret (secret 복사)</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span>
+
+   secret은 매우 긴 코드(수천 자)이며, KEYSTORE_SET이라는 단어가 아닙니다. 먼저 이름을 복사하여 붙여 넣고, 그다음 긴 코드를 복사하여 붙여 넣으십시오.
+4. "Add secret"(secret 추가)을 누르십시오. 완료되었습니다. 이 작업은 다시 할 필요가 없습니다.
+
 (aaps-builder-setup-step4)=
+
 ## 4단계 – 앱 빌드
 
 1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">Open the build page (빌드 페이지 열기)</a>
 
    열리는 주소: <code class="aapsb-repoUrl"></code>
 
-   "Page not found"(404)가 표시됩니까? 먼저 이 브라우저에서 github.com에 로그인되어 있는지 확인하십시오: 로그인하지 않으면 GitHub는 비공개 저장소에 대해 404를 표시합니다. 그렇지 않다면 1단계의 사용자 이름 또는 저장소 이름이 실제 저장소와 맞지 않습니다: github.com에서 확인하고 1단계에 입력하십시오. 대신 GitHub 앱이 열렸습니까? "RUN WORKFLOW"를 누르고, 버전과 변형을 확인한 다음 "RUN WORKFLOW"를 다시 누르십시오. 앱에 계속 "Nothing to see here"(여기에 표시할 항목 없음)가 표시되면, 목록을 아래로 당겨 빌드를 표시하십시오.
+   "Page not found"(404)가 표시됩니까? 먼저 이 브라우저에서 github.com에 로그인되어 있는지 확인하십시오: 로그인하지 않으면 GitHub는 비공개 저장소에 대해 404를 표시합니다. 그렇지 않다면 1단계의 사용자 이름 또는 저장소 이름이 실제 저장소와 맞지 않습니다: github.com에서 확인하고 1단계에 입력하십시오.
+
+   대신 GitHub 앱이 열렸습니까? "RUN WORKFLOW"를 누르고, 버전과 변형을 확인한 다음 "RUN WORKFLOW"를 다시 누르십시오. 앱에 계속 "Nothing to see here"(여기에 표시할 항목 없음)가 표시되면, 목록을 아래로 당겨 빌드를 표시하십시오.
 2. 요청되면 초록색 버튼을 클릭하여 워크플로를 활성화하십시오.
-워크플로 목록에 두 항목이 표시됩니다: "Build AAPS"를 사용하십시오. "AAPS Builder"는 무시하십시오: 이것은 빌드 단계를 담고 있으며 "Run workflow" 버튼이 없습니다.
+
+   워크플로 목록에 두 항목이 표시됩니다: "Build AAPS"를 사용하십시오. "AAPS Builder"는 무시하십시오: 이것은 빌드 단계를 담고 있으며 "Run workflow" 버튼이 없습니다.
 3. "Run workflow"(워크플로 실행)를 클릭한 다음, 초록색 "Run workflow" 버튼을 클릭하십시오. "latest"는 최신 AAPS 버전을 빌드합니다. ***팁:*** *"latest" 대신 다른 버전의 [태그](https://github.com/nightscout/AndroidAPS/tags) 이름을 입력하면 그 버전을 빌드할 수 있습니다*
 4. 15–30분 정도 기다리십시오. 초록색 체크 표시가 나타나면 완료된 것입니다.
-빌드가 끝나면 이메일을 받고 싶습니까? GitHub는 빌드가 실패한 경우에만 이메일을 보냅니다. 성공했을 때도 이메일을 받으려면: github.com에서 프로필 사진 → Settings → Notifications → System → Actions를 열고 "Only notify for failed workflows"(실패한 워크플로만 알림)의 체크를 해제하십시오.
+
+   빌드가 끝나면 이메일을 받고 싶습니까? GitHub는 빌드가 실패한 경우에만 이메일을 보냅니다. 성공했을 때도 이메일을 받으려면: github.com에서 프로필 사진 → Settings → Notifications → System → Actions를 열고 "Only notify for failed workflows"(실패한 워크플로만 알림)의 체크를 해제하십시오.
 
 ```{admonition} No "Build AAPS" / "Run workflow" button?
 :class: warning
@@ -401,6 +414,10 @@ APK를 Google Drive에도 저장하고 싶습니까(기간 제한 없이 보관)
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
+  // Step 3 stays hidden until the key is ready. It is a plain list in the text above.
+  const step3List = $('openSecrets').closest('ol');
+  if (step3List) step3List.hidden = true;
+
   let secretValue = null;
   function setSecret(ksBytes, storePass, alias, keyPass) {
     const raw = [bytesToB64(ksBytes), storePass, alias, keyPass].join('|');
@@ -408,7 +425,7 @@ APK를 Google Drive에도 저장하고 싶습니까(기간 제한 없이 보관)
     $('secretPreview').textContent = secretValue.slice(0, 16) + '…';
     done(2);
     $('s3wait').hidden = true;
-    $('s3ready').hidden = false;
+    if (step3List) step3List.hidden = false;
   }
 
   // ---------- step 2a: existing keystore ----------

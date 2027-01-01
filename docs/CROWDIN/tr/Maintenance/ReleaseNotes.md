@@ -60,7 +60,7 @@ Başlıklı sürümler, her Android sürümü için en son yayınlanan sürümle
 
 ## Sürüm 4.0.2
 
-Release date: 29-12-2026
+Yayınlanma tarihi: 29-12-2026
 
 4.0.2, ana telefonun Nightscout'u kullanma şeklini değiştirir. Güncellemeden önce lütfen [Ana telefon Nightscout'a yalnızca veri yükler](#v4changes-nightscout-upload-only) bölümünü okuyun.
 

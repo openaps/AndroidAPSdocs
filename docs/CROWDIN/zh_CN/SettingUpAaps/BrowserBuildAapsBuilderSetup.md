@@ -77,9 +77,9 @@
 
 应用必须用您自己的密钥签名。请始终使用同一个密钥，否则更新时您必须卸载 AAPS（并丢失它的设置）。请选择两个标签页中的一个。
 
-`````{tab-set}
+```{tab-set}
 
-````{tab-item} 我已有密钥库
+:::{tab-item} 我已有密钥库
 例如来自 Android Studio（.jks）。
 
 <label class="aapsb-label" for="aapsb-ksFile">密钥库文件</label>
@@ -102,9 +102,9 @@
 </div>
 
 <button class="aapsb-btn" type="button" id="aapsb-haveGo">检查并继续</button> <span class="aapsb-msg" id="aapsb-haveMsg"></span>
-````
+:::  
 
-````{tab-item} 创建新密钥
+:::{tab-item} 创建新密钥
 第一次构建 AAPS？新密钥会在这里、在您的浏览器中创建。不会发送到任何地方。
 
 <label class="aapsb-label" for="aapsb-newPass">选择一个密码（至少 8 个字符，不要使用带重音符号的字母）</label>
@@ -130,32 +130,45 @@
 <button class="aapsb-btn" type="button" id="aapsb-downloadKs">下载备份（aaps-keystore.jks）</button>
 
 </div>
-````
+:::  
 
-`````
+```
+
 (aaps-builder-setup-step3)=
+
 ## 第 3 步 – 把密钥交给您的仓库
 
-<div id="aapsb-s3wait">
-  请先完成第 2 步。
-</div>
+<span id="aapsb-s3wait">请先完成第 2 步。</span>
 
-<div id="aapsb-s3ready" hidden>
-  1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">打开 secret 页面</a> 打开：<code class="aapsb-repoUrl"></code> 出现“Page not found”（404）？请先检查您是否已在此浏览器中登录 github.com：未登录时，GitHub 对私有仓库显示 404。否则，第 1 步中的用户名或仓库名称与您的仓库不一致：请在 github.com 上核对，并在第 1 步中输入正确的名称。 2. 点击“复制名称”，然后把它粘贴到小的“Name”字段中：`KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">复制名称</button> 3. 点击“复制 secret”，然后把这段长代码粘贴到大的“Secret”框中：<code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">复制 secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> secret 是一段很长的代码（几千个字符），而不是 KEYSTORE_SET 这个词。请先复制并粘贴名称，再复制并粘贴长代码。 4. 点击“Add secret”。完成，您以后不需要再做这一步。
-</div>
+1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">打开 secret 页面</a>
+
+   打开：<code class="aapsb-repoUrl"></code>
+
+   出现“Page not found”（404）？请先检查您是否已在此浏览器中登录 github.com：未登录时，GitHub 对私有仓库显示 404。否则，第 1 步中的用户名或仓库名称与您的仓库不一致：请在 github.com 上核对，并在第 1 步中输入正确的名称。
+2. 点击“复制名称”，然后把它粘贴到小的“Name”字段中：`KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">复制名称</button>
+3. 点击“复制 secret”，然后把这段长代码粘贴到大的“Secret”框中：<code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">复制 secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span>
+
+   secret 是一段很长的代码（几千个字符），而不是 KEYSTORE_SET 这个词。请先复制并粘贴名称，再复制并粘贴长代码。
+4. 点击“Add secret”。完成，您以后不需要再做这一步。
+
 (aaps-builder-setup-step4)=
+
 ## 第 4 步 – 构建应用
 
 1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">打开构建页面</a>
 
    打开：<code class="aapsb-repoUrl"></code>
 
-   出现“Page not found”（404）？请先检查您是否已在此浏览器中登录 github.com：未登录时，GitHub 对私有仓库显示 404。否则，第 1 步中的用户名或仓库名称与您的仓库不一致：请在 github.com 上核对，并在第 1 步中输入正确的名称。 打开的是 GitHub 应用？点击“RUN WORKFLOW”，检查版本和变体，然后再次点击“RUN WORKFLOW”。如果应用仍然显示“Nothing to see here”，请向下拉动列表以显示您的构建。
+   出现“Page not found”（404）？请先检查您是否已在此浏览器中登录 github.com：未登录时，GitHub 对私有仓库显示 404。否则，第 1 步中的用户名或仓库名称与您的仓库不一致：请在 github.com 上核对，并在第 1 步中输入正确的名称。
+
+   打开的是 GitHub 应用？点击“RUN WORKFLOW”，检查版本和变体，然后再次点击“RUN WORKFLOW”。如果应用仍然显示“Nothing to see here”，请向下拉动列表以显示您的构建。
 2. 如果有提示，请点击绿色按钮启用工作流。
-工作流列表中有两项：请使用“Build AAPS”。请忽略“AAPS Builder”：它保存构建步骤，没有“Run workflow”按钮。
+
+   工作流列表中有两项：请使用“Build AAPS”。请忽略“AAPS Builder”：它保存构建步骤，没有“Run workflow”按钮。
 3. 点击“Run workflow”，然后点击绿色的“Run workflow”按钮。 “latest”会构建最新的 AAPS 版本。***提示：****您可以输入其他版本的 [tag](https://github.com/nightscout/AndroidAPS/tags)（标签）名称来代替“latest”，从而构建该版本*
 4. 请等待大约 15–30 分钟。出现绿色对勾表示构建完成。
-想在构建完成时收到电子邮件？ GitHub 只在构建失败时给您发电子邮件。如果构建成功时也想收到邮件：在 github.com 上，打开您的头像 → Settings → Notifications → System → Actions，然后取消勾选“Only notify for failed workflows”。
+
+   想在构建完成时收到电子邮件？ GitHub 只在构建失败时给您发电子邮件。如果构建成功时也想收到邮件：在 github.com 上，打开您的头像 → Settings → Notifications → System → Actions，然后取消勾选“Only notify for failed workflows”。
 
 ```{admonition} No "Build AAPS" / "Run workflow" button?
 :class: warning
@@ -401,6 +414,10 @@ APK 不会显示在您仓库的“Code”下，只显示在构建页面上。它
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
+  // Step 3 stays hidden until the key is ready. It is a plain list in the text above.
+  const step3List = $('openSecrets').closest('ol');
+  if (step3List) step3List.hidden = true;
+
   let secretValue = null;
   function setSecret(ksBytes, storePass, alias, keyPass) {
     const raw = [bytesToB64(ksBytes), storePass, alias, keyPass].join('|');
@@ -408,7 +425,7 @@ APK 不会显示在您仓库的“Code”下，只显示在构建页面上。它
     $('secretPreview').textContent = secretValue.slice(0, 16) + '…';
     done(2);
     $('s3wait').hidden = true;
-    $('s3ready').hidden = false;
+    if (step3List) step3List.hidden = false;
   }
 
   // ---------- step 2a: existing keystore ----------

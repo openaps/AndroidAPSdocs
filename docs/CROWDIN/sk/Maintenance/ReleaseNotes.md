@@ -60,7 +60,7 @@ Verzie s nadpisom sú posledné vydania pre každú verziu Androidu (pozrite tab
 
 ## Verzia 4.0.2
 
-Release date: 29-12-2026
+Dátum vydania: 29.12.2026
 
 4.0.2 mení spôsob, akým hlavný telefón používa Nightscout. Pred aktualizáciou si, prosím, prečítajte [Hlavný telefón do Nightscoutu iba nahráva](#v4changes-nightscout-upload-only).
 

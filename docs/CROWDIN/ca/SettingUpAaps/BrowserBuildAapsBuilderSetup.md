@@ -77,9 +77,9 @@ Els passos de compilació s'actualitzen sols: a cada compilació, el vostre repo
 
 L'aplicació s'ha de signar amb la vostra pròpia clau. Feu servir sempre la mateixa clau. Si no, per actualitzar haureu de desinstal·lar AAPS (i perdreu la seva configuració). Trieu una de les dues pestanyes.
 
-`````{tab-set}
+```{tab-set}
 
-````{tab-item} Ja tinc un magatzem de claus
+:::{tab-item} Ja tinc un magatzem de claus
 Per exemple, d'Android Studio (.jks).
 
 <label class="aapsb-label" for="aapsb-ksFile">Fitxer del magatzem de claus</label>
@@ -102,9 +102,9 @@ Per exemple, d'Android Studio (.jks).
 </div>
 
 <button class="aapsb-btn" type="button" id="aapsb-haveGo">Comprovar i continuar</button> <span class="aapsb-msg" id="aapsb-haveMsg"></span>
-````
+:::  
 
-````{tab-item} Crear una clau nova
+:::{tab-item} Crear una clau nova
 És la primera vegada que compileu AAPS? Aquí, al vostre navegador, es crea una clau nova. No s'envia res enlloc.
 
 <label class="aapsb-label" for="aapsb-newPass">Trieu una contrasenya (com a mínim 8 caràcters, sense lletres accentuades)</label>
@@ -130,32 +130,45 @@ Les necessitareu totes tres si algun dia compileu AAPS d'una altra manera, p. ex
 <button class="aapsb-btn" type="button" id="aapsb-downloadKs">Descarregar còpia de seguretat (aaps-keystore.jks)</button>
 
 </div>
-````
+:::  
 
-`````
+```
+
 (aaps-builder-setup-step3)=
+
 ## Pas 3 – Doneu la clau al vostre repositori
 
-<div id="aapsb-s3wait">
-  Primer acabeu el pas 2.
-</div>
+<span id="aapsb-s3wait">Primer acabeu el pas 2.</span>
 
-<div id="aapsb-s3ready" hidden>
-  1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Obrir la pàgina de secrets</a> S'obre: <code class="aapsb-repoUrl"></code> Rebeu «Page not found» (404)? Primer comproveu que heu iniciat la sessió a github.com en aquest navegador: GitHub mostra 404 per als repositoris privats quan no heu iniciat la sessió. Si no és això, el nom d'usuari o el nom del repositori del pas 1 no coincideixen amb el vostre repositori: comproveu-los a github.com i escriviu-los al pas 1. 2. Toqueu «Copiar nom» i enganxeu-lo al camp petit «Name»: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copiar nom</button> 3. Toqueu «Copiar secret» i enganxeu el codi llarg a la casella gran «Secret»: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copiar secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> El secret és un codi molt llarg (milers de caràcters), NO la paraula KEYSTORE_SET. Copieu i enganxeu primer el nom i després el codi llarg. 4. Toqueu «Add secret». Fet. No ho haureu de tornar a fer mai més.
-</div>
+1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Obrir la pàgina de secrets</a>
+
+   S'obre: <code class="aapsb-repoUrl"></code>
+
+   Rebeu «Page not found» (404)? Primer comproveu que heu iniciat la sessió a github.com en aquest navegador: GitHub mostra 404 per als repositoris privats quan no heu iniciat la sessió. Si no és això, el nom d'usuari o el nom del repositori del pas 1 no coincideixen amb el vostre repositori: comproveu-los a github.com i escriviu-los al pas 1.
+2. Toqueu «Copiar nom» i enganxeu-lo al camp petit «Name»: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copiar nom</button>
+3. Toqueu «Copiar secret» i enganxeu el codi llarg a la casella gran «Secret»: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copiar secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span>
+
+   El secret és un codi molt llarg (milers de caràcters), NO la paraula KEYSTORE_SET. Copieu i enganxeu primer el nom i després el codi llarg.
+4. Toqueu «Add secret». Fet. No ho haureu de tornar a fer mai més.
+
 (aaps-builder-setup-step4)=
+
 ## Pas 4 – Compileu l'aplicació
 
 1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">Obrir la pàgina de compilació</a>
 
    S'obre: <code class="aapsb-repoUrl"></code>
 
-   Rebeu «Page not found» (404)? Primer comproveu que heu iniciat la sessió a github.com en aquest navegador: GitHub mostra 404 per als repositoris privats quan no heu iniciat la sessió. Si no és això, el nom d'usuari o el nom del repositori del pas 1 no coincideixen amb el vostre repositori: comproveu-los a github.com i escriviu-los al pas 1. S'ha obert l'aplicació de GitHub? Toqueu «RUN WORKFLOW», comproveu la versió i la variant, i toqueu «RUN WORKFLOW» una altra vegada. Si l'aplicació encara mostra «Nothing to see here», estireu la llista cap avall per veure la vostra compilació.
+   Rebeu «Page not found» (404)? Primer comproveu que heu iniciat la sessió a github.com en aquest navegador: GitHub mostra 404 per als repositoris privats quan no heu iniciat la sessió. Si no és això, el nom d'usuari o el nom del repositori del pas 1 no coincideixen amb el vostre repositori: comproveu-los a github.com i escriviu-los al pas 1.
+
+   S'ha obert l'aplicació de GitHub? Toqueu «RUN WORKFLOW», comproveu la versió i la variant, i toqueu «RUN WORKFLOW» una altra vegada. Si l'aplicació encara mostra «Nothing to see here», estireu la llista cap avall per veure la vostra compilació.
 2. Si us ho demana, feu clic al botó verd per activar els workflows.
-La llista de workflows mostra dues entrades: feu servir «Build AAPS». No feu cas de «AAPS Builder»: conté els passos de compilació i no té cap botó «Run workflow».
+
+   La llista de workflows mostra dues entrades: feu servir «Build AAPS». No feu cas de «AAPS Builder»: conté els passos de compilació i no té cap botó «Run workflow».
 3. Feu clic a «Run workflow» i després al botó verd «Run workflow». «latest» compila la versió més nova d'AAPS. ***consell:*** *podeu compilar una altra versió si escriviu el nom de la seva [etiqueta (tag)](https://github.com/nightscout/AndroidAPS/tags) en lloc de «latest»*
 4. Espereu uns 15–30 minuts. Una marca verda vol dir que ja ha acabat.
-Voleu rebre un correu electrònic quan acabi la compilació? GitHub només us envia un correu quan una compilació falla. Per rebre'n també un quan acaba bé: a github.com, obriu la vostra foto de perfil → Settings → Notifications → System → Actions, i desmarqueu «Only notify for failed workflows».
+
+   Voleu rebre un correu electrònic quan acabi la compilació? GitHub només us envia un correu quan una compilació falla. Per rebre'n també un quan acaba bé: a github.com, obriu la vostra foto de perfil → Settings → Notifications → System → Actions, i desmarqueu «Only notify for failed workflows».
 
 ```{admonition} No "Build AAPS" / "Run workflow" button?
 :class: warning
@@ -401,6 +414,10 @@ Tot el que hi ha en aquesta pàgina funciona al vostre navegador. La vostra clau
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
+  // Step 3 stays hidden until the key is ready. It is a plain list in the text above.
+  const step3List = $('openSecrets').closest('ol');
+  if (step3List) step3List.hidden = true;
+
   let secretValue = null;
   function setSecret(ksBytes, storePass, alias, keyPass) {
     const raw = [bytesToB64(ksBytes), storePass, alias, keyPass].join('|');
@@ -408,7 +425,7 @@ Tot el que hi ha en aquesta pàgina funciona al vostre navegador. La vostra clau
     $('secretPreview').textContent = secretValue.slice(0, 16) + '…';
     done(2);
     $('s3wait').hidden = true;
-    $('s3ready').hidden = false;
+    if (step3List) step3List.hidden = false;
   }
 
   // ---------- step 2a: existing keystore ----------

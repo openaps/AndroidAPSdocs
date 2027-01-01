@@ -4,7 +4,7 @@
 :depth: 2
 ```
 
-Sobald der Client gekoppelt ist, können die meisten Anpassungen aus der Ferne (temporäre Ziele, Kohlenhydrate, Profilwechsel und Boli) mit der [**AAPSClient**-App](../RemoteFeatures/RemoteMonitoring.md) auf einem Android-Smartphone mit Internetverbindung vorgenommen werden, siehe [Master ↔ Client-Steuerung](#client-master-control) (eine iPhone-Version von **AAPSClient** ist in Entwicklung, siehe [AAPSClient](AapsClient.md)). SMS-Befehle bleiben eine Alternative, die ohne Internet funktioniert, und die einzige Möglichkeit zur Remote-Steuerung, wenn Du ein iPhone als Follower nutzt und noch kein **AAPSClient** hast.
+Sobald der Client gekoppelt ist, können die meisten Remote-Anpassungen (temporäre Ziele, Kohlenhydrate, Profilwechsel und Boli) mit der [**AAPSClient**-App](../RemoteFeatures/RemoteMonitoring.md) auf einem Android-Smartphone mit Internetverbindung vorgenommen werden, siehe [Master ↔ Client-Steuerung](#client-master-control) (eine iPhone-Version von **AAPSClient** ist in Entwicklung, siehe [AAPSClient](AapsClient.md)). SMS-Befehle bleiben eine Alternative, die ohne Internet funktioniert, und die einzige Möglichkeit zur Remote-Steuerung, wenn Du ein iPhone als Follower nutzt und noch kein **AAPSClient** hast.
 
 **SMS-Befehle sind wirklich hilfreich:**
 1. Für die tägliche Remote-Steuerung

@@ -60,7 +60,7 @@ Versionen mit eigener Überschrift sind jeweils die letzte Version für eine And
 
 ## Version 4.0.2
 
-Release date: 29-12-2026
+Erscheinungsdatum: 29.12.2026
 
 4.0.2 ändert, wie das Haupt-Smartphone Nightscout nutzt. Bitte lies [Das Haupt-Smartphone lädt nur noch zu Nightscout hoch](#v4changes-nightscout-upload-only), bevor Du aktualisierst.
 
@@ -68,7 +68,7 @@ Release date: 29-12-2026
 
 ```{admonition} The main phone only uploads to Nightscout
 :class: important
-Das Haupt-Smartphone übernimmt keine Behandlungen, temporären Ziele, Profiländerungen oder Änderungen des Betriebsmodus mehr, die auf der Nightscout-Website oder in anderen Apps eingegeben wurden. Um Änderungen von einem anderen Smartphone aus vorzunehmen, nutze einen gekoppelten [AAPSClient](../RemoteFeatures/ClientMasterControl.md) und schalte auf dem Haupt-Smartphone **Client-Steuerung erlauben** ein.
+Das Haupt-Smartphone übernimmt keine Behandlungen, temporäre Ziele, Profiländerungen oder Änderungen des AAPS-Modus mehr, die auf der Nightscout-Website oder in anderen Apps eingegeben wurden. Um Änderungen von einem anderen Smartphone aus vorzunehmen, nutze einen gekoppelten [AAPSClient](../RemoteFeatures/ClientMasterControl.md) und schalte auf dem Haupt-Smartphone **Client-Steuerung erlauben** ein.
 ```
 
 **Neu**
@@ -170,7 +170,7 @@ Erscheinungsdatum: 30.11.2026
 - Zugriffsschutz und Einstellungen @MilosKozak:
   - Eine Abfrage für alle Anfragen, das Master-Passwort funktioniert immer, der Fingerabdruck wird erneut abgefragt, wenn das System ihn gestoppt hat
   - Einstellungsspeicher: sichereres Schreiben und sicherere Keystore-Verwaltung
-  - Beim Umschalten eines Plugins wird das Einstellungs-Passwort abgefragt, auch aus der Suche (siehe [Konfiguration](../SettingUpAaps/ConfigBuilder.md))
+  - Beim Umschalten eines Moduls wird das Einstellungs-Passwort abgefragt, auch aus der Suche (siehe [Konfiguration](../SettingUpAaps/ConfigBuilder.md))
   - Der SMS-Kommunikator bleibt nach einem Upgrade von 3.x aktiviert
   - Import: Das Insulin einer 3.x-Sicherung wird zur Insulinliste hinzugefügt
 - Benachrichtigungen: Der Ton stoppt, wenn ein dringender Alarm ohne Aktionen weggewischt wird @jbr7rr

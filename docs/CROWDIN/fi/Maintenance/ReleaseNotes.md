@@ -60,7 +60,7 @@ Otsikolla merkityt versiot ovat kunkin Android-version uusin julkaisu (katso yll
 
 ## Versio 4.0.2
 
-Release date: 29-12-2026
+Julkaisupäivä: 29-12-2026
 
 4.0.2 muuttaa sitä, miten pääpuhelin käyttää Nightscoutia. Lue [Pääpuhelin vain lähettää tietoja Nightscoutiin](#v4changes-nightscout-upload-only) ennen kuin päivität.
 

@@ -77,9 +77,9 @@ Kūrimo žingsniai atnaujinami už jus: kiekvieno kūrimo metu jūsų saugykla p
 
 Programėlė turi būti pasirašyta jūsų nuosavu raktu. Visada naudokite tą patį raktą, kitaip norėdami atnaujinti turėsite pašalinti AAPS (ir prarasite jos nustatymus). Pasirinkite vieną iš dviejų skirtukų.
 
-`````{tab-set}
+```{tab-set}
 
-````{tab-item} I already have a keystore
+:::{tab-item} I already have a keystore
 Pavyzdžiui, iš Android Studio (.jks).
 
 <label class="aapsb-label" for="aapsb-ksFile">Keystore file</label>
@@ -102,9 +102,9 @@ Pavyzdžiui, iš Android Studio (.jks).
 </div>
 
 <button class="aapsb-btn" type="button" id="aapsb-haveGo">Check and continue</button> <span class="aapsb-msg" id="aapsb-haveMsg"></span>
-````
+:::  
 
-````{tab-item} Create a new key
+:::{tab-item} Create a new key
 Pirmą kartą kuriate AAPS? Naujas raktas sukuriamas čia, jūsų naršyklėje. Niekas niekur nesiunčiama.
 
 <label class="aapsb-label" for="aapsb-newPass">Sugalvokite slaptažodį (bent 8 simboliai, be raidžių su diakritiniais ženklais)</label>
@@ -130,32 +130,45 @@ Visų trijų jums prireiks, jei kada nors kursite AAPS kitu būdu, pvz., su Andr
 <button class="aapsb-btn" type="button" id="aapsb-downloadKs">Download backup (aaps-keystore.jks)</button>
 
 </div>
-````
+:::  
 
-`````
+```
+
 (aaps-builder-setup-step3)=
+
 ## 3 žingsnis – Perduokite raktą savo saugyklai
 
-<div id="aapsb-s3wait">
-  Pirmiausia užbaikite 2 žingsnį.
-</div>
+<span id="aapsb-s3wait">Pirmiausia užbaikite 2 žingsnį.</span>
 
-<div id="aapsb-s3ready" hidden>
-  1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a> Atidaro: <code class="aapsb-repoUrl"></code> Rodoma „Page not found“ (404)? Pirmiausia patikrinkite, ar šioje naršyklėje esate prisijungę prie github.com: kai nesate prisijungę, GitHub privačioms saugykloms rodo 404. Kitu atveju jūsų naudotojo vardas arba saugyklos pavadinimas 1 žingsnyje nesutampa su jūsų saugykla: patikrinkite juos github.com ir įveskite 1 žingsnyje. 2. Spauskite „Copy name“, tada įklijuokite jį į mažą lauką „Name“: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button> 3. Spauskite „Copy secret“, tada įklijuokite ilgą kodą į didelį lauką „Secret“: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> Slaptoji reikšmė (secret) yra labai ilgas kodas (tūkstančiai simbolių), O NE žodis KEYSTORE_SET. Pirmiausia nukopijuokite ir įklijuokite pavadinimą, tada ilgą kodą. 4. Spauskite „Add secret“. Baigta, to daryti daugiau niekada nereikės.
-</div>
+1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a>
+
+   Atidaro: <code class="aapsb-repoUrl"></code>
+
+   Rodoma „Page not found“ (404)? Pirmiausia patikrinkite, ar šioje naršyklėje esate prisijungę prie github.com: kai nesate prisijungę, GitHub privačioms saugykloms rodo 404. Kitu atveju jūsų naudotojo vardas arba saugyklos pavadinimas 1 žingsnyje nesutampa su jūsų saugykla: patikrinkite juos github.com ir įveskite 1 žingsnyje.
+2. Spauskite „Copy name“, tada įklijuokite jį į mažą lauką „Name“: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button>
+3. Spauskite „Copy secret“, tada įklijuokite ilgą kodą į didelį lauką „Secret“: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span>
+
+   Slaptoji reikšmė (secret) yra labai ilgas kodas (tūkstančiai simbolių), O NE žodis KEYSTORE_SET. Pirmiausia nukopijuokite ir įklijuokite pavadinimą, tada ilgą kodą.
+4. Spauskite „Add secret“. Baigta, to daryti daugiau niekada nereikės.
+
 (aaps-builder-setup-step4)=
+
 ## 4 žingsnis – Sukurkite programėlę
 
 1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">Open the build page</a>
 
    Atidaro: <code class="aapsb-repoUrl"></code>
 
-   Rodoma „Page not found“ (404)? Pirmiausia patikrinkite, ar šioje naršyklėje esate prisijungę prie github.com: kai nesate prisijungę, GitHub privačioms saugykloms rodo 404. Kitu atveju jūsų naudotojo vardas arba saugyklos pavadinimas 1 žingsnyje nesutampa su jūsų saugykla: patikrinkite juos github.com ir įveskite 1 žingsnyje. Vietoj to atsidarė GitHub programėlė? Spauskite „RUN WORKFLOW“, patikrinkite versiją ir variantą, tada vėl spauskite „RUN WORKFLOW“. Jei programėlėje vis dar rodoma „Nothing to see here“, patraukite sąrašą žemyn, kad pamatytumėte savo kūrimą.
+   Rodoma „Page not found“ (404)? Pirmiausia patikrinkite, ar šioje naršyklėje esate prisijungę prie github.com: kai nesate prisijungę, GitHub privačioms saugykloms rodo 404. Kitu atveju jūsų naudotojo vardas arba saugyklos pavadinimas 1 žingsnyje nesutampa su jūsų saugykla: patikrinkite juos github.com ir įveskite 1 žingsnyje.
+
+   Vietoj to atsidarė GitHub programėlė? Spauskite „RUN WORKFLOW“, patikrinkite versiją ir variantą, tada vėl spauskite „RUN WORKFLOW“. Jei programėlėje vis dar rodoma „Nothing to see here“, patraukite sąrašą žemyn, kad pamatytumėte savo kūrimą.
 2. Jei paprašys, spustelėkite žalią mygtuką, kad įjungtumėte darbo eigas (workflows).
-Darbo eigų sąraše yra du įrašai: naudokite „Build AAPS“. „AAPS Builder“ nekreipkite dėmesio: jame yra kūrimo žingsniai ir nėra mygtuko „Run workflow“.
+
+   Darbo eigų sąraše yra du įrašai: naudokite „Build AAPS“. „AAPS Builder“ nekreipkite dėmesio: jame yra kūrimo žingsniai ir nėra mygtuko „Run workflow“.
 3. Spauskite „Run workflow“, tada žalią mygtuką „Run workflow“. „latest“ sukuria naujausią AAPS versiją. ***patarimas:*** *galite sukurti kitą versiją, vietoj „latest“ įvesdami jos [žymos (tag)](https://github.com/nightscout/AndroidAPS/tags) pavadinimą*
 4. Palaukite apie 15–30 minučių. Žalia varnelė reiškia, kad kūrimas baigtas.
-Norite gauti el. laišką, kai kūrimas baigsis? GitHub siunčia el. laišką tik tada, kai kūrimas nepavyksta. Kad laišką gautumėte ir tada, kai kūrimas pavyksta: github.com atidarykite savo profilio nuotrauką → Settings → Notifications → System → Actions ir nuimkite žymę „Only notify for failed workflows“.
+
+   Norite gauti el. laišką, kai kūrimas baigsis? GitHub siunčia el. laišką tik tada, kai kūrimas nepavyksta. Kad laišką gautumėte ir tada, kai kūrimas pavyksta: github.com atidarykite savo profilio nuotrauką → Settings → Notifications → System → Actions ir nuimkite žymę „Only notify for failed workflows“.
 
 ```{admonition} No "Build AAPS" / "Run workflow" button?
 :class: warning
@@ -401,6 +414,10 @@ Viskas šiame puslapyje veikia jūsų naršyklėje. Jūsų raktas ir slaptažod�
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
+  // Step 3 stays hidden until the key is ready. It is a plain list in the text above.
+  const step3List = $('openSecrets').closest('ol');
+  if (step3List) step3List.hidden = true;
+
   let secretValue = null;
   function setSecret(ksBytes, storePass, alias, keyPass) {
     const raw = [bytesToB64(ksBytes), storePass, alias, keyPass].join('|');
@@ -408,7 +425,7 @@ Viskas šiame puslapyje veikia jūsų naršyklėje. Jūsų raktas ir slaptažod�
     $('secretPreview').textContent = secretValue.slice(0, 16) + '…';
     done(2);
     $('s3wait').hidden = true;
-    $('s3ready').hidden = false;
+    if (step3List) step3List.hidden = false;
   }
 
   // ---------- step 2a: existing keystore ----------

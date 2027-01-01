@@ -60,7 +60,7 @@ WearOS 5, API 레벨 34(Android 14)에는 [제한 사항](#BuildingAapsWearOs-We
 
 ## 버전 4.0.2
 
-Release date: 29-12-2026
+출시일: 29-12-2026
 
 4.0.2에서는 메인 휴대폰이 Nightscout를 사용하는 방식이 바뀝니다. 업데이트하기 전에 [메인 휴대폰은 Nightscout에 업로드만 합니다](#v4changes-nightscout-upload-only)를 읽으십시오.
 

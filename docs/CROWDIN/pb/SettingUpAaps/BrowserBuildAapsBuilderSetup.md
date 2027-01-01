@@ -77,9 +77,9 @@ As etapas de compilação são atualizadas para você: a cada compilação, o se
 
 O app precisa ser assinado com a sua própria chave. Use sempre a mesma chave; senão você precisa desinstalar o AAPS (e perder as configurações dele) para atualizar. Escolha uma das duas abas.
 
-`````{tab-set}
+```{tab-set}
 
-````{tab-item} I already have a keystore
+:::{tab-item} I already have a keystore
 Por exemplo, do Android Studio (.jks).
 
 <label class="aapsb-label" for="aapsb-ksFile">Keystore file (arquivo da keystore)</label>
@@ -102,9 +102,9 @@ Por exemplo, do Android Studio (.jks).
 </div>
 
 <button class="aapsb-btn" type="button" id="aapsb-haveGo">Check and continue</button> <span class="aapsb-msg" id="aapsb-haveMsg"></span>
-````
+:::  
 
-````{tab-item} Create a new key
+:::{tab-item} Create a new key
 Primeira vez que você compila o AAPS? Uma nova chave é criada aqui, no seu navegador. Nada é enviado para lugar nenhum.
 
 <label class="aapsb-label" for="aapsb-newPass">Escolha uma senha (pelo menos 8 caracteres, sem letras acentuadas como á, ç, ã)</label>
@@ -130,32 +130,45 @@ Você vai precisar dos três se um dia compilar o AAPS de outra forma, por exemp
 <button class="aapsb-btn" type="button" id="aapsb-downloadKs">Download backup (aaps-keystore.jks)</button>
 
 </div>
-````
+:::  
 
-`````
+```
+
 (aaps-builder-setup-step3)=
+
 ## Passo 3 – Entregue a chave ao seu repositório
 
-<div id="aapsb-s3wait">
-  Termine o passo 2 primeiro.
-</div>
+<span id="aapsb-s3wait">Termine o passo 2 primeiro.</span>
 
-<div id="aapsb-s3ready" hidden>
-  1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a> Abre: <code class="aapsb-repoUrl"></code> Aparece "Page not found" (404)? Primeiro verifique se você entrou no github.com neste navegador: o GitHub mostra 404 para repositórios privados quando você não está conectado. Senão, o seu nome de usuário ou o nome do repositório no passo 1 não corresponde ao seu repositório: verifique-os no github.com e digite-os no passo 1. 2. Toque em "Copy name" e depois cole-o no campo pequeno "Name": `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button> 3. Toque em "Copy secret" e depois cole o código longo na caixa grande "Secret": <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> O secret é um código muito longo (milhares de caracteres), NÃO a palavra KEYSTORE_SET. Copie e cole primeiro o nome, depois o código longo. 4. Toque em "Add secret". Pronto, você nunca mais precisa fazer isso.
-</div>
+1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a>
+
+   Abre: <code class="aapsb-repoUrl"></code>
+
+   Aparece "Page not found" (404)? Primeiro verifique se você entrou no github.com neste navegador: o GitHub mostra 404 para repositórios privados quando você não está conectado. Senão, o seu nome de usuário ou o nome do repositório no passo 1 não corresponde ao seu repositório: verifique-os no github.com e digite-os no passo 1.
+2. Toque em "Copy name" e depois cole-o no campo pequeno "Name": `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button>
+3. Toque em "Copy secret" e depois cole o código longo na caixa grande "Secret": <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span>
+
+   O secret é um código muito longo (milhares de caracteres), NÃO a palavra KEYSTORE_SET. Copie e cole primeiro o nome, depois o código longo.
+4. Toque em "Add secret". Pronto, você nunca mais precisa fazer isso.
+
 (aaps-builder-setup-step4)=
+
 ## Passo 4 – Compile o app
 
 1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">Open the build page</a>
 
    Abre: <code class="aapsb-repoUrl"></code>
 
-   Aparece "Page not found" (404)? Primeiro verifique se você entrou no github.com neste navegador: o GitHub mostra 404 para repositórios privados quando você não está conectado. Senão, o seu nome de usuário ou o nome do repositório no passo 1 não corresponde ao seu repositório: verifique-os no github.com e digite-os no passo 1. Abriu o app do GitHub em vez do navegador? Toque em "RUN WORKFLOW", verifique a versão e a variante e toque de novo em "RUN WORKFLOW". Se o app ainda mostrar "Nothing to see here", puxe a lista para baixo para ver a sua compilação.
+   Aparece "Page not found" (404)? Primeiro verifique se você entrou no github.com neste navegador: o GitHub mostra 404 para repositórios privados quando você não está conectado. Senão, o seu nome de usuário ou o nome do repositório no passo 1 não corresponde ao seu repositório: verifique-os no github.com e digite-os no passo 1.
+
+   Abriu o app do GitHub em vez do navegador? Toque em "RUN WORKFLOW", verifique a versão e a variante e toque de novo em "RUN WORKFLOW". Se o app ainda mostrar "Nothing to see here", puxe a lista para baixo para ver a sua compilação.
 2. Se for pedido, clique no botão verde para ativar os workflows.
-A lista de workflows mostra duas entradas: use "Build AAPS". Ignore "AAPS Builder": ele contém as etapas de compilação e não tem o botão "Run workflow".
+
+   A lista de workflows mostra duas entradas: use "Build AAPS". Ignore "AAPS Builder": ele contém as etapas de compilação e não tem o botão "Run workflow".
 3. Clique em "Run workflow" e depois no botão verde "Run workflow". "latest" compila a versão mais recente do AAPS. ***dica:*** *você pode compilar outra versão digitando o nome da [tag](https://github.com/nightscout/AndroidAPS/tags) dela em vez de "latest"*
 4. Espere cerca de 15–30 minutos. Um visto verde significa que terminou.
-Quer um e-mail quando a compilação terminar? O GitHub só envia um e-mail quando uma compilação falha. Para receber um também quando ela der certo: no github.com, abra a sua foto de perfil → Settings → Notifications → System → Actions e desmarque "Only notify for failed workflows".
+
+   Quer um e-mail quando a compilação terminar? O GitHub só envia um e-mail quando uma compilação falha. Para receber um também quando ela der certo: no github.com, abra a sua foto de perfil → Settings → Notifications → System → Actions e desmarque "Only notify for failed workflows".
 
 ```{admonition} No "Build AAPS" / "Run workflow" button?
 :class: warning
@@ -401,6 +414,10 @@ Tudo nesta página roda no seu navegador. A sua chave e as suas senhas nunca sã
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
+  // Step 3 stays hidden until the key is ready. It is a plain list in the text above.
+  const step3List = $('openSecrets').closest('ol');
+  if (step3List) step3List.hidden = true;
+
   let secretValue = null;
   function setSecret(ksBytes, storePass, alias, keyPass) {
     const raw = [bytesToB64(ksBytes), storePass, alias, keyPass].join('|');
@@ -408,7 +425,7 @@ Tudo nesta página roda no seu navegador. A sua chave e as suas senhas nunca sã
     $('secretPreview').textContent = secretValue.slice(0, 16) + '…';
     done(2);
     $('s3wait').hidden = true;
-    $('s3ready').hidden = false;
+    if (step3List) step3List.hidden = false;
   }
 
   // ---------- step 2a: existing keystore ----------
