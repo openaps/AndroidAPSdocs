@@ -302,7 +302,7 @@ AAPS provides the complications below. "Opens" is what a tap does with **Complic
 
 * **Blood Glucose** (`SHORT TEXT`, opens _Loop Status_): the glucose value with the trend arrow on the first line, the age of the reading and the delta on the second.
 * **Blood Glucose (large)** (`SHORT TEXT`, opens _BG Graph_): the glucose value alone on the first line, so the watchface can draw it big. The age and the trend arrow are on the second line.
-* **BG Graph** (`SMALL IMAGE` / `LARGE IMAGE`, opens _BG Graph_): the BG graph as a picture, for watchfaces with an image slot. This is the graph on the **Complications watchface**.
+* **BG Graph** (`SMALL IMAGE` / `LARGE IMAGE`, opens _BG Graph_): the BG graph as a picture, for watchfaces with an image slot. This is the graph on the **Complications watchface**. **Settings** > **Graph** on the watch sets what it shows, see [the BG graph and its settings](#WearOsSmartwatch-bg-graph-settings).
 * **Full Status** (`LONG TEXT`, opens _Menu_): most of the data in one line: the glucose value with the trend arrow, the delta and the age of the reading, then carbs on board, insulin on board and the basal rate.
 * **Full Status (flipped)** (`LONG TEXT`, opens _Menu_): the same, with the two lines swapped, for watchfaces that show only one of the two lines of a `LONG TEXT` slot.
 
@@ -494,6 +494,21 @@ The glucose value with arrow, delta and age, below it IOB, COB, basal rate and t
 ![The BG Graph screen](../images/wearos/bg_graph.png)
 
 ![BG Graph tile settings: Time range and Tap action](../images/wearos/tiles/tile_settings_bg_graph.png)
+
+(WearOsSmartwatch-bg-graph-settings)=
+
+{bdg-info}`AAPS 4.0.3+` The graph also shows the basal, at the bottom. A faint band is the basal that the pump delivered, with the temporary basals. A dashed line is the basal of your profile. The band goes on after now: a temporary basal to its planned end, then the basal of the profile.
+
+The **BG Graph** screen, the **BG Graph** tile and the **BG Graph** complication draw the same graph. **Settings** > **Graph** in the **AAPS** main menu of the watch turns its parts on and off. All of them are on by default:
+
+* **Show Carbs**: the carbs
+* **Show Bolus & SMB**: the boluses and the SMBs
+* **Show TBR**: the band of the delivered basal
+* **Show Basal Rate**: the dashed line of the profile basal
+* **Show predictions**: the predictions
+* **Show Grid**: the hour lines and their labels
+
+These settings also apply to the graph of the classic watchfaces and of a custom watchface.
 
 ## Always on
 

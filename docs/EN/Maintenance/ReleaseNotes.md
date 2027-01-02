@@ -70,6 +70,7 @@ Release date: not defined yet
   - The [Scene tile](#WearOsSmartwatch-scene-tile) has a **Change** button for the running scene, and a place can be **Ongoing** or the Scene picker
   - The **Treatments** list of the watch starts with the QuickWizard entries that are valid now ([Accessing main menu of AAPS](#WearOsSmartwatch-main-menu))
   - [Profile picker](#WearOsSmartwatch-profile-picker): **Profile switch** on the watch opens a list of the profiles of the phone, so you can switch to another profile
+  - The BG graph of the watch shows the basal and the temporary basals ([the BG graph and its settings](#WearOsSmartwatch-bg-graph-settings))
 
 **Changed**
 
@@ -80,6 +81,7 @@ Release date: not defined yet
   - Overview watchface: the tap area of the two side bars is wider
   - The Overview watchface is the default watchface on a Wear OS 6 watch ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
   - The [Loop Status screen](#WearOsSmartwatch-loop-status) shows the same temporary basal and SMB as the insulin now line of the Overview watchface
+  - **Settings** > **Graph** on the watch applies to the **BG Graph** screen, tile and complication
 
 ---
 
